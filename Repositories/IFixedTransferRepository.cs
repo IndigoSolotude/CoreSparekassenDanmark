@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Repositories
 {
-    interface IFixedTransferRepository
+    public interface IFixedTransferRepository
     {
     }
 }
