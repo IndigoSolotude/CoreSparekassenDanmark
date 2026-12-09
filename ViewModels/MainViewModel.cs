@@ -82,7 +82,7 @@ namespace Core.ViewModels
 			_informationLibraryRepository = informationLibraryRepository;
 			_employeeRepository = employeeRepository;
 			NavigateCommand = new RelayCommand(ExecuteNavigate);
-			LogoutCommand = new RelayCommand(_ => ExecuteLogin());
+			LogoutCommand = new RelayCommand(_ => ExecuteLogout());
 		}
 
 		private void ExecuteNavigate(object? parameter) // object er typen (string, int etc) --- ? betyder, at den gerne må stå tom == null 
@@ -90,7 +90,7 @@ namespace Core.ViewModels
 
 		}
 
-		private void ExecuteLogin()
+		private void ExecuteLogout()
 		{
 
 		}
