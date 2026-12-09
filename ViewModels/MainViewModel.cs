@@ -83,6 +83,9 @@ namespace Core.ViewModels
 			_employeeRepository = employeeRepository;
 			NavigateCommand = new RelayCommand(ExecuteNavigate);
 			LogoutCommand = new RelayCommand(_ => ExecuteLogout());
+			var loginViewModel = new LoginViewModel(_employeeRepository);
+			loginViewModel.LoginSucceeded += OnLoginSucceeded;
+			CurrentViewModel = loginViewModel;
 		}
 
 		private void ExecuteNavigate(object? parameter) // object er typen (string, int etc) --- ? betyder, at den gerne må stå tom == null 
@@ -93,6 +96,13 @@ namespace Core.ViewModels
 		private void ExecuteLogout()
 		{
 
+		}
+
+		private void OnLoginSucceeded(object? sender, Employee employee)
+		{
+			CurrentEmployee = employee;
+			IsLoggedIn = true;
+			// Senere: vis DashboardViewModel her, da det er første View i hele processen
 		}
 	}
 }

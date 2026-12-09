@@ -6,7 +6,22 @@
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+	<Grid>
+		<StackPanel Width="300" VerticalAlignment="Center">
+			<TextBlock Text="Log ind" FontSize="24" Margin="0,0,0,20" />
+
+			<TextBlock Text="Brugernavn" />
+			<TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+			Margin="0,0,0,10" />
+
+			<!-- PasswordBox var en fancy måde jeg fandt, der skuler selve teksten i Password feltet. Tænkte det gav mening nu hvor vi benytter Hash.-->
+			<TextBlock Text="Adgangskode" />
+			<PasswordBox PasswordChanged="PasswordBox_PasswordChanged" 
+                         Margin="0,0,0,10" />
+
+			<TextBlock Text="{Binding ErrorMessage}" Foreground="Red" Margin="0,0,0,10" />
+
+			<Button Content="Log ind" Command="{Binding LoginCommand}" />
+		</StackPanel>
+	</Grid>
 </UserControl>

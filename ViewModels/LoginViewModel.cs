@@ -55,7 +55,17 @@ namespace Core.ViewModels
 
 		private void ExecuteLogin() // Metoden, der foretager Login efter tryk på knappen
 		{
+			Employee? employee = _employeeRepository.GetByUsername(Username); // Beder repositoryet finde medarbejderen med det brugernavn, der står i feltet
 
+			if (employee != null && employee.VerifyPassword(Password)) // != null spørger Employee, om adgangskoden passer til hashen --- employee.VerifyPassword(Password) spørger Employee, om adgangskoden passer til hashen
+			{
+				ErrorMessage = string.Empty;
+				LoginSucceeded?.Invoke(this, employee);
+			}
+			else
+			{
+				ErrorMessage = "Forkert brugernavn eller adgangskode"; // Hvis employee ikke kan findes
+			}
 		}
 	}
 }
