@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Repositories
 {
-    class ICaseRepository
+    public interface ICaseRepository
     {
     }
 }
