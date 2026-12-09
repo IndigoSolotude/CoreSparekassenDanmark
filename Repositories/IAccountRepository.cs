@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Repositories
 {
-    interface IAccountRepository
+    public interface IAccountRepository
     {
     }
 }

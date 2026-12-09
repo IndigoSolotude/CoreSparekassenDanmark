@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Repositories
 {
-    interface IFollowUpEventRepository
+    public interface IFollowUpEventRepository
     {
     }
 }
