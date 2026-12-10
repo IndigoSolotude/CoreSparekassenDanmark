@@ -166,14 +166,89 @@ namespace Core.Repositories
 				(string)reader["CustomerType"]);
 		}
 
+		private const string AvailableAmountColumns =
+	"AvailableAmountId, CustomerId, Salary, RentalIncome, ChildBenefit, " +
+	"HousingExpense, LoanAndRepayment, InsuranceAndSubscriptions, AvailableAmountUpdatedDate";
+
 		public AvailableAmount? GetAvailableAmount(int customerId)
 		{
-			throw new NotImplementedException();
+			using SqlConnection connection = new SqlConnection(_connectionString);
+			connection.Open();
+
+			string sql = "SELECT " + AvailableAmountColumns +
+						 " FROM AvailableAmount WHERE CustomerId = @customerId";
+
+			using SqlCommand command = new SqlCommand(sql, connection);
+			command.Parameters.AddWithValue("@customerId", customerId);
+
+			using SqlDataReader reader = command.ExecuteReader();
+
+			if (reader.Read())
+			{
+				return ReadAvailableAmount(reader);
+			}
+
+			return null;
 		}
 
 		public void UpdateAvailableAmount(AvailableAmount availableAmount)
 		{
-			throw new NotImplementedException();
+			availableAmount.AvailableAmountUpdatedDate = DateTime.Now;
+
+			using SqlConnection connection = new SqlConnection(_connectionString);
+			connection.Open();
+
+			string updateSql = "UPDATE AvailableAmount SET Salary = @salary, RentalIncome = @rentalIncome, " +
+							   "ChildBenefit = @childBenefit, HousingExpense = @housingExpense, " +
+							   "LoanAndRepayment = @loanAndRepayment, " +
+							   "InsuranceAndSubscriptions = @insuranceAndSubscriptions, " +
+							   "AvailableAmountUpdatedDate = @updatedDate " +
+							   "WHERE CustomerId = @customerId";
+
+			using SqlCommand updateCommand = new SqlCommand(updateSql, connection);
+			AddAvailableAmountParameters(updateCommand, availableAmount);
+
+			int rowsAffected = updateCommand.ExecuteNonQuery();
+
+			if (rowsAffected == 0)
+			{
+				string insertSql = "INSERT INTO AvailableAmount (CustomerId, Salary, RentalIncome, ChildBenefit, " +
+								   "HousingExpense, LoanAndRepayment, InsuranceAndSubscriptions, " +
+								   "AvailableAmountUpdatedDate) " +
+								   "VALUES (@customerId, @salary, @rentalIncome, @childBenefit, " +
+								   "@housingExpense, @loanAndRepayment, @insuranceAndSubscriptions, @updatedDate)";
+
+				using SqlCommand insertCommand = new SqlCommand(insertSql, connection);
+				AddAvailableAmountParameters(insertCommand, availableAmount);
+
+				insertCommand.ExecuteNonQuery();
+			}
+		}
+
+		private static void AddAvailableAmountParameters(SqlCommand command, AvailableAmount availableAmount)
+		{
+			command.Parameters.AddWithValue("@customerId", availableAmount.CustomerId);
+			command.Parameters.AddWithValue("@salary", availableAmount.Salary);
+			command.Parameters.AddWithValue("@rentalIncome", availableAmount.RentalIncome);
+			command.Parameters.AddWithValue("@childBenefit", availableAmount.ChildBenefit);
+			command.Parameters.AddWithValue("@housingExpense", availableAmount.HousingExpense);
+			command.Parameters.AddWithValue("@loanAndRepayment", availableAmount.LoanAndRepayment);
+			command.Parameters.AddWithValue("@insuranceAndSubscriptions", availableAmount.InsuranceAndSubscriptions);
+			command.Parameters.AddWithValue("@updatedDate", availableAmount.AvailableAmountUpdatedDate);
+		}
+
+		private static AvailableAmount ReadAvailableAmount(SqlDataReader reader)
+		{
+			return new AvailableAmount(
+				(int)reader["AvailableAmountId"],
+				(int)reader["CustomerId"],
+				(decimal)reader["Salary"],
+				(decimal)reader["RentalIncome"],
+				(decimal)reader["ChildBenefit"],
+				(decimal)reader["HousingExpense"],
+				(decimal)reader["LoanAndRepayment"],
+				(decimal)reader["InsuranceAndSubscriptions"],
+				(DateTime)reader["AvailableAmountUpdatedDate"]);
 		}
 	}
 }
