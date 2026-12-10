@@ -1,10 +1,87 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Core.Commands;
+using Core.Models;
+using Core.Repositories;
+using System;
+using System.Collections.ObjectModel;
+using System.Windows.Input;
 
 namespace Core.ViewModels
 {
-    public class CustomerOverviewViewModel
+    public class CustomerOverviewViewModel : ViewModelBase
     {
+        // ---------- FELTER ----------
+        private readonly IAccountRepository _accountRepository;
+        private readonly ICaseRepository _caseRepository;
+
+        // ---------- PROPERTIES ----------
+        public Customer Customer { get; }
+
+        public ObservableCollection<Account> AccountList { get; set; } = new ObservableCollection<Account>();
+        public ObservableCollection<Case> CaseList { get; set; } = new ObservableCollection<Case>();
+
+        private decimal _availableAmount;
+        public decimal AvailableAmount
+        {
+            get { return _availableAmount; }
+            set
+            {
+                _availableAmount = value;
+                OnPropertyChanged();
+            }
+        }
+
+        // ---------- COMMANDS ----------
+        public ICommand OpenAccountsCommand { get; }
+        public ICommand OpenAvailableAmountCommand { get; }
+        public ICommand OpenCaseCommand { get; }
+        public ICommand OpenCasesCommand { get; }
+        // NICE TO HAVE HVIS VI NÅR DET: OpenInvestmentCommand, OpenPensionCommand, OpenFamilyGroupCommand
+
+        // ---------- EVENTS ----------
+        public event EventHandler<Customer>? AccountsRequested;
+        public event EventHandler<Customer>? AvailableAmountRequested;
+        public event EventHandler<Case>? CaseRequested;
+        public event EventHandler<Customer>? CasesRequested;
+        // NICE TO HAVE HVIS VI NÅR DET: InvestmentRequested, PensionRequested, FamilyGroupRequested (alle EventHandler<Customer>)
+
+        // ---------- CONSTRUCTOR ----------
+        public CustomerOverviewViewModel(Customer customer, IAccountRepository accountRepository, ICaseRepository caseRepository)
+        {
+            Customer = customer;
+            _accountRepository = accountRepository;
+            _caseRepository = caseRepository;
+
+            OpenAccountsCommand = new RelayCommand(_ => ExecuteOpenAccounts());
+            OpenAvailableAmountCommand = new RelayCommand(_ => ExecuteOpenAvailableAmount());
+            OpenCaseCommand = new RelayCommand(parameter =>
+            {
+                if (parameter is Case customerCase)
+                {
+                    ExecuteOpenCase(customerCase);
+                }
+            });
+            OpenCasesCommand = new RelayCommand(_ => ExecuteOpenCases());
+        }
+
+        // ---------- METODER ----------
+        private void ExecuteOpenAccounts()
+        {
+            AccountsRequested?.Invoke(this, Customer);
+        }
+
+        private void ExecuteOpenAvailableAmount()
+        {
+            AvailableAmountRequested?.Invoke(this, Customer);
+        }
+
+        private void ExecuteOpenCase(Case customerCase)
+        {
+            CaseRequested?.Invoke(this, customerCase);
+        }
+
+        private void ExecuteOpenCases()
+        {
+            CasesRequested?.Invoke(this, Customer);
+        }
     }
 }
