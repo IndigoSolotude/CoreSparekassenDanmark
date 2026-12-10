@@ -8,5 +8,6 @@ namespace Core.Repositories
 	public interface IAccountRepository : IRepository<Account>
 	{
 		List<Account> GetByCustomerId(int customerId);
+		Account? GetByAccountNumber(string accountNumber);
 	}
 }
