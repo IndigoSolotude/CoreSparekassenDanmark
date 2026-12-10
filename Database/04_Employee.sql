@@ -18,3 +18,12 @@ CONSTRAINT UQ_Employee_Email UNIQUE(Email),
 CONSTRAINT UQ_Employee_UserName UNIQUE (UserName)
 );
 GO
+
+EXEC sp_rename 'Employee.FirstName', 'EmployeeFirstName', 'COLUMN';
+
+EXEC sp_rename 'Employee.LastName', 'EmployeeLastName', 'COLUMN';
+
+EXEC sp_rename 'Employee.Email', 'EmployeeEmail', 'COLUMN';
+
+EXEC sp_rename 'Employee.PhoneNumber', 'EmployeePhoneNumber', 'COLUMN';
+GO

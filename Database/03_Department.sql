@@ -15,3 +15,16 @@ CONSTRAINT FK_Department_InformationLibrary FOREIGN KEY (InformationLibraryId)
 REFERENCES InformationLibrary(InformationLibraryId)
 );
 GO
+
+EXEC sp_rename 'Department.Name', 'DepartmentName', 'COLUMN';
+
+EXEC sp_rename 'Department.Address', 'DepartmentAddress', 'COLUMN';
+
+EXEC sp_rename 'Department.PostalCode', 'DepartmentPostalCode', 'COLUMN';
+
+EXEC sp_rename 'Department.City', 'DepartmentCity', 'COLUMN';
+
+EXEC sp_rename 'Department.PhoneNumber', 'DepartmentPhoneNumber', 'COLUMN';
+
+EXEC sp_rename 'Department.Email', 'DepartmentEmail', 'COLUMN';
+GO
