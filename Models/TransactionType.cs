@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-
 namespace Core.Models
 {
-    enum TransactionType
-    {
-    }
+	public enum TransactionType
+	{
+		InstantTransfer,
+		StandardTransfer
+	}
 }
