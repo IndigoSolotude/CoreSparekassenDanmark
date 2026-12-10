@@ -165,5 +165,15 @@ namespace Core.Repositories
 				(DateTime)reader["RegistrationDate"],
 				(string)reader["CustomerType"]);
 		}
+
+		public AvailableAmount? GetAvailableAmount(int customerId)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void UpdateAvailableAmount(AvailableAmount availableAmount)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }
