@@ -7,9 +7,9 @@ namespace Core.Models
 {
 	public class Employee
 	{
-		private int _employeeId;
-		private int _departmentId;
-		private string _passwordHash;
+		public int EmployeeId { get; }
+		public int DepartmentId { get; }
+		public string PasswordHash { get; private set; }
 
 		public string FirstName { get; set; }
 		public string LastName { get; set; }
@@ -21,15 +21,15 @@ namespace Core.Models
 		// Constructor
 		public Employee(int employeeId, int departmentId, string firstName, string lastName, string email, string phoneNumber, string position, string userName, string passwordHash)
 		{
-			_employeeId = employeeId;
-			_departmentId = departmentId;
+			EmployeeId = employeeId;
+			DepartmentId = departmentId;
 			FirstName = firstName;
 			LastName = lastName;
 			Email = email;
 			PhoneNumber = phoneNumber;
 			Position = position;
 			UserName = userName;
-			_passwordHash = passwordHash;
+			PasswordHash = passwordHash;
 		}
 
 		private static string HashPassword(string password) // Laver en adgangskode om til en hash (SHA-256), så selve adgangskoden aldrig gemmes
@@ -42,7 +42,7 @@ namespace Core.Models
 		public bool VerifyPassword(string password) // Tjekker om den indtastede adgangskode passer til den gemte hash. Returnerer true, hvis den gør.
 
 		{
-			return HashPassword(password) == _passwordHash;
+			return HashPassword(password) == PasswordHash;
 		}
 
 		public bool SetPassword(string password) // Gemmer en ny adgangskode som hash. Returnerer false, hvis adgangskoden er tom.
@@ -53,7 +53,7 @@ namespace Core.Models
 				return false;
 			}
 
-			_passwordHash = HashPassword(password);
+			PasswordHash = HashPassword(password);
 			return true;
 		}
 	}

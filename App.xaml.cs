@@ -21,7 +21,7 @@ namespace Core
 		}
 	}
 
-	// MIDLERTIDIG: bruges kun til at teste login. Slettes, når SqlEmployeeRepository er tilføjet
+	
 	public class TempEmployeeRepository : IEmployeeRepository
 	{
 		public Employee? GetByUsername(string username)
@@ -34,6 +34,13 @@ namespace Core
 			}
 
 			return null;
-		}
+		}                                  
+
+		public void Add(Employee employee) => throw new NotImplementedException();
+		public Employee? GetById(int id) => throw new NotImplementedException();
+		public List<Employee> GetAll() => throw new NotImplementedException();
+		public void Update(Employee employee) => throw new NotImplementedException();
+		public void Delete(int id) => throw new NotImplementedException();
+
 	}
 }

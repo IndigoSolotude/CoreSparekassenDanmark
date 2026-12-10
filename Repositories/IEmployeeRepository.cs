@@ -5,8 +5,8 @@ using System.Text;
 
 namespace Core.Repositories
 {
-	public interface IEmployeeRepository // : SqlEmployeeRepository (når repo'ernes kode er lavet)
+	public interface IEmployeeRepository : IRepository<Employee>
 	{
-		Employee? GetByUsername(string username); // Skulle bruge denne til Login-Logik -Noa
+		Employee? GetByUsername(string username);
 	}
 }
