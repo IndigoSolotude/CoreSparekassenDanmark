@@ -4,7 +4,10 @@ using System.Text;
 
 namespace Core.Models
 {
-    enum TransactionStatus
-    {
-    }
+	public enum TransactionStatus
+	{
+		Pending,
+		Processing,
+		Completed
+	}
 }

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Models
 {
-    enum TransactionInterval
+    enum TransactionInterval // Skal nok slettes
     {
     }
 }
