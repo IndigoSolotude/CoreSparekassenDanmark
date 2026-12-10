@@ -1,31 +1,26 @@
-﻿using Core.Models;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Text;
-using Core.Commands;
+﻿using Core.Commands;
+using Core.Models;
 using Core.Repositories;
+using System;
+using System.Collections.ObjectModel;
 using System.Windows.Input;
 
 namespace Core.ViewModels
 {
     public class CustomerOverviewViewModel : ViewModelBase
     {
-        // FELTER
+        // ---------- FELTER ----------
         private readonly IAccountRepository _accountRepository;
         private readonly ICaseRepository _caseRepository;
 
-        // PROPERTIES
-        public Customer Customer{  get; }
+        // ---------- PROPERTIES ----------
+        public Customer Customer { get; }
 
-        public ObservableCollection<Account> AccountList
-        { get; set; } = new ObservableCollection<Account>();
-
-        public ObservableCollection<Case> CaseList
-        { get; set; } = new ObservableCollection<Case>();
+        public ObservableCollection<Account> AccountList { get; set; } = new ObservableCollection<Account>();
+        public ObservableCollection<Case> CaseList { get; set; } = new ObservableCollection<Case>();
 
         private decimal _availableAmount;
-        public decimal AvailableAmount 
+        public decimal AvailableAmount
         {
             get { return _availableAmount; }
             set
@@ -35,7 +30,21 @@ namespace Core.ViewModels
             }
         }
 
-        // CONSTRUCTOR
+        // ---------- COMMANDS ----------
+        public ICommand OpenAccountsCommand { get; }
+        public ICommand OpenAvailableAmountCommand { get; }
+        public ICommand OpenCaseCommand { get; }
+        public ICommand OpenCasesCommand { get; }
+        // NICE TO HAVE HVIS VI NÅR DET: OpenInvestmentCommand, OpenPensionCommand, OpenFamilyGroupCommand
+
+        // ---------- EVENTS ----------
+        public event EventHandler<Customer>? AccountsRequested;
+        public event EventHandler<Customer>? AvailableAmountRequested;
+        public event EventHandler<Case>? CaseRequested;
+        public event EventHandler<Customer>? CasesRequested;
+        // NICE TO HAVE HVIS VI NÅR DET: InvestmentRequested, PensionRequested, FamilyGroupRequested (alle EventHandler<Customer>)
+
+        // ---------- CONSTRUCTOR ----------
         public CustomerOverviewViewModel(Customer customer, IAccountRepository accountRepository, ICaseRepository caseRepository)
         {
             Customer = customer;
@@ -43,6 +52,7 @@ namespace Core.ViewModels
             _caseRepository = caseRepository;
 
             OpenAccountsCommand = new RelayCommand(_ => ExecuteOpenAccounts());
+            OpenAvailableAmountCommand = new RelayCommand(_ => ExecuteOpenAvailableAmount());
             OpenCaseCommand = new RelayCommand(parameter =>
             {
                 if (parameter is Case customerCase)
@@ -51,26 +61,17 @@ namespace Core.ViewModels
                 }
             });
             OpenCasesCommand = new RelayCommand(_ => ExecuteOpenCases());
-            OpenAvailableAmountCommand = new RelayCommand(_ => ExecuteOpenAvailableAmount());
-            
         }
 
-        // EVENTS
-        public event EventHandler<Customer>? AccountsRequested;
-        public event EventHandler<Case>? CaseRequested;
-        // public event EventHandler<FamilyGroup>? FamilyGroupsRequested; NICE TO HAVE HVIS VI NÅR DET
-        public event EventHandler<Customer>? AvailableAmountRequested;
-        public event EventHandler<Customer>? CasesRequested;
-
-        public ICommand OpenAccountsCommand { get; }
-        public ICommand OpenCaseCommand { get; }
-        // public ICommand OpenFamilyGroupsCommand { get; } NICE TO HAVE HVIS VI NÅR DET
-        public ICommand OpenAvailableAmountCommand { get; }
-        public ICommand OpenCasesCommand { get; }
-
+        // ---------- METODER ----------
         private void ExecuteOpenAccounts()
         {
             AccountsRequested?.Invoke(this, Customer);
+        }
+
+        private void ExecuteOpenAvailableAmount()
+        {
+            AvailableAmountRequested?.Invoke(this, Customer);
         }
 
         private void ExecuteOpenCase(Case customerCase)
@@ -78,21 +79,9 @@ namespace Core.ViewModels
             CaseRequested?.Invoke(this, customerCase);
         }
 
-        /* private void ExecuteOpenFamilyGroups() NICE TO HAVE HVIS VI NÅR DET
-        {
-            FamilyGroupsRequested?.Invoke(this, Customer);
-        }*/
-
-        private void ExecuteOpenAvailableAmount()
-        {
-            AvailableAmountRequested?.Invoke(this, Customer);
-        }
-
         private void ExecuteOpenCases()
         {
             CasesRequested?.Invoke(this, Customer);
         }
-    }  
-        
-    
+    }
 }
