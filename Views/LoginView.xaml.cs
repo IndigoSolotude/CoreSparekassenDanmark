@@ -1,8 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Core.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
+using System;
+using System.Collections.Generic;
+using System.Text;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -13,14 +14,19 @@ using System.Windows.Shapes;
 
 namespace Core.Views
 {
-    /// <summary>
-    /// Interaction logic for LoginView.xaml
-    /// </summary>
-    public partial class LoginView : UserControl
-    {
-        public LoginView()
-        {
-            InitializeComponent();
-        }
-    }
+	public partial class LoginView : UserControl
+	{
+		public LoginView()
+		{
+			InitializeComponent();
+		}
+
+		private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
+		{
+			if (DataContext is LoginViewModel viewModel)
+			{
+				viewModel.Password = ((PasswordBox)sender).Password;
+			}
+		}
+	}
 }
