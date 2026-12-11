@@ -77,6 +77,26 @@ namespace Core.Repositories
 			return accounts;
 		}
 
+		public Account? GetByAccountNumber(string accountNumber)
+		{
+			using SqlConnection connection = new SqlConnection(_connectionString);
+			connection.Open();
+
+			string sql = "SELECT " + SelectColumns + " FROM Account WHERE AccountNumber = @accountNumber";
+
+			using SqlCommand command = new SqlCommand(sql, connection);
+			command.Parameters.AddWithValue("@accountNumber", accountNumber);
+
+			using SqlDataReader reader = command.ExecuteReader();
+
+			if (reader.Read())
+			{
+				return ReadAccount(reader);
+			}
+
+			return null;
+		}
+
 		public List<Account> GetAll()
 		{
 			List<Account> accounts = new List<Account>();
