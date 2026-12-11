@@ -11,7 +11,7 @@ namespace Core.Repositories
 		private readonly string _connectionString;
 
 		private const string SelectColumns =
-			"FixedTransferId, DebitAccountId, CreditAccountId, Amount, [Interval], " +
+			"FixedTransferId, DebitAccountId, CreditAccountId, TransactionAmount, [Interval], " +
 			"StartDate, EndDate, Description, Status, RecipientName";
 
 		public SqlFixedTransferRepository(string connectionString)
@@ -24,7 +24,7 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO FixedTransfer (DebitAccountId, CreditAccountId, Amount, [Interval], " +
+			string sql = "INSERT INTO FixedTransfer (DebitAccountId, CreditAccountId, TransactionAmount, [Interval], " +
 						 "StartDate, EndDate, Description, Status, RecipientName) " +
 						 "VALUES (@debitAccountId, @creditAccountId, @amount, @interval, " +
 						 "@startDate, @endDate, @description, @status, @recipientName)";
@@ -104,7 +104,7 @@ namespace Core.Repositories
 			connection.Open();
 
 			// Konti (DebitAccountId og CreditAccountId) ændres ikke her
-			string sql = "UPDATE FixedTransfer SET Amount = @amount, [Interval] = @interval, " +
+			string sql = "UPDATE FixedTransfer SET TransactionAmount = @amount, [Interval] = @interval, " +
 						 "StartDate = @startDate, EndDate = @endDate, Description = @description, " +
 						 "Status = @status, RecipientName = @recipientName " +
 						 "WHERE FixedTransferId = @fixedTransferId";
@@ -148,7 +148,7 @@ namespace Core.Repositories
 				(int)reader["FixedTransferId"],
 				(int)reader["DebitAccountId"],
 				(int)reader["CreditAccountId"],
-				(decimal)reader["Amount"],
+				(decimal)reader["TransactionAmount"],
 				Enum.Parse<TransactionInterval>((string)reader["Interval"]),
 				(DateTime)reader["StartDate"],
 				(DateTime)reader["EndDate"],
