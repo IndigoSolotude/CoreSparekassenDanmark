@@ -4,7 +4,17 @@ using System.Text;
 
 namespace Core.Models
 {
-    enum AssignedDepartment
-    {
-    }
+	public enum AssignedDepartment
+	{
+		Production,
+		Housing,
+		Investment,
+		Pension,
+		LocalBranch,
+		Credit,
+		Compliance,
+		Legal,
+		IT,
+		Administration
+	}
 }
