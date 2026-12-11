@@ -14,13 +14,13 @@ namespace Core.Models
 		public TransactionType TransactionType { get; set; }
 		public TransactionStatus TransactionStatus { get; set; }
 		public DateTime TransactionDate { get; set; }
-		public decimal Amount { get; set; }
+		public decimal TransactionAmount { get; set; }
 		public string Reference { get; set; }
 
 		public Transaction(int transactionId, int? fixedTransferId, int debitAccountId,
 			int creditAccountId, bool isFixedTransfer, TransactionType transactionType,
 			TransactionStatus transactionStatus, DateTime transactionDate,
-			decimal amount, string reference)
+			decimal transactionAmount, string reference)
 		{
 			TransactionId = transactionId;
 			FixedTransferId = fixedTransferId;
@@ -30,14 +30,14 @@ namespace Core.Models
 			TransactionType = transactionType;
 			TransactionStatus = transactionStatus;
 			TransactionDate = transactionDate;
-			Amount = amount;
+			TransactionAmount = transactionAmount;
 			Reference = reference;
 		}
 
 
 		public bool ValidateTransaction(Account debitAccount)
 		{
-			if (Amount <= 0) // Hvis saldoen er under 0
+			if (TransactionAmount <= 0) // Hvis saldoen er under 0
 			{
 				return false;
 			}
@@ -52,17 +52,12 @@ namespace Core.Models
 				return false;
 			}
 
-			if (debitAccount.Balance < Amount) // Hvis saldoen er mindre end det beløb, man gerne vil overføre
+			if (debitAccount.Balance < TransactionAmount) // Hvis saldoen er mindre end det beløb, man gerne vil overføre
 			{
 				return false;
 			}
 
 			return true; // Basically, hvis der er nok penge på kontoen >> Overførslen sker
-		}
-
-		public bool ValidateFixedTransfer()
-		{
-			return IsFixedTransfer && FixedTransferId.HasValue;
 		}
 
 	}

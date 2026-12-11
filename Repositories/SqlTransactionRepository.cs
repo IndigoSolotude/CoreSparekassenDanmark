@@ -12,7 +12,7 @@ namespace Core.Repositories
 
 		private const string SelectColumns =
 			"TransactionId, FixedTransferId, DebitAccountId, CreditAccountId, IsFixedTransfer, " +
-			"TransactionType, TransactionStatus, TransactionDate, Amount, Reference";
+			"TransactionType, TransactionStatus, TransactionDate, TransactionAmount, Reference";
 
 		public SqlTransactionRepository(string connectionString)
 		{
@@ -26,10 +26,10 @@ namespace Core.Repositories
 
 			string sql = "INSERT INTO [Transaction] (FixedTransferId, DebitAccountId, CreditAccountId, " +
 						 "IsFixedTransfer, TransactionType, TransactionStatus, TransactionDate, " +
-						 "Amount, Reference) " +
+						 "TransactionAmount, Reference) " +
 						 "VALUES (@fixedTransferId, @debitAccountId, @creditAccountId, " +
 						 "@isFixedTransfer, @transactionType, @transactionStatus, @transactionDate, " +
-						 "@amount, @reference)";
+						 "@transactionAmount, @reference)";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, transaction);
@@ -139,7 +139,7 @@ namespace Core.Repositories
 			command.Parameters.AddWithValue("@transactionType", transaction.TransactionType.ToString());
 			command.Parameters.AddWithValue("@transactionStatus", transaction.TransactionStatus.ToString());
 			command.Parameters.AddWithValue("@transactionDate", transaction.TransactionDate);
-			command.Parameters.AddWithValue("@amount", transaction.Amount);
+			command.Parameters.AddWithValue("@transactionAmount", transaction.TransactionAmount);
 			command.Parameters.AddWithValue("@reference", transaction.Reference);
 		}
 
@@ -154,7 +154,7 @@ namespace Core.Repositories
 				Enum.Parse<TransactionType>((string)reader["TransactionType"]),
 				Enum.Parse<TransactionStatus>((string)reader["TransactionStatus"]),
 				(DateTime)reader["TransactionDate"],
-				(decimal)reader["Amount"],
+				(decimal)reader["TransactionAmount"],
 				reader["Reference"] as string ?? string.Empty);
 		}
 	}

@@ -6,15 +6,15 @@ namespace Core.Models
 	public class News
 	{
 		public int NewsId { get; }
-		public int CategoryId { get; set; }
+		public int NewsCategoryId { get; set; }
 		public string Title { get; set; }
 		public string Content { get; set; }
 		public DateTime CreatedDate { get; set; }
 
-		public News(int newsId, int categoryId, string title, string content, DateTime createdDate)
+		public News(int newsId, int newsCategoryId, string title, string content, DateTime createdDate)
 		{
 			NewsId = newsId;
-			CategoryId = categoryId;
+			NewsCategoryId = newsCategoryId;
 			Title = title;
 			Content = content;
 			CreatedDate = createdDate;
