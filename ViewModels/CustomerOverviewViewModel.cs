@@ -12,6 +12,7 @@ namespace Core.ViewModels
         // ---------- FELTER ----------
         private readonly IAccountRepository _accountRepository;
         private readonly ICaseRepository _caseRepository;
+        private readonly ICustomerRepository _customerRepository;
 
         // ---------- PROPERTIES ----------
         public Customer Customer { get; }
@@ -45,11 +46,12 @@ namespace Core.ViewModels
         // NICE TO HAVE HVIS VI NÅR DET: InvestmentRequested, PensionRequested, FamilyGroupRequested (alle EventHandler<Customer>)
 
         // ---------- CONSTRUCTOR ----------
-        public CustomerOverviewViewModel(Customer customer, IAccountRepository accountRepository, ICaseRepository caseRepository)
+        public CustomerOverviewViewModel(Customer customer, IAccountRepository accountRepository, ICaseRepository caseRepository, ICustomerRepository customerRepository)
         {
             Customer = customer;
             _accountRepository = accountRepository;
             _caseRepository = caseRepository;
+            _customerRepository = customerRepository;
 
             OpenAccountsCommand = new RelayCommand(_ => ExecuteOpenAccounts());
             OpenAvailableAmountCommand = new RelayCommand(_ => ExecuteOpenAvailableAmount());
@@ -61,9 +63,43 @@ namespace Core.ViewModels
                 }
             });
             OpenCasesCommand = new RelayCommand(_ => ExecuteOpenCases());
+
+            LoadAccounts();
+            LoadAvailableAmount();
+            LoadCases();
         }
 
         // ---------- METODER ----------
+        private void LoadAccounts()
+        {
+            AccountList.Clear();
+
+            foreach(Account account in _accountRepository.GetByCustomerId(Customer.CustomerId))
+            {
+                AccountList.Add(account);
+            }
+        }
+
+        private void LoadAvailableAmount()
+        {
+            AvailableAmount? financialInfo =
+                _customerRepository.GetAvailableAmount(Customer.CustomerId);
+            if (financialInfo != null)
+            {
+                AvailableAmount = financialInfo.CalculateAvailableAmount();
+            }
+        }
+
+        private void LoadCases()
+        {
+            CaseList.Clear();
+
+            foreach(Case customerCase in _caseRepository.GetByCustomerId(Customer.CustomerId))
+            {
+                CaseList.Add(customerCase);
+            }
+        }
+
         private void ExecuteOpenAccounts()
         {
             AccountsRequested?.Invoke(this, Customer);
