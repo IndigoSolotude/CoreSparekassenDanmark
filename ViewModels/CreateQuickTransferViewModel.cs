@@ -42,13 +42,13 @@ namespace Core.ViewModels
             }
         }
 
-        private decimal _amount;
-        public decimal Amount
+        private decimal _transactionAmount;
+        public decimal TransactionAmount
         {
-            get { return _amount; }
+            get { return _transactionAmount; }
             set
             {
-                _amount = value;
+                _transactionAmount = value;
                 OnPropertyChanged();
             }
         }
@@ -160,7 +160,7 @@ namespace Core.ViewModels
                 TransactionType.StandardTransfer,
                 TransactionStatus.Pending,
                 TransferDate,
-                Amount,
+                TransactionAmount,
                 TransferNote);
 
             if (!transaction.ValidateTransaction(SelectedDebitAccount))
@@ -177,7 +177,7 @@ namespace Core.ViewModels
         private void ExecuteCloseReceipt()
         {
             IsReceiptVisible = false;
-            Amount = 0;
+            TransactionAmount = 0;
         }
 
         private void ExecuteCancel()
