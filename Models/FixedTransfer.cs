@@ -32,5 +32,25 @@ namespace Core.Models
 			Status = status;
 			RecipientName = recipientName;
 		}
+
+		public bool ValidateFixedTransfer()
+		{
+			if (Amount <= 0)
+			{
+				return false;
+			}
+
+			if (DebitAccountId == CreditAccountId)
+			{
+				return false;
+			}
+
+			if (EndDate <= StartDate)
+			{
+				return false;
+			}
+
+			return true;
+		}
 	}
 }

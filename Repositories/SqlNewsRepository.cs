@@ -10,7 +10,7 @@ namespace Core.Repositories
 	{
 		private readonly string _connectionString;
 
-		private const string SelectColumns = "NewsId, CategoryId, Title, Content, CreatedDate";
+		private const string SelectColumns = "NewsId, NewsCategoryId, Title, Content, CreatedDate";
 
 		public SqlNewsRepository(string connectionString)
 		{
@@ -22,8 +22,8 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO News (CategoryId, Title, Content, CreatedDate) " +
-						 "VALUES (@categoryId, @title, @content, @createdDate)";
+			string sql = "INSERT INTO News (NewsCategoryId, Title, Content, CreatedDate) " +
+						 "VALUES (@newsCategoryId, @title, @content, @createdDate)";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, news);
@@ -76,7 +76,7 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "UPDATE News SET CategoryId = @categoryId, Title = @title, " +
+			string sql = "UPDATE News SET NewsCategoryId = @newsCategoryId, Title = @title, " +
 						 "Content = @content, CreatedDate = @createdDate " +
 						 "WHERE NewsId = @newsId";
 
@@ -102,7 +102,7 @@ namespace Core.Repositories
 
 		private static void AddParameters(SqlCommand command, News news)
 		{
-			command.Parameters.AddWithValue("@categoryId", news.CategoryId);
+			command.Parameters.AddWithValue("@newsCategoryId", news.NewsCategoryId);
 			command.Parameters.AddWithValue("@title", news.Title);
 			command.Parameters.AddWithValue("@content", news.Content);
 			command.Parameters.AddWithValue("@createdDate", news.CreatedDate);
@@ -112,7 +112,7 @@ namespace Core.Repositories
 		{
 			return new News(
 				(int)reader["NewsId"],
-				(int)reader["CategoryId"],
+				(int)reader["NewsCategoryId"],
 				(string)reader["Title"],
 				(string)reader["Content"],
 				(DateTime)reader["CreatedDate"]);
