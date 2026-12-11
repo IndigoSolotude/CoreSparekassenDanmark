@@ -4,7 +4,10 @@ using System.Text;
 
 namespace Core.Models
 {
-    enum TransactionInterval // Skal nok slettes
-    {
-    }
+	public enum TransactionInterval
+	{
+		Daily,
+		Monthly,
+		Annually
+	}
 }

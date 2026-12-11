@@ -33,5 +33,37 @@ namespace Core.Models
 			Amount = amount;
 			Reference = reference;
 		}
+
+
+		public bool ValidateTransaction(Account debitAccount)
+		{
+			if (Amount <= 0) // Hvis saldoen er under 0
+			{
+				return false;
+			}
+
+			if (DebitAccountId == CreditAccountId) // Hvis Debitkonto er det samme som Kreditkonto
+			{
+				return false;
+			}
+
+			if (debitAccount.AccountId != DebitAccountId) // Hvis debitkontonummer-feltet ikke matcher DebitkontoID'et
+			{
+				return false;
+			}
+
+			if (debitAccount.Balance < Amount) // Hvis saldoen er mindre end det beløb, man gerne vil overføre
+			{
+				return false;
+			}
+
+			return true; // Basically, hvis der er nok penge på kontoen >> Overførslen sker
+		}
+
+		public bool ValidateFixedTransfer()
+		{
+			return IsFixedTransfer && FixedTransferId.HasValue;
+		}
+
 	}
 }
