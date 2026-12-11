@@ -7,6 +7,6 @@ namespace Core.Repositories
 {
 	public interface IFixedTransferRepository : IRepository<FixedTransfer>
 	{
-		List<FixedTransfer> GetByAccountId(int accountId);
+		List<FixedTransfer> GetByAccountId(int accountId); // Henter de faste overførsler, hvor kontoen er afsender
 	}
 }

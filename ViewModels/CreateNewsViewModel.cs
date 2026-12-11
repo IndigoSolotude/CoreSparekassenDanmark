@@ -16,12 +16,12 @@ namespace Core.ViewModels
 		// Constructor
 		public CreateNewsViewModel(INewsRepository newsRepository, Employee publisher)
 		{
-			_newsRepository = newsRepository;
-			_publisher = publisher;
-			CategoryList = _newsRepository.GetCategories();
-			PostCommand = new RelayCommand(_ => ExecutePost(), _ => !string.IsNullOrWhiteSpace(Title) && SelectedCategory != null);
-			CancelPostCommand = new RelayCommand(_ => ExecuteCancelPost());
-			CloseReceiptCommand = new RelayCommand(_ => ExecuteCloseReceipt());
+			_newsRepository = newsRepository; // Gemmer repository til nyheder
+			_publisher = publisher; // Gemmer medarbejderen, der udgiver nyheden
+			CategoryList = _newsRepository.GetCategories(); // Henter kategorierne til dropdownen fra databasen
+			PostCommand = new RelayCommand(_ => ExecutePost(), _ => !string.IsNullOrWhiteSpace(Title) && SelectedCategory != null); // Post-knappen. Kan kun bruges med en titel og en valgt kategori
+			CancelPostCommand = new RelayCommand(_ => ExecuteCancelPost()); // Annuller-knappen
+			CloseReceiptCommand = new RelayCommand(_ => ExecuteCloseReceipt()); // Lukker kvitteringen efter oprettelsen
 		}
 
 		// Properties
@@ -47,10 +47,10 @@ namespace Core.ViewModels
 			}
 		}
 
-		public List<NewsCategory> CategoryList { get; }
+		public List<NewsCategory> CategoryList { get; } // Valgmuligheder i kategori-dropdownen
 
 		private NewsCategory? _selectedCategory;
-		public NewsCategory? SelectedCategory
+		public NewsCategory? SelectedCategory // Den valgte kategori (tom, indtil brugeren vælger)
 		{
 			get => _selectedCategory;
 			set
@@ -60,12 +60,12 @@ namespace Core.ViewModels
 			}
 		}
 
-		public DateTime CreatedDate { get; } = DateTime.Now;
+		public DateTime CreatedDate { get; } = DateTime.Now; // Registreringsdato, sat når formularen åbnes
 
-		public string PublisherName => _publisher.FirstName + " " + _publisher.LastName;
+		public string PublisherName => _publisher.FirstName + " " + _publisher.LastName; // Udgiverens fulde navn, vist i formularen
 
 		private bool _isReceiptVisible;
-		public bool IsReceiptVisible
+		public bool IsReceiptVisible // Styrer, om kvitteringen vises efter oprettelsen
 		{
 			get => _isReceiptVisible;
 			set
@@ -76,7 +76,7 @@ namespace Core.ViewModels
 		}
 
 		private News? _createdNews;
-		public News? CreatedNews
+		public News? CreatedNews // Den oprettede nyhed, vist på kvitteringen
 		{
 			get => _createdNews;
 			set
@@ -92,36 +92,36 @@ namespace Core.ViewModels
 		public ICommand CloseReceiptCommand { get; }
 
 		// Events
-		public event EventHandler<News>? NewsPosted;
-		public event EventHandler? CreateCancelled;
+		public event EventHandler<News>? NewsPosted; // Melder, at en nyhed er oprettet (sendes, når kvitteringen lukkes)
+		public event EventHandler? CreateCancelled; // Melder, at brugeren annullerede
 
 		// Methods
-		private void ExecutePost()
+		private void ExecutePost() // Opretter nyheden i databasen og viser kvitteringen
 		{
-			if (SelectedCategory == null)
+			if (SelectedCategory == null) // Sikkerhedstjek: uden kategori kan nyheden ikke oprettes
 			{
 				return;
 			}
 
-			News news = new News(0, SelectedCategory.NewsCategoryId, Title, Content, CreatedDate);
-			_newsRepository.Add(news, _publisher.EmployeeId);
+			News news = new News(0, SelectedCategory.NewsCategoryId, Title, Content, CreatedDate); // Laver nyheden med id 0 (databasen giver det rigtige id)
+			_newsRepository.Add(news, _publisher.EmployeeId); // Gemmer nyheden og knytter udgiveren til den
 
-			CreatedNews = news;
-			IsReceiptVisible = true;
+			CreatedNews = news; // Gemmer nyheden til kvitteringen
+			IsReceiptVisible = true; // Viser kvitteringen
 		}
 
-		private void ExecuteCancelPost()
+		private void ExecuteCancelPost() // Annullerer uden at gemme noget
 		{
-			CreateCancelled?.Invoke(this, EventArgs.Empty);
+			CreateCancelled?.Invoke(this, EventArgs.Empty); // Sender beskeden til dem, der lytter
 		}
 
-		private void ExecuteCloseReceipt()
+		private void ExecuteCloseReceipt() // Lukker kvitteringen og melder, at nyheden er oprettet
 		{
-			IsReceiptVisible = false;
+			IsReceiptVisible = false; // Skjuler kvitteringen
 
-			if (CreatedNews != null)
+			if (CreatedNews != null) // Kun hvis der er en oprettet nyhed
 			{
-				NewsPosted?.Invoke(this, CreatedNews);
+				NewsPosted?.Invoke(this, CreatedNews); // Sender nyheden videre til dem, der lytter
 			}
 		}
 	}

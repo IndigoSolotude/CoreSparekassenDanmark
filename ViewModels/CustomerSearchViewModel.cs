@@ -17,15 +17,15 @@ namespace Core.ViewModels
         // Constructor
         public CustomerSearchViewModel(ICustomerRepository customerRepository)
         {
-            _customerRepository = customerRepository;
-            SearchCustomerCommand = new RelayCommand(_ => ExecuteSearchCustomer());
-            SelectCustomerCommand = new RelayCommand(_ => ExecuteSelectCustomer(), _ => SelectedCustomer != null);
-            BackCommand = new RelayCommand(_ => ExecuteBack());
+            _customerRepository = customerRepository; // Gemmer repository til kunder
+            SearchCustomerCommand = new RelayCommand(_ => ExecuteSearchCustomer()); // Søg-knappen
+            SelectCustomerCommand = new RelayCommand(_ => ExecuteSelectCustomer(), _ => SelectedCustomer != null); // Vælg-knappen. Kan kun bruges, når en kunde er valgt
+            BackCommand = new RelayCommand(_ => ExecuteBack()); // Tilbage-knappen
         }
 
         // Properties
         private string _searchText = string.Empty;
-        public string SearchText
+        public string SearchText // Teksten, brugeren søger efter
         {
             get => _searchText;
             set
@@ -40,7 +40,7 @@ namespace Core.ViewModels
         public int ResultCount => CustomerList.Count; // Antal fundet kunder
 
         private Customer? _selectedCustomer; // ? fordi der ikke er valgt en kunde på forhånd
-        public Customer? SelectedCustomer
+        public Customer? SelectedCustomer // Kunden, brugeren har klikket på i listen
         {
             get => _selectedCustomer;
             set
@@ -56,33 +56,33 @@ namespace Core.ViewModels
         public ICommand BackCommand { get; }
 
         // Events
-        public event EventHandler<Customer>? CustomerSelected;
-        public event EventHandler? BackRequested;
+        public event EventHandler<Customer>? CustomerSelected; // Melder, at en kunde er valgt (kunden sendes med)
+        public event EventHandler? BackRequested; // Melder, at brugeren vil tilbage
 
 		// Methods
-		private void ExecuteSearchCustomer()
+		private void ExecuteSearchCustomer() // Søger efter kunder og fylder listen med resultatet
 		{
-			CustomerList.Clear();
+			CustomerList.Clear(); // Fjerner det gamle søgeresultat
 
-			foreach (Customer customer in _customerRepository.Search(SearchText))
+			foreach (Customer customer in _customerRepository.Search(SearchText)) // Henter de kunder, der matcher søgeteksten
 			{
-				CustomerList.Add(customer);
+				CustomerList.Add(customer); // Lægger kunden i listen
 			}
 
-			OnPropertyChanged(nameof(ResultCount));
+			OnPropertyChanged(nameof(ResultCount)); // Fortæller Viewet, at antallet af resultater er ændret
 		}
 
-		private void ExecuteSelectCustomer()
+		private void ExecuteSelectCustomer() // Melder den valgte kunde videre
 		{
-			if (SelectedCustomer != null)
+			if (SelectedCustomer != null) // Kun hvis en kunde er valgt
 			{
-				CustomerSelected?.Invoke(this, SelectedCustomer);
+				CustomerSelected?.Invoke(this, SelectedCustomer); // Sender kunden videre til dem, der lytter
 			}
 		}
 
-		private void ExecuteBack()
+		private void ExecuteBack() // Melder, at brugeren vil tilbage
 		{
-			BackRequested?.Invoke(this, EventArgs.Empty);
+			BackRequested?.Invoke(this, EventArgs.Empty); // Sender beskeden til dem, der lytter
 		}
 
 	}

@@ -7,6 +7,6 @@ namespace Core.Repositories
 {
 	public interface IEmployeeRepository : IRepository<Employee>
 	{
-		Employee? GetByUsername(string username);
+		Employee? GetByUsername(string username); // Finder en medarbejder ud fra brugernavn, bruges ved login
 	}
 }

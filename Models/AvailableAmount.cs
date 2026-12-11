@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Models
 {
-	public class AvailableAmount
+	public class AvailableAmount // Kundens indkomster og faste udgifter, bruges til at regne rådighedsbeløb ud
 	{
 		// ---------- PROPERTIES ----------
 		public int AvailableAmountId { get; }
@@ -40,17 +40,17 @@ namespace Core.Models
 		}
 
 		// ---------- METODER ----------
-		public decimal CalculateTotalIncome()
+		public decimal CalculateTotalIncome() // Lægger indkomsterne sammen
 		{
 			return Salary + RentalIncome + ChildBenefit;
 		}
 
-		public decimal CalculateTotalExpenses()
+		public decimal CalculateTotalExpenses() // Lægger de faste udgifter sammen
 		{
 			return HousingExpense + LoanAndRepayment + InsuranceAndSubscriptions;
 		}
 
-		public decimal CalculateAvailableAmount()
+		public decimal CalculateAvailableAmount() // Indkomst minus udgifter = rådighedsbeløb
 		{
 			return CalculateTotalIncome() - CalculateTotalExpenses();
 		}

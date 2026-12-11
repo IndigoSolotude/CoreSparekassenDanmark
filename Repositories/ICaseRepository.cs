@@ -7,6 +7,6 @@ namespace Core.Repositories
 {
 	public interface ICaseRepository : IRepository<Case>
 	{
-		List<Case> GetByCustomerId(int customerId);
+		List<Case> GetByCustomerId(int customerId); // Henter alle en kundes sager
 	}
 }

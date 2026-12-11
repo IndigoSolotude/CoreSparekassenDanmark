@@ -7,6 +7,6 @@ namespace Core.Repositories
 {
 	public interface IMeetingRepository : IRepository<Meeting>
 	{
-		List<Meeting> GetByMonth(int employeeId, int year, int month);
+		List<Meeting> GetByMonth(int employeeId, int year, int month); // Henter medarbejderens møder i en bestemt måned
 	}
 }

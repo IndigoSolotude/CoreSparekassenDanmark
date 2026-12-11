@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.Text;
 namespace Core.Models
 {
-	public class Account
+	public class Account // En kundes bankkonto
 	{
 		public int AccountId { get; }
-		public int CustomerId { get; }
+		public int CustomerId { get; } // Kunden, der ejer kontoen
 		public string AccountNumber { get; set; }
 		public string RegistrationNumber { get; set; }
 		public string AccountName { get; set; }
 		public string AccountType { get; set; }
-		public decimal Balance { get; }
+		public decimal Balance { get; } // Kun "get": saldoen opdateres af databasen, ikke af koden
 		public decimal InterestRate { get; set; }
 		public DateTime CreatedDate { get; set; }
 		public string AccountStatus { get; set; }

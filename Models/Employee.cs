@@ -8,8 +8,8 @@ namespace Core.Models
 	public class Employee
 	{
 		public int EmployeeId { get; }
-		public int DepartmentId { get; }
-		public string PasswordHash { get; private set; }
+		public int DepartmentId { get; } // Afdelingen, medarbejderen hører til
+		public string PasswordHash { get; private set; } // Gemmer kun hashen, og den kan kun ændres via SetPassword
 
 		public string FirstName { get; set; }
 		public string LastName { get; set; }

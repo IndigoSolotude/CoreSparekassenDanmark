@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Models
 {
-	public enum AssignedDepartment
+	public enum AssignedDepartment // Hvilken afdeling en sag er sendt videre til
 	{
 		Production,
 		Housing,
