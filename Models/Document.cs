@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Models
 {
-	public class Document
+	public class Document // Et juridisk dokument i informationsbiblioteket
 	{
 		public int DocumentId { get; }
 		public int InformationLibraryId { get; }
@@ -13,11 +13,11 @@ namespace Core.Models
 		public string LegalArea { get; set; }
 		public string LegalSource { get; set; }
 		public string LegalReference { get; set; }
-		public DateTime EffectiveDate { get; set; }
-		public DocumentStatus DocumentStatus { get; set; }
+		public DateTime EffectiveDate { get; set; } // Datoen, dokumentet træder i kraft
+		public DocumentStatus DocumentStatus { get; set; } // Active (gælder) eller Repealed (ophævet)
 		public string Summary { get; set; }
-		public string FilePath { get; set; }
-		public DateTime RegistrationDate { get; set; }
+		public string FilePath { get; set; } // Placeringen af selve dokumentfilen
+		public DateTime RegistrationDate { get; set; } // Datoen, dokumentet blev registreret i biblioteket
 
 		public Document(int documentId, int informationLibraryId, string title,
 			string documentCategory, string legalArea, string legalSource,

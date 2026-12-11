@@ -4,10 +4,10 @@ using System.Text;
 
 namespace Core.Models
 {
-	public class Department
+	public class Department // En afdeling i banken
 	{
 		public int DepartmentId { get; }
-		public int InformationLibraryId { get; }
+		public int InformationLibraryId { get; } // Det informationsbibliotek, afdelingen bruger
 		public string DepartmentName { get; set; }
 		public string DepartmentAddress { get; set; }
 		public string DepartmentPostalCode { get; set; }

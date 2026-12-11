@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Models
 {
-    public class Customer
+    public class Customer // En kunde i banken
     {
         public int CustomerId { get; }
 
@@ -12,7 +12,7 @@ namespace Core.Models
         public string LastName { get; set; }
         public string Email { get; set; }
         public string Status { get; set; }
-        public string SSN { get; set; }
+        public string SSN { get; set; } // CPR-nummer
         public string PhoneNumber { get; set; }
         public string Address { get; set; }
         public string ZipCode { get; set; }

@@ -17,50 +17,49 @@ namespace Core.ViewModels
 		private readonly ICustomerRepository _customerRepository;
 
 		// Constructor
-		public CalendarViewModel(Employee currentEmployee, IMeetingRepository meetingRepository,
-			ICustomerRepository customerRepository)
+		public CalendarViewModel(Employee currentEmployee, IMeetingRepository meetingRepository, ICustomerRepository customerRepository)
 		{
-			CurrentEmployee = currentEmployee;
+			CurrentEmployee = currentEmployee; // Gemmer medarbejderen og repositories
 			_meetingRepository = meetingRepository;
 			_customerRepository = customerRepository;
-			PreviousMonthCommand = new RelayCommand(_ => ExecutePreviousMonth());
-			NextMonthCommand = new RelayCommand(_ => ExecuteNextMonth());
-			TodayCommand = new RelayCommand(_ => ExecuteToday());
-			OpenMeetingCommand = new RelayCommand(parameter =>
+			PreviousMonthCommand = new RelayCommand(_ => ExecutePreviousMonth()); // Viser forrige måned
+			NextMonthCommand = new RelayCommand(_ => ExecuteNextMonth()); // Viser næste måned
+			TodayCommand = new RelayCommand(_ => ExecuteToday()); // Springer til den nuværende måned
+			OpenMeetingCommand = new RelayCommand(parameter => // Åbner det valgte møde
 			{
 				if (parameter is Meeting meeting)
 				{
 					ExecuteOpenMeeting(meeting);
 				}
 			});
-			CloseMeetingDetailsCommand = new RelayCommand(_ => ExecuteCloseMeetingDetails());
-			OpenCreateMeetingCommand = new RelayCommand(_ => ExecuteOpenCreateMeeting());
-			SearchParticipantCommand = new RelayCommand(_ => ExecuteSearchParticipant());
-			AddParticipantCommand = new RelayCommand(parameter =>
+			CloseMeetingDetailsCommand = new RelayCommand(_ => ExecuteCloseMeetingDetails()); // Lukker møde-detaljerne
+			OpenCreateMeetingCommand = new RelayCommand(_ => ExecuteOpenCreateMeeting()); // Åbner "Opret møde"-dialogen
+			SearchParticipantCommand = new RelayCommand(_ => ExecuteSearchParticipant()); // Søger efter kunder til deltagerlisten
+			AddParticipantCommand = new RelayCommand(parameter => // Tilføjer en kunde som deltager
 			{
 				if (parameter is Customer customer)
 				{
 					ExecuteAddParticipant(customer);
 				}
 			});
-			RemoveParticipantCommand = new RelayCommand(parameter =>
+			RemoveParticipantCommand = new RelayCommand(parameter => // Fjerner en kunde fra deltagerne
 			{
 				if (parameter is Customer customer)
 				{
 					ExecuteRemoveParticipant(customer);
 				}
 			});
-			CreateMeetingCommand = new RelayCommand(_ => ExecuteCreateMeeting(),
+			CreateMeetingCommand = new RelayCommand(_ => ExecuteCreateMeeting(), // Gemmer mødet. Kræver en titel og mindst én deltager
 				_ => !string.IsNullOrWhiteSpace(Title) && SelectedParticipants.Count > 0);
-			CancelCreateCommand = new RelayCommand(_ => ExecuteCancelCreate());
+			CancelCreateCommand = new RelayCommand(_ => ExecuteCancelCreate()); // Lukker "Opret møde" uden at gemme
 
-			LoadMeetings();
+			LoadMeetings(); // Viser den nuværende måned fra start
 		}
 
 		public Employee CurrentEmployee { get; }
 
 		private DateTime _displayedMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
-		public DateTime DisplayedMonth
+		public DateTime DisplayedMonth // Første dag i den viste måned
 		{
 			get => _displayedMonth;
 			set
@@ -71,7 +70,7 @@ namespace Core.ViewModels
 			}
 		}
 
-		public string MonthTitle
+		public string MonthTitle // Overskrift til kalenderen, fx "December 2026"
 		{
 			get
 			{
@@ -82,9 +81,9 @@ namespace Core.ViewModels
 
 
 		// Properties
-		public ObservableCollection<Meeting> MeetingList { get; } = new ObservableCollection<Meeting>();
+		public ObservableCollection<Meeting> MeetingList { get; } = new ObservableCollection<Meeting>(); // Alle møder i den viste måned
 
-		public ObservableCollection<CalendarDay> CalendarDays { get; } = new ObservableCollection<CalendarDay>();
+		public ObservableCollection<CalendarDay> CalendarDays { get; } = new ObservableCollection<CalendarDay>(); // Dagene i gitteret, også de grå dage fra forrige og næste måned
 
 		private Meeting? _selectedMeeting;
 		public Meeting? SelectedMeeting
@@ -98,7 +97,7 @@ namespace Core.ViewModels
 		}
 
 		private bool _isMeetingDetailsVisible;
-		public bool IsMeetingDetailsVisible
+		public bool IsMeetingDetailsVisible // Styrer, om møde-detaljerne vises
 		{
 			get => _isMeetingDetailsVisible;
 			set
@@ -109,7 +108,7 @@ namespace Core.ViewModels
 		}
 
 		private bool _isCreateMeetingVisible;
-		public bool IsCreateMeetingVisible
+		public bool IsCreateMeetingVisible // Styrer, om "Opret møde"-dialogen vises
 		{
 			get => _isCreateMeetingVisible;
 			set
@@ -163,7 +162,7 @@ namespace Core.ViewModels
 			}
 		}
 
-		public List<string> PlatformList { get; } = new List<string> { "Microsoft Teams", "Zoom", "Fysisk møde" };
+		public List<string> PlatformList { get; } = new List<string> { "Microsoft Teams", "Zoom", "Fysisk møde" }; // Valgmuligheder i platform-dropdownen
 
 		private string _selectedPlatform = "Microsoft Teams";
 		public string SelectedPlatform
@@ -187,9 +186,9 @@ namespace Core.ViewModels
 			}
 		}
 
-		public ObservableCollection<Customer> ParticipantSearchResults { get; } = new ObservableCollection<Customer>();
+		public ObservableCollection<Customer> ParticipantSearchResults { get; } = new ObservableCollection<Customer>(); // Kunder fundet ved søgning
 
-		public ObservableCollection<Customer> SelectedParticipants { get; } = new ObservableCollection<Customer>();
+		public ObservableCollection<Customer> SelectedParticipants { get; } = new ObservableCollection<Customer>(); // Kunder valgt som deltagere på det nye møde
 
 		private string _description = string.Empty;
 		public string Description
@@ -216,78 +215,78 @@ namespace Core.ViewModels
 		public ICommand CancelCreateCommand { get; }
 
 		// Methods
-		private void LoadMeetings()
+		private void LoadMeetings() // Henter månedens møder og bygger kalendergitteret bagefter
 		{
-			MeetingList.Clear();
+			MeetingList.Clear(); // Fjerner de gamle møder
 
-			foreach (Meeting meeting in _meetingRepository.GetByMonth(
+			foreach (Meeting meeting in _meetingRepository.GetByMonth( // Henter medarbejderens møder for den viste måned
 				CurrentEmployee.EmployeeId, DisplayedMonth.Year, DisplayedMonth.Month))
 			{
-				MeetingList.Add(meeting);
+				MeetingList.Add(meeting); // Lægger mødet i listen
 			}
 
-			BuildCalendarDays();
+			BuildCalendarDays(); // Bygger gitteret ud fra de hentede møder
 		}
 
-		private void BuildCalendarDays()
+		private void BuildCalendarDays() // Laver ét CalendarDay pr. dag i gitteret, startende på mandagen i ugen med den 1.
 		{
-			CalendarDays.Clear();
+			CalendarDays.Clear(); // Tømmer gitteret, så vi starter forfra
 
-			int daysFromMonday = ((int)DisplayedMonth.DayOfWeek + 6) % 7;
-			DateTime firstShownDay = DisplayedMonth.AddDays(-daysFromMonday);
+			int daysFromMonday = ((int)DisplayedMonth.DayOfWeek + 6) % 7; // Hvor mange dage den 1. ligger efter mandag (mandag = 0, søndag = 6)
+			DateTime firstShownDay = DisplayedMonth.AddDays(-daysFromMonday); // Gitterets første dag: mandagen i ugen med den 1.
 
-			int daysInMonth = DateTime.DaysInMonth(DisplayedMonth.Year, DisplayedMonth.Month);
-			int weeks = (int)Math.Ceiling((daysFromMonday + daysInMonth) / 7.0);
+			int daysInMonth = DateTime.DaysInMonth(DisplayedMonth.Year, DisplayedMonth.Month); // Antal dage i måneden (28-31)
+			int weeks = (int)Math.Ceiling((daysFromMonday + daysInMonth) / 7.0); // Antal uger, rundet op, så gitteret slutter på en søndag
 
-			for (int i = 0; i < weeks * 7; i++)
+			for (int i = 0; i < weeks * 7; i++) // Én runde pr. dag i gitteret (uger × 7)
 			{
-				DateTime date = firstShownDay.AddDays(i);
+				DateTime date = firstShownDay.AddDays(i); // Dagen i den aktuelle celle
 
-				List<Meeting> meetingsThatDay = MeetingList
-					.Where(meeting => meeting.Date.Date == date.Date)
-					.OrderBy(meeting => meeting.StartTime)
-					.ToList();
+				List<Meeting> meetingsThatDay = MeetingList // Finder dagens møder
+					.Where(meeting => meeting.Date.Date == date.Date) // Beholder kun møder på netop denne dato
+					.OrderBy(meeting => meeting.StartTime) // Sorterer efter starttid
+					.ToList(); // Gør resultatet til en liste
 
-				CalendarDays.Add(new CalendarDay(
-					date,
-					date.Month == DisplayedMonth.Month,
-					date.Date == DateTime.Today,
-					ISOWeek.GetWeekOfYear(date),
-					meetingsThatDay));
+				CalendarDays.Add(new CalendarDay( // Laver cellen og lægger den i gitteret
+					date, // Datoen
+					date.Month == DisplayedMonth.Month, // Hører dagen til den viste måned? (false = grå dag)
+					date.Date == DateTime.Today, // Er det i dag?
+					ISOWeek.GetWeekOfYear(date), // Ugenummer (som i Danmark)
+					meetingsThatDay)); // Dagens møder
 			}
 		}
 
-		private void ExecutePreviousMonth()
+		private void ExecutePreviousMonth() // Flytter en måned tilbage og henter møderne igen
 		{
 			DisplayedMonth = DisplayedMonth.AddMonths(-1);
 			LoadMeetings();
 		}
 
-		private void ExecuteNextMonth()
+		private void ExecuteNextMonth() // Flytter en måned frem og henter møderne igen
 		{
 			DisplayedMonth = DisplayedMonth.AddMonths(1);
 			LoadMeetings();
 		}
 
-		private void ExecuteToday()
+		private void ExecuteToday() // Hopper tilbage til den nuværende måned
 		{
 			DisplayedMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
 			LoadMeetings();
 		}
 
-		private void ExecuteOpenMeeting(Meeting meeting)
+		private void ExecuteOpenMeeting(Meeting meeting) // Viser detaljerne for det valgte møde
 		{
 			SelectedMeeting = meeting;
 			IsMeetingDetailsVisible = true;
 		}
 
-		private void ExecuteCloseMeetingDetails()
+		private void ExecuteCloseMeetingDetails() // Lukker møde-detaljerne
 		{
 			IsMeetingDetailsVisible = false;
 			SelectedMeeting = null;
 		}
 
-		private void ExecuteOpenCreateMeeting()
+		private void ExecuteOpenCreateMeeting() // Åbner "Opret møde" med en tom formular
 		{
 			Title = string.Empty;
 			MeetingDate = DateTime.Today;
@@ -302,7 +301,7 @@ namespace Core.ViewModels
 			IsCreateMeetingVisible = true;
 		}
 
-		private void ExecuteSearchParticipant()
+		private void ExecuteSearchParticipant() // Søger efter kunder, der kan tilføjes som deltagere
 		{
 			ParticipantSearchResults.Clear();
 
@@ -312,7 +311,7 @@ namespace Core.ViewModels
 			}
 		}
 
-		private void ExecuteAddParticipant(Customer customer)
+		private void ExecuteAddParticipant(Customer customer) // Tilføjer en kunde som deltager, hvis kunden ikke allerede er valgt
 		{
 			foreach (Customer participant in SelectedParticipants)
 			{
@@ -325,12 +324,12 @@ namespace Core.ViewModels
 			SelectedParticipants.Add(customer);
 		}
 
-		private void ExecuteRemoveParticipant(Customer customer)
+		private void ExecuteRemoveParticipant(Customer customer) // Fjerner en kunde fra deltagerlisten
 		{
 			SelectedParticipants.Remove(customer);
 		}
 
-		private void ExecuteCreateMeeting()
+		private void ExecuteCreateMeeting() // Gemmer mødet. Deltagerne bliver til tekst, og første deltager bliver mødets kunde
 		{
 			List<string> names = new List<string>();
 
@@ -352,7 +351,7 @@ namespace Core.ViewModels
 			LoadMeetings();
 		}
 
-		private void ExecuteCancelCreate()
+		private void ExecuteCancelCreate() // Lukker "Opret møde" uden at gemme
 		{
 			IsCreateMeetingVisible = false;
 		}

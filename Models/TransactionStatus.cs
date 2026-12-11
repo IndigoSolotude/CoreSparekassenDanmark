@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Models
 {
-	public enum TransactionStatus
+	public enum TransactionStatus // Hvor langt en overførsel er nået
 	{
 		Pending,
 		Processing,

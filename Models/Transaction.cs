@@ -4,15 +4,15 @@ using System.Text;
 
 namespace Core.Models
 {
-	public class Transaction
+	public class Transaction // En overførsel mellem to konti
 	{
 		public int TransactionId { get; }
-		public int? FixedTransferId { get; set; }
+		public int? FixedTransferId { get; set; } // ? fordi kun overførsler fra en fast overførsel har et id
 		public int DebitAccountId { get; }
 		public int CreditAccountId { get; }
 		public bool IsFixedTransfer { get; set; }
-		public TransactionType TransactionType { get; set; }
-		public TransactionStatus TransactionStatus { get; set; }
+		public TransactionType TransactionType { get; set; } // InstantTransfer eller StandardTransfer
+		public TransactionStatus TransactionStatus { get; set; } // Pending, Processing eller Completed
 		public DateTime TransactionDate { get; set; }
 		public decimal TransactionAmount { get; set; }
 		public string Reference { get; set; }
@@ -35,9 +35,9 @@ namespace Core.Models
 		}
 
 
-		public bool ValidateTransaction(Account debitAccount)
+		public bool ValidateTransaction(Account debitAccount) // Tjekker, om overførslen kan gennemføres
 		{
-			if (TransactionAmount <= 0) // Hvis saldoen er under 0
+			if (TransactionAmount <= 0) // Hvis beløbet er under 0
 			{
 				return false;
 			}
