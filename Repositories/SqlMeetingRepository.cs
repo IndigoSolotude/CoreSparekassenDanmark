@@ -12,7 +12,7 @@ namespace Core.Repositories
 
 		private const string SelectColumns =
 			"MeetingId, EmployeeId, CustomerId, Title, [Date], StartTime, EndTime, " +
-			"MeetingDescription, Participants, MeetingPlatform, Status";
+			"MeetingDescription, Participants, MeetingPlatform";
 
 		public SqlMeetingRepository(string connectionString)
 		{
@@ -26,10 +26,10 @@ namespace Core.Repositories
 
 			string sql = "INSERT INTO Meeting (EmployeeId, CustomerId, Title, [Date], " +
 						 "StartTime, EndTime, MeetingDescription, Participants, " +
-						 "MeetingPlatform, Status) " +
+						 "MeetingPlatform) " +
 						 "VALUES (@employeeId, @customerId, @title, @date, " +
 						 "@startTime, @endTime, @meetingDescription, @participants, " +
-						 "@meetingPlatform, @status)";
+						 "@meetingPlatform)";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, meeting);
@@ -117,7 +117,7 @@ namespace Core.Repositories
 						 "[Date] = @date, StartTime = @startTime, EndTime = @endTime, " +
 						 "MeetingDescription = @meetingDescription, " +
 						 "Participants = @participants, " +
-						 "MeetingPlatform = @meetingPlatform, Status = @status " +
+						 "MeetingPlatform = @meetingPlatform " +
 						 "WHERE MeetingId = @meetingId";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
@@ -151,7 +151,6 @@ namespace Core.Repositories
 			command.Parameters.AddWithValue("@meetingDescription", meeting.MeetingDescription);
 			command.Parameters.AddWithValue("@participants", meeting.Participants);
 			command.Parameters.AddWithValue("@meetingPlatform", meeting.MeetingPlatform);
-			command.Parameters.AddWithValue("@status", meeting.Status);
 		}
 
 		private static Meeting ReadMeeting(SqlDataReader reader)
@@ -166,8 +165,7 @@ namespace Core.Repositories
 				(DateTime)reader["EndTime"],
 				reader["MeetingDescription"] as string ?? string.Empty,
 				reader["Participants"] as string ?? string.Empty,
-				reader["MeetingPlatform"] as string ?? string.Empty,
-				(string)reader["Status"]);
+				reader["MeetingPlatform"] as string ?? string.Empty);
 		}
 	}
 }

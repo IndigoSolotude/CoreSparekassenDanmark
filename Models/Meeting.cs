@@ -16,12 +16,11 @@ namespace Core.Models
 		public string MeetingDescription { get; set; }
 		public string Participants { get; set; }
 		public string MeetingPlatform { get; set; }
-		public string Status { get; set; }
 
 		public Meeting(int meetingId, int employeeId, int customerId, string title,
 			DateTime date, DateTime startTime, DateTime endTime,
 			string meetingDescription, string participants,
-			string meetingPlatform, string status)
+			string meetingPlatform)
 		{
 			MeetingId = meetingId;
 			EmployeeId = employeeId;
@@ -33,7 +32,6 @@ namespace Core.Models
 			MeetingDescription = meetingDescription;
 			Participants = participants;
 			MeetingPlatform = meetingPlatform;
-			Status = status;
 		}
 	}
 }
