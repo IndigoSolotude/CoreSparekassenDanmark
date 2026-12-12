@@ -115,19 +115,6 @@ namespace Core.Repositories
 			command.ExecuteNonQuery();
 		}
 
-		public void Delete(int id)
-		{
-			using SqlConnection connection = new SqlConnection(_connectionString);
-			connection.Open();
-
-			string sql = "DELETE FROM FixedTransfer WHERE FixedTransferId = @id";
-
-			using SqlCommand command = new SqlCommand(sql, connection);
-			command.Parameters.AddWithValue("@id", id);
-
-			command.ExecuteNonQuery();
-		}
-
 		private static void AddParameters(SqlCommand command, FixedTransfer fixedTransfer)
 		{
 			command.Parameters.AddWithValue("@employeeId", fixedTransfer.EmployeeId);

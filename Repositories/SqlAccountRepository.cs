@@ -136,19 +136,6 @@ namespace Core.Repositories
 			command.ExecuteNonQuery();
 		}
 
-		public void Delete(int id)
-		{
-			using SqlConnection connection = new SqlConnection(_connectionString);
-			connection.Open();
-
-			string sql = "DELETE FROM Account WHERE AccountId = @id";
-
-			using SqlCommand command = new SqlCommand(sql, connection);
-			command.Parameters.AddWithValue("@id", id);
-
-			command.ExecuteNonQuery();
-		}
-
 		private static void AddParameters(SqlCommand command, Account account)
 		{
 			command.Parameters.AddWithValue("@customerId", account.CustomerId);

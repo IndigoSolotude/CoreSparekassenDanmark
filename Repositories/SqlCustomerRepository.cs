@@ -121,19 +121,6 @@ namespace Core.Repositories
 			command.ExecuteNonQuery();
 		}
 
-		public void Delete(int id) // Sletter kunden med det id
-		{
-			using SqlConnection connection = new SqlConnection(_connectionString);
-			connection.Open();
-
-			string sql = "DELETE FROM Customer WHERE CustomerId = @id"; // Sletter kun den kunde, der har det id
-
-			using SqlCommand command = new SqlCommand(sql, connection);
-			command.Parameters.AddWithValue("@id", id);
-
-			command.ExecuteNonQuery();
-		}
-
 		private static void AddParameters(SqlCommand command, Customer customer) // Hjælper: sætter kundens værdier ind i parametrene, så Add og Update ikke gentager det
 		{
 			command.Parameters.AddWithValue("@firstName", customer.FirstName);
