@@ -143,7 +143,7 @@ namespace Core.Repositories
 		private static void AddParameters(SqlCommand command, Meeting meeting)
 		{
 			command.Parameters.AddWithValue("@employeeId", meeting.EmployeeId);
-			command.Parameters.AddWithValue("@customerId", meeting.CustomerId);
+			command.Parameters.AddWithValue("@customerId", (object?)meeting.CustomerId ?? DBNull.Value);
 			command.Parameters.AddWithValue("@title", meeting.Title);
 			command.Parameters.AddWithValue("@date", meeting.Date);
 			command.Parameters.AddWithValue("@startTime", meeting.StartTime);
@@ -158,7 +158,7 @@ namespace Core.Repositories
 			return new Meeting(
 				(int)reader["MeetingId"],
 				(int)reader["EmployeeId"],
-				(int)reader["CustomerId"],
+				reader["CustomerId"] as int?,
 				(string)reader["Title"],
 				(DateTime)reader["Date"],
 				(DateTime)reader["StartTime"],
