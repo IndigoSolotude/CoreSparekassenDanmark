@@ -1,0 +1,14 @@
+USE SparekassenDB;
+GO
+
+CREATE TABLE AuditLog(
+AuditLogId INT IDENTITY(1,1) NOT NULL,
+AuditLogTableName NVARCHAR(200) NOT NULL,
+AuditLogAction NVARCHAR(20) NOT NULL,
+AuditLogRecordId INT NOT NULL,
+AuditLogChangedBy NVARCHAR(200) NOT NULL CONSTRAINT DF_AuditLog_AuditLogChangedBy DEFAULT ORIGINAL_LOGIN(),
+AuditLogChangedDate DATETIME2 NOT NULL CONSTRAINT DF_AuditLog_AuditLogChangedDate DEFAULT SYSDATETIME(),
+CONSTRAINT PK_AuditLog PRIMARY KEY (AuditLogId),
+CONSTRAINT CK_AuditLog_AuditLogAction CHECK (AuditLogAction IN ('INSERT', 'UPDATE', 'DELETE'))
+);
+GO
