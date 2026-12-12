@@ -27,3 +27,8 @@ EXEC sp_rename 'Employee.Email', 'EmployeeEmail', 'COLUMN';
 
 EXEC sp_rename 'Employee.PhoneNumber', 'EmployeePhoneNumber', 'COLUMN';
 GO
+
+ALTER TABLE Employee DROP COLUMN PassWordHash;
+
+ALTER TABLE Employee ADD CONSTRAINT CK_Employee_Position CHECK (Position IN ('Administration', 'Advisor', 'Trainee'));
+GO

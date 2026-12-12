@@ -11,3 +11,9 @@ CONSTRAINT FK_DocumentEmployee_Document FOREIGN KEY (DocumentId)
 REFERENCES Document(DocumentId)
 );
 GO
+
+ALTER TABLE DocumentEmployee DROP CONSTRAINT FK_DocumentEmployee_Document;
+
+ALTER TABLE DocumentEmployee ADD CONSTRAINT FK_DocumentEmployee_Document FOREIGN KEY (DocumentId)
+REFERENCES Document(DocumentId) ON DELETE CASCADE;
+GO

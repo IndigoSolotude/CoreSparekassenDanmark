@@ -11,3 +11,9 @@ CONSTRAINT FK_NewsEmployee_News FOREIGN KEY (NewsId)
 REFERENCES News(NewsId)
 );
 GO
+
+ALTER TABLE NewsEmployee DROP CONSTRAINT FK_NewsEmployee_News;
+
+ALTER TABLE NewsEmployee ADD CONSTRAINT FK_NewsEmployee_News FOREIGN KEY (NewsId)
+REFERENCES News(NewsId) ON DELETE CASCADE;
+GO

@@ -23,3 +23,7 @@ CONSTRAINT CK_Transaction_TransactionStatus CHECK (TransactionStatus IN ('Pendin
 CONSTRAINT CK_Transaction_TransactionDifferentAccounts CHECK (TransactionDebitAccountId <> TransactionCreditAccountId)
 );
 GO
+
+ALTER TABLE [Transaction] DROP CONSTRAINT CK_Transaction_TransactionStatus;
+ALTER TABLE [Transaction] DROP COLUMN TransactionStatus;
+GO

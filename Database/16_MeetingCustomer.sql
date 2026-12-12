@@ -11,3 +11,10 @@ CONSTRAINT FK_MeetingCustomer_Meeting FOREIGN KEY (MeetingId)
 REFERENCES Meeting(MeetingId)
 );
 GO
+
+ALTER TABLE MeetingCustomer DROP CONSTRAINT FK_MeetingCustomer_Meeting;
+
+ALTER TABLE MeetingCustomer ADD CONSTRAINT FK_MeetingCustomer_Meeting FOREIGN KEY (MeetingId)
+REFERENCES Meeting(MeetingId) ON DELETE CASCADE;
+GO
+
