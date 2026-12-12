@@ -154,8 +154,8 @@ namespace Core.Repositories
 		}
 
 		private const string AvailableAmountColumns = // Kolonnerne, der hentes fra AvailableAmount
-	"AvailableAmountId, CustomerId, Salary, RentalIncome, ChildBenefit, " +
-	"HousingExpense, LoanAndRepayment, InsuranceAndSubscriptions, AvailableAmountUpdatedDate";
+		"AvailableAmountId, CustomerId, Salary, RentalIncome, ChildBenefit, " +
+		"HousingExpense, LoanAndRepayment, InsuranceAndSubscriptions, AvailableAmountUpdatedDate";
 
 		public AvailableAmount? GetAvailableAmount(int customerId) // Henter kundens rådighedsbeløb. null, hvis kunden ikke har et
 		{
