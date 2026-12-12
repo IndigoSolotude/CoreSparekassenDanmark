@@ -7,6 +7,7 @@ namespace Core.Models
 	public class FixedTransfer // En fast overførsel, der gentages med et interval
 	{
 		public int FixedTransferId { get; }
+		public int EmployeeId { get; } // Medarbejderen, der har oprettet overførslen
 		public int DebitAccountId { get; }
 		public int CreditAccountId { get; }
 		public decimal Amount { get; set; }
@@ -17,11 +18,12 @@ namespace Core.Models
 		public string Status { get; set; }
 		public string RecipientName { get; set; } // Modtagerens navn
 
-		public FixedTransfer(int fixedTransferId, int debitAccountId, int creditAccountId,
+		public FixedTransfer(int fixedTransferId, int employeeId, int debitAccountId, int creditAccountId,
 			decimal amount, TransactionInterval interval, DateTime startDate,
 			DateTime endDate, string description, string status, string recipientName)
 		{
 			FixedTransferId = fixedTransferId;
+			EmployeeId = employeeId;
 			DebitAccountId = debitAccountId;
 			CreditAccountId = creditAccountId;
 			Amount = amount;

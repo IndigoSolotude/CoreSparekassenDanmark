@@ -273,9 +273,10 @@ namespace Core.ViewModels
                 return;
             }
 
-            _fixedTransferRepository.Delete(SelectedFixedTransfer.FixedTransferId);
-            FinishWithReceipt("Overførslen er slettet");
-        }
+			SelectedFixedTransfer.Status = "Annulleret";
+			_fixedTransferRepository.Update(SelectedFixedTransfer);
+			FinishWithReceipt("Overførslen er annulleret"); // Annuleret er bare noget jeg fandt på. Jeg tænker lige vi skal have revideret hvad vi kalder handlingen - Noa
+		}
 
         private void ExecuteSave()
         {
@@ -313,7 +314,7 @@ namespace Core.ViewModels
                 return;
             }
 
-            FixedTransfer fixedTransfer = new FixedTransfer(0, Account.AccountId, creditAccount.AccountId, Amount, SelectedInterval, StartDate, EndDate, Description, SelectedStatus, RecipientName);
+            FixedTransfer fixedTransfer = new FixedTransfer(0, _employee.EmployeeId, Account.AccountId, creditAccount.AccountId, Amount, SelectedInterval, StartDate, EndDate, Description, SelectedStatus, RecipientName);
 
             _fixedTransferRepository.Add(fixedTransfer);
             FinishWithReceipt("Overførslen er oprettet");

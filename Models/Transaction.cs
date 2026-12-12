@@ -7,28 +7,25 @@ namespace Core.Models
 	public class Transaction // En overførsel mellem to konti
 	{
 		public int TransactionId { get; }
+		public int EmployeeId { get; } // Medarbejderen, der har oprettet overførslen
 		public int? FixedTransferId { get; set; } // ? fordi kun overførsler fra en fast overførsel har et id
 		public int DebitAccountId { get; }
 		public int CreditAccountId { get; }
 		public bool IsFixedTransfer { get; set; }
 		public TransactionType TransactionType { get; set; } // InstantTransfer eller StandardTransfer
-		public TransactionStatus TransactionStatus { get; set; } // Pending, Processing eller Completed
 		public DateTime TransactionDate { get; set; }
 		public decimal TransactionAmount { get; set; }
 		public string Reference { get; set; }
 
-		public Transaction(int transactionId, int? fixedTransferId, int debitAccountId,
-			int creditAccountId, bool isFixedTransfer, TransactionType transactionType,
-			TransactionStatus transactionStatus, DateTime transactionDate,
-			decimal transactionAmount, string reference)
+		public Transaction(int transactionId, int employeeId, int? fixedTransferId, int debitAccountId, int creditAccountId, bool isFixedTransfer, TransactionType transactionType, DateTime transactionDate, decimal transactionAmount, string reference)
 		{
 			TransactionId = transactionId;
+			EmployeeId = employeeId;
 			FixedTransferId = fixedTransferId;
 			DebitAccountId = debitAccountId;
 			CreditAccountId = creditAccountId;
 			IsFixedTransfer = isFixedTransfer;
 			TransactionType = transactionType;
-			TransactionStatus = transactionStatus;
 			TransactionDate = transactionDate;
 			TransactionAmount = transactionAmount;
 			Reference = reference;

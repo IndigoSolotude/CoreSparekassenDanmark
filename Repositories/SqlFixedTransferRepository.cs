@@ -11,7 +11,7 @@ namespace Core.Repositories
 		private readonly string _connectionString;
 
 		private const string SelectColumns =
-			"FixedTransferId, DebitAccountId, CreditAccountId, TransactionAmount, [Interval], " +
+			"FixedTransferId, EmployeeId, DebitAccountId, CreditAccountId, TransactionAmount, [Interval], " +
 			"StartDate, EndDate, Description, Status, RecipientName";
 
 		public SqlFixedTransferRepository(string connectionString)
@@ -24,9 +24,9 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO FixedTransfer (DebitAccountId, CreditAccountId, TransactionAmount, [Interval], " +
+			string sql = "INSERT INTO FixedTransfer (EmployeeId, DebitAccountId, CreditAccountId, TransactionAmount, [Interval], " +
 						 "StartDate, EndDate, Description, Status, RecipientName) " +
-						 "VALUES (@debitAccountId, @creditAccountId, @amount, @interval, " +
+						 "VALUES (@employeeId, @debitAccountId, @creditAccountId, @amount, @interval, " +
 						 "@startDate, @endDate, @description, @status, @recipientName)";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
@@ -103,8 +103,7 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			// Konti (DebitAccountId og CreditAccountId) ændres ikke her
-			string sql = "UPDATE FixedTransfer SET TransactionAmount = @amount, [Interval] = @interval, " +
+			string sql = "UPDATE FixedTransfer SET TransactionAmount = @amount, [Interval] = @interval, " + // Konti, altså debit/credit account samt EmployeeId ændres ikke her
 						 "StartDate = @startDate, EndDate = @endDate, Description = @description, " +
 						 "Status = @status, RecipientName = @recipientName " +
 						 "WHERE FixedTransferId = @fixedTransferId";
@@ -131,6 +130,7 @@ namespace Core.Repositories
 
 		private static void AddParameters(SqlCommand command, FixedTransfer fixedTransfer)
 		{
+			command.Parameters.AddWithValue("@employeeId", fixedTransfer.EmployeeId);
 			command.Parameters.AddWithValue("@debitAccountId", fixedTransfer.DebitAccountId);
 			command.Parameters.AddWithValue("@creditAccountId", fixedTransfer.CreditAccountId);
 			command.Parameters.AddWithValue("@amount", fixedTransfer.Amount);
@@ -146,6 +146,7 @@ namespace Core.Repositories
 		{
 			return new FixedTransfer(
 				(int)reader["FixedTransferId"],
+				(int)reader["EmployeeId"],
 				(int)reader["DebitAccountId"],
 				(int)reader["CreditAccountId"],
 				(decimal)reader["TransactionAmount"],

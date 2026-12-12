@@ -49,8 +49,8 @@ namespace Core.ViewModels
 					ExecuteRemoveParticipant(customer);
 				}
 			});
-			CreateMeetingCommand = new RelayCommand(_ => ExecuteCreateMeeting(), // Gemmer mødet. Kræver en titel og mindst én deltager
-				_ => !string.IsNullOrWhiteSpace(Title) && SelectedParticipants.Count > 0);
+			CreateMeetingCommand = new RelayCommand(_ => ExecuteCreateMeeting(), // Gemmer mødet. Kræver en titel
+				_ => !string.IsNullOrWhiteSpace(Title));
 			CancelCreateCommand = new RelayCommand(_ => ExecuteCancelCreate()); // Lukker "Opret møde" uden at gemme
 
 			LoadMeetings(); // Viser den nuværende måned fra start
@@ -341,7 +341,7 @@ namespace Core.ViewModels
 			names.Add(CurrentEmployee.FirstName + " " + CurrentEmployee.LastName);
 
 			string participantsText = string.Join(", ", names);
-			int customerId = SelectedParticipants[0].CustomerId;
+			int? customerId = SelectedParticipants.Count > 0 ? SelectedParticipants[0].CustomerId : null;
 
 			Meeting meeting = new Meeting(0, CurrentEmployee.EmployeeId, customerId, Title, MeetingDate, StartTime, EndTime, Description, participantsText, SelectedPlatform);
 
