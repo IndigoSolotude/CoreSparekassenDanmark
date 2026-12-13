@@ -9,16 +9,13 @@ namespace Core.ViewModels
 	public class MainViewModel : ViewModelBase
 	{
 		// Fields
-		private readonly ICustomerRepository _customerRepository;
-		private readonly IAccountRepository _accountRepository;
-		private readonly ITransactionRepository _transactionRepository;
-		private readonly ICaseRepository _caseRepository;
-		private readonly IFollowUpEventRepository _followUpEventRepository;
-		private readonly IFixedTransferRepository _fixedTransferRepository;
-		private readonly IMeetingRepository _meetingRepository;
-		private readonly INewsRepository _newsRepository;
-		private readonly IInformationLibraryRepository _informationLibraryRepository;
-		private readonly IEmployeeRepository _employeeRepository;
+		private ICustomerRepository _customerRepository = null!; // Repositories oprettes først efter login (null! = "får en værdi, før de bruges")
+		private IAccountRepository _accountRepository = null!;
+		private ITransactionRepository _transactionRepository = null!;
+		private ICaseRepository _caseRepository = null!;
+		private IFixedTransferRepository _fixedTransferRepository = null!;
+		private INewsRepository _newsRepository = null!;
+		private IInformationLibraryRepository _informationLibraryRepository = null!;
 		private readonly int _informationLibraryId = 1; // 1 fordi vi kun har det ene library i Databasen -- Rakul og Noa: Snak lige angående denne logik
 		private ViewModelBase? _currentViewModel;
 
@@ -55,57 +52,73 @@ namespace Core.ViewModels
 			}
 		}
 
-		private ViewModelBase? _previousViewModel; // Dette Field "husker" hvilket View, der var navigeret væk fra; så hvis User trykker "Tilbage", navigeres man tilbage til tidligere View
+		private ViewModelBase? _previousViewModel; // Dette Field "husker" hvilket View, der var navigeret væk fra; så hvis vores bruger trykker på tilbage-knappen navigeres man tilbage til tidligere view
+		private Customer? _selectedCustomer; // Kunden brugeren arbejder med - det er basically programmet (mainviewmodel) som husker her
 
 		public ICommand NavigateCommand { get; } // get; er == {readOnly}
 		public ICommand LogoutCommand { get; } // _ => ExecuteLogout() --- Dette betyder, at commanden får en parameter ind, men vælger at ignorerer den
 
 		// Constructor
-		public MainViewModel(
-		   ICustomerRepository customerRepository,
-		   IAccountRepository accountRepository,
-		   ITransactionRepository transactionRepository,
-		   ICaseRepository caseRepository,
-		   IFollowUpEventRepository followUpEventRepository,
-		   IFixedTransferRepository fixedTransferRepository,
-		   IMeetingRepository meetingRepository,
-		   INewsRepository newsRepository,
-		   IInformationLibraryRepository informationLibraryRepository,
-		   IEmployeeRepository employeeRepository)
+		public MainViewModel()
 		{
-			_customerRepository = customerRepository;
-			_accountRepository = accountRepository;
-			_transactionRepository = transactionRepository;
-			_caseRepository = caseRepository;
-			_followUpEventRepository = followUpEventRepository;
-			_fixedTransferRepository = fixedTransferRepository;
-			_meetingRepository = meetingRepository;
-			_newsRepository = newsRepository;
-			_informationLibraryRepository = informationLibraryRepository;
-			_employeeRepository = employeeRepository;
 			NavigateCommand = new RelayCommand(ExecuteNavigate);
 			LogoutCommand = new RelayCommand(_ => ExecuteLogout());
-			var loginViewModel = new LoginViewModel(_employeeRepository);
-			loginViewModel.LoginSucceeded += OnLoginSucceeded;
-			CurrentViewModel = loginViewModel;
+			ShowLogin(); // Første skærm er login
 		}
 
 		// Methods
 		private void ExecuteNavigate(object? parameter) // object er typen (string, int etc) --- ? betyder, at den gerne må stå tom == null 
 		{
-
+			switch (parameter as string) // Menuens knap sender sit navn med
+			{
+				case "Dashboard":
+					ShowDashboard();
+					break;
+				case "Kunder":
+					ShowCustomerSearch(string.Empty); // Tom søgning = ingen forudfyldt tekst
+					break;
+				case "Bibliotek":
+					ShowLibrary();
+					break;
+			}
 		}
 
-		private void ExecuteLogout()
+		private void ExecuteLogout() // Logger ud og viser login igen
 		{
+			CurrentEmployee = null;
+			IsLoggedIn = false;
+			_selectedCustomer = null;
+			ShowLogin();
+		}
 
+		private void ShowLogin() // Viser login-skærmen
+		{
+			var loginViewModel = new LoginViewModel();
+			loginViewModel.LoginSucceeded += OnLoginSucceeded; // Klokke: Login lykkedes
+			CurrentViewModel = loginViewModel;
 		}
 
 		private void OnLoginSucceeded(object? sender, Employee employee)
 		{
+			if (sender is LoginViewModel loginViewModel) // sender er den, der ringede med klokken, altså vores login
+			{
+				CreateRepositories(loginViewModel.ConnectionString); // Forbindelsen er først gyldig nu, hvor login er lykkedes
+			}
+
 			CurrentEmployee = employee; // Husker hvem der er logget ind -- En af vores tre brugere
 			IsLoggedIn = true;
 			ShowDashboard(); // Dashboardet er første skærm efter login
+		}
+
+		private void CreateRepositories(string connectionString) // Opretter repositories, der bruger den indloggedes rettigheder
+		{
+			_customerRepository = new SqlCustomerRepository(connectionString);
+			_accountRepository = new SqlAccountRepository(connectionString);
+			_transactionRepository = new SqlTransactionRepository(connectionString);
+			_caseRepository = new SqlCaseRepository(connectionString);
+			_fixedTransferRepository = new SqlFixedTransferRepository(connectionString);
+			_newsRepository = new SqlNewsRepository(connectionString);
+			_informationLibraryRepository = new SqlInformationLibraryRepository(connectionString);
 		}
 
 
@@ -157,12 +170,32 @@ namespace Core.ViewModels
 		{
 			var customerSearchViewModel = new CustomerSearchViewModel(_customerRepository, searchText);
 			customerSearchViewModel.BackRequested += OnCustomerSearchBack; // Klokke: Vil gerne tilbage, tak
+			customerSearchViewModel.CustomerSelected += OnCustomerSelected; // Klokke: En kunde er valgt
 			CurrentViewModel = customerSearchViewModel;
 		}
 
 		private void OnCustomerSearchBack(object? sender, EventArgs e) // Brugeren vil tilbage til dashboardet
 		{
 			ShowDashboard();
+		}
+
+		private void OnCustomerSelected(object? sender, Customer customer) // Brugeren har valgt en kunde i søgningen
+		{
+			_selectedCustomer = customer; // Husker kunden så de næste skærme kan bruge den
+			ShowCustomerOverview();
+		}
+
+		private void ShowCustomerOverview() // Viser kundeoversigten for den valgte kunde
+		{
+			if (_selectedCustomer == null)
+			{
+				return; // Ingen kunde er valgt
+			}
+
+			var customerOverviewViewModel = new CustomerOverviewViewModel(_selectedCustomer, _accountRepository, _caseRepository, _customerRepository);
+			customerOverviewViewModel.AccountsRequested += OnAccountOverviewRequested; // Klokke: Vis konto
+			customerOverviewViewModel.AvailableAmountRequested += OnAvailableAmountRequested; // Klokke: Vis rådighedsbeløb
+			CurrentViewModel = customerOverviewViewModel;
 		}
 
 		private void OnLibraryRequested(object? sender, EventArgs e) // Brugeren vil se hele biblioteket
@@ -228,6 +261,102 @@ namespace Core.ViewModels
 		private void OnCreateDocumentCancelled(object? sender, EventArgs e) // Brugeren annullerede. Tilbage til dashboardet
 		{
 			ShowDashboard();
+		}
+
+		private void OnAccountOverviewRequested(object? sender, Customer customer) // Konto skal vises bruges af flere af vores views
+		{
+			ShowAccountOverview();
+		}
+
+		private void ShowAccountOverview() // Viser kundens konti
+		{
+			if (_selectedCustomer == null)
+			{
+				return; // Ingen kunde er valgt
+			}
+
+			var accountOverviewViewModel = new AccountOverviewViewModel(_selectedCustomer, _accountRepository, _transactionRepository);
+			accountOverviewViewModel.BackRequested += OnBackToCustomerOverview; // Klokke: Tilbage
+			accountOverviewViewModel.FixedTransfersRequested += OnFixedTransfersRequested; // Klokke: Faste overførsler
+			accountOverviewViewModel.CreateTransferRequested += OnCreateTransferRequested; // Klokke: Hurtig overførsel
+			CurrentViewModel = accountOverviewViewModel;
+		}
+
+		private void OnBackToCustomerOverview(object? sender, EventArgs e) // Tilbage til kundeoversigten bruges af flere af vores views
+		{
+			ShowCustomerOverview();
+		}
+
+		private void OnAvailableAmountRequested(object? sender, Customer customer) // Rådighedsbeløbet skal vises (bruges af to skærme)
+		{
+			ShowAvailableAmount();
+		}
+
+		private void ShowAvailableAmount() // Viser kundens rådighedsbeløb
+		{
+			if (_selectedCustomer == null)
+			{
+				return; // Ingen kunde er valgt
+			}
+
+			var availableAmountViewModel = new AvailableAmountViewModel(_selectedCustomer, _customerRepository);
+			availableAmountViewModel.EditFinancialInfoRequested += OnEditFinancialInfoRequested; // Klokke: Rediger
+			availableAmountViewModel.BackRequested += OnBackToCustomerOverview; // Klokke: Tilbage
+			CurrentViewModel = availableAmountViewModel;
+		}
+
+		private void OnEditFinancialInfoRequested(object? sender, Customer customer) // Brugeren vil redigere kundens (objketet) økonomi - Vi holder det simpelt i forhold til hvad man kan redigerer
+		{
+			ShowEditFinancialInfo();
+		}
+
+		private void ShowEditFinancialInfo() // Viser Rediger økonomi
+		{
+			if (_selectedCustomer == null)
+			{
+				return; // Ingen kunde er valgt
+			}
+
+			var editFinancialInfoViewModel = new EditFinancialInfoViewModel(_selectedCustomer, _customerRepository);
+			editFinancialInfoViewModel.BackRequested += OnBackToAvailableAmount; // Klokke: Tilbage
+			editFinancialInfoViewModel.AccountOverviewRequested += OnAccountOverviewRequested; // Klokke: Vis konto
+			CurrentViewModel = editFinancialInfoViewModel;
+		}
+
+		private void OnBackToAvailableAmount(object? sender, EventArgs e) // Tilbage til rådighedsbeløbet
+		{
+			ShowAvailableAmount();
+		}
+
+		private void OnFixedTransfersRequested(object? sender, Account account) // Brugeren vil se faste overførsler for en konto
+		{
+			if (_selectedCustomer == null || CurrentEmployee == null)
+			{
+				return; // Ingen kunde eller medarbejder
+			}
+
+			var fixedTransfersViewModel = new FixedTransfersViewModel(_selectedCustomer, CurrentEmployee, account, _accountRepository, _fixedTransferRepository);
+			fixedTransfersViewModel.BackRequested += OnBackToAccountOverview; // Klokke: Tilbage
+			fixedTransfersViewModel.AccountOverviewRequested += OnAccountOverviewRequested; // Klokke: Vis konti
+			CurrentViewModel = fixedTransfersViewModel;
+		}
+
+		private void OnCreateTransferRequested(object? sender, Account account) // Brugeren vil lave en hurtig overførsel fra en konto (altså vores quickTransfer)
+		{
+			if (_selectedCustomer == null || CurrentEmployee == null)
+			{
+				return; // Ingen kunde eller medarbejder
+			}
+
+			var createQuickTransferViewModel = new CreateQuickTransferViewModel(_selectedCustomer, CurrentEmployee, account, _accountRepository, _transactionRepository);
+			createQuickTransferViewModel.BackRequested += OnBackToAccountOverview; // Klokke: Tilbage
+			createQuickTransferViewModel.AccountOverviewRequested += OnAccountOverviewRequested; // Klokke: Vis konti
+			CurrentViewModel = createQuickTransferViewModel;
+		}
+
+		private void OnBackToAccountOverview(object? sender, EventArgs e) // Tilbage til kontooversigten (bruges af to skærme)
+		{
+			ShowAccountOverview();
 		}
 	}
 }
