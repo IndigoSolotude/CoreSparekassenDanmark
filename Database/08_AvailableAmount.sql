@@ -17,3 +17,8 @@ REFERENCES Customer(CustomerId),
 CONSTRAINT UQ_AvailableAmount_CustomerId UNIQUE (CustomerId)
 );
 GO
+
+--Ændring: Rådighedsbeløb udregnes i databasen
+ALTER TABLE AvailableAmount 
+ADD AvailableAmountTotal AS (Salary + RentalIncome + ChildBenefit - HousingExpense - LoanAndRepayment - InsuranceAndSubscriptions);
+GO
