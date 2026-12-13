@@ -5,9 +5,8 @@ using System.Text;
 
 namespace Core.Repositories
 {
-	public interface IEmployeeRepository : IRepository<Employee>
+	public interface IEmployeeRepository // Arver ikke fra IRepository, da vi kun har brug for den medarbejder, der er logget ind
 	{
-		Employee? GetByUsername(string username); // Finder en medarbejder ud fra brugernavn, bruges ved login
-		void Delete(int id); // Sletter medarbejderen (via ID) - Dog, tænker jeg ikke nødvendigvis denne er så nødvendig som andre, da vi på nuværende tidspunkt ikke har behov for det (med det kommer eventuelt til næste eksamen)
+		Employee? GetCurrentEmployee(); // Henter den medarbejder, der er logget ind via proceduren usp_GetCurrentEmployee (database gøgl)
 	}
 }
