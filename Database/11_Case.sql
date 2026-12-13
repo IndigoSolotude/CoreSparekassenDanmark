@@ -22,3 +22,8 @@ CONSTRAINT CK_Case_CaseStatus CHECK (CaseStatus IN ('New', 'Pending', 'Completed
 CONSTRAINT CK_Case_CaseAssignedDepartment CHECK (CaseAssignedDepartment IN ('Production', 'Housing', 'Investment', 'Pension', 'LocalBranch', 'Credit', 'Compliance', 'Legal', 'IT', 'Administration'))
 );
 GO
+
+ALTER TABLE [Case] DROP CONSTRAINT CK_Case_CaseAssignedDepartment;
+GO
+ALTER TABLE [Case] ADD CONSTRAINT CK_Case_CaseAssignedDepartment CHECK (CaseAssignedDepartment IN ('Production', 'Credit', 'Compliance', 'Legal', 'Administration'));
+GO

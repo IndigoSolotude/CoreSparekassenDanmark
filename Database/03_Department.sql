@@ -28,3 +28,9 @@ EXEC sp_rename 'Department.PhoneNumber', 'DepartmentPhoneNumber', 'COLUMN';
 
 EXEC sp_rename 'Department.Email', 'DepartmentEmail', 'COLUMN';
 GO
+
+ALTER TABLE Department DROP COLUMN DepartmentAddress, DepartmentPostalCode, DepartmentCity, DepartmentPhoneNumber, DepartmentEmail;
+GO
+
+ALTER TABLE Department ADD CONSTRAINT CK_Department CHECK (DepartmentName IN ('Production', 'Credit', 'Compliance', 'Legal', 'Administration'));
+GO
