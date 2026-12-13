@@ -128,7 +128,7 @@ namespace Core.ViewModels
             }
         }
 
-        private string _selectedStatus = "Aktiv";
+        private string _selectedStatus = "Active";
         public string SelectedStatus
         {
             get { return _selectedStatus; }
@@ -231,7 +231,7 @@ namespace Core.ViewModels
             StartDate = DateTime.Today;
             EndDate = DateTime.Today.AddYears(1);
             Description = string.Empty;
-            SelectedStatus = "Aktiv";
+            SelectedStatus = "Active";
             ErrorMessage = string.Empty;
             IsFormEnabled = false;
         }
@@ -273,7 +273,7 @@ namespace Core.ViewModels
                 return;
             }
 
-			SelectedFixedTransfer.Status = "Annulleret";
+			SelectedFixedTransfer.Status = "Cancelled";
 			_fixedTransferRepository.Update(SelectedFixedTransfer);
 			FinishWithReceipt("Overførslen er annulleret"); // Annuleret er bare noget jeg fandt på. Jeg tænker lige vi skal have revideret hvad vi kalder handlingen - Noa
 		}

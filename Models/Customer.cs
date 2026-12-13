@@ -7,7 +7,7 @@ namespace Core.Models
     public class Customer // En kunde i banken
     {
         public int CustomerId { get; }
-
+        public int EmployeeId { get; } // Som vi snakkede om - Dette bliver kundens rådgiver (altså vores Advisor login)
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
@@ -20,13 +20,11 @@ namespace Core.Models
         public DateTime RegistrationDate { get; set; }
         public string CustomerType { get; set; }
 
-        public Customer(int customerId, string firstName, string lastName, string email,
-                        string status, string ssn, string phoneNumber, string address,
-                        string zipCode, string city, DateTime registrationDate,
-                        string customerType)
+        public Customer(int customerId, int employeeId, string firstName, string lastName, string email, string status, string ssn, string phoneNumber, string address, string zipCode, string city, DateTime registrationDate, string customerType)
         {
             CustomerId = customerId;
-            FirstName = firstName;
+            EmployeeId = employeeId;
+			FirstName = firstName;
             LastName = lastName;
             Email = email;
             Status = status;

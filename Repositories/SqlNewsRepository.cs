@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Core.Models;
 using Microsoft.Data.SqlClient;
+using System.Data;
 
 namespace Core.Repositories
 {
@@ -22,7 +23,7 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO News (NewsCategoryId, Title, Content, CreatedDate) " +
+			string sql = "INSERT INTO News (NewsCategoryId, Title, Content, CreatedDate) " + // "StoredProcedureNavn"
 						 "VALUES (@newsCategoryId, @title, @content, @createdDate)";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
@@ -36,7 +37,7 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO News (NewsCategoryId, Title, Content, CreatedDate) " +
+			string sql = "INSERT INTO News (NewsCategoryId, Title, Content, CreatedDate) " + // "StoredProcedureNavn"
 						 "VALUES (@newsCategoryId, @title, @content, @createdDate); " +
 						 "INSERT INTO NewsEmployee (NewsId, EmployeeId) " +
 						 "VALUES (SCOPE_IDENTITY(), @employeeId)";

@@ -228,7 +228,7 @@ namespace Core.ViewModels
 			BuildCalendarDays(); // Bygger gitteret ud fra de hentede møder
 		}
 
-		private void BuildCalendarDays() // Laver ét CalendarDay pr. dag i gitteret, startende på mandagen i ugen med den 1.
+		private void BuildCalendarDays() // Laver ét CalendarDay pr. dag i gitteret, startende på mandagen i ugen med den 1 --- Snak lige med  Thomas angående denne
 		{
 			CalendarDays.Clear(); // Tømmer gitteret, så vi starter forfra
 
