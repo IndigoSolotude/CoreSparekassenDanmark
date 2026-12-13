@@ -15,12 +15,18 @@ namespace Core.ViewModels
         private readonly ICustomerRepository _customerRepository;
 
         // Constructor
-        public CustomerSearchViewModel(ICustomerRepository customerRepository)
+        public CustomerSearchViewModel(ICustomerRepository customerRepository, string startText = "")
         {
             _customerRepository = customerRepository; // Gemmer repository til kunder
             SearchCustomerCommand = new RelayCommand(_ => ExecuteSearchCustomer()); // Søg-knappen
             SelectCustomerCommand = new RelayCommand(_ => ExecuteSelectCustomer(), _ => SelectedCustomer != null); // Vælg-knappen. Kan kun bruges, når en kunde er valgt
             BackCommand = new RelayCommand(_ => ExecuteBack()); // Tilbage-knappen
+
+            if (startText != string.Empty) // Hvis vi kommer fra Dashboardet med en søgetekst
+            {
+                SearchText = startText; // Viser teksten i søgefeltet
+                ExecuteSearchCustomer(); // Søger med det samme
+            }
         }
 
         // Properties

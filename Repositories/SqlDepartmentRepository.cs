@@ -11,8 +11,7 @@ namespace Core.Repositories
 		private readonly string _connectionString;
 
 		private const string SelectColumns =
-			"DepartmentId, InformationLibraryId, DepartmentName, DepartmentAddress, " +
-			"DepartmentPostalCode, DepartmentCity, DepartmentPhoneNumber, DepartmentEmail";
+			"DepartmentId, InformationLibraryId, DepartmentName";
 
 		public SqlDepartmentRepository(string connectionString)
 		{
@@ -65,12 +64,7 @@ namespace Core.Repositories
 			return new Department(
 				(int)reader["DepartmentId"],
 				(int)reader["InformationLibraryId"],
-				(string)reader["DepartmentName"],
-				(string)reader["DepartmentAddress"],
-				(string)reader["DepartmentPostalCode"],
-				(string)reader["DepartmentCity"],
-				(string)reader["DepartmentPhoneNumber"],
-				(string)reader["DepartmentEmail"]);
+				(string)reader["DepartmentName"]);
 		}
 	}
 }

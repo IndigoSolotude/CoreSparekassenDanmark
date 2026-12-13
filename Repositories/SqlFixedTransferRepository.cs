@@ -11,8 +11,8 @@ namespace Core.Repositories
 		private readonly string _connectionString;
 
 		private const string SelectColumns =
-			"FixedTransferId, EmployeeId, DebitAccountId, CreditAccountId, TransactionAmount, [Interval], " +
-			"StartDate, EndDate, Description, Status, RecipientName";
+			"FixedTransferId, EmployeeId, FixedTransferDebitAccountId, FixedTransferCreditAccountId, FixedTransferAmount, FixedTransferInterval, " +
+			"FixedTransferStartDate, FixedTransferEndDate, FixedTransferDescription, FixedTransferStatus, FixedTransferRecipientName";
 
 		public SqlFixedTransferRepository(string connectionString)
 		{
@@ -24,7 +24,8 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO FixedTransfer (EmployeeId, DebitAccountId, CreditAccountId, TransactionAmount, [Interval], " +
+			string sql = "INSERT INTO FixedTransfer (EmployeeId, FixedTransferDebitAccountId, FixedTransferCreditAccountId, FixedTransferAmount, FixedTransferInterval, " +
+						 "FixedTransferStartDate, FixedTransferEndDate, FixedTransferDescription, FixedTransferStatus, FixedTransferRecipientName) " +
 						 "StartDate, EndDate, Description, Status, RecipientName) " +
 						 "VALUES (@employeeId, @debitAccountId, @creditAccountId, @amount, @interval, " +
 						 "@startDate, @endDate, @description, @status, @recipientName)";
@@ -63,8 +64,7 @@ namespace Core.Repositories
 			connection.Open();
 
 			string sql = "SELECT " + SelectColumns + " FROM FixedTransfer " +
-						 "WHERE DebitAccountId = @accountId ORDER BY StartDate";
-
+						 "WHERE FixedTransferDebitAccountId = @accountId ORDER BY FixedTransferStartDate";
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@accountId", accountId);
 
@@ -103,10 +103,10 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "UPDATE FixedTransfer SET TransactionAmount = @amount, [Interval] = @interval, " + // Konti, altså debit/credit account samt EmployeeId ændres ikke her
-						 "StartDate = @startDate, EndDate = @endDate, Description = @description, " +
-						 "Status = @status, RecipientName = @recipientName " +
-						 "WHERE FixedTransferId = @fixedTransferId";
+			string sql = "UPDATE FixedTransfer SET FixedTransferAmount = @amount, FixedTransferInterval = @interval, " + // Konto altså debit og credit account samt EmployeeId ændres ikke her
+			 "FixedTransferStartDate = @startDate, FixedTransferEndDate = @endDate, FixedTransferDescription = @description, " +
+			 "FixedTransferStatus = @status, FixedTransferRecipientName = @recipientName " +
+			 "WHERE FixedTransferId = @fixedTransferId";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, fixedTransfer);
@@ -132,17 +132,17 @@ namespace Core.Repositories
 		private static FixedTransfer ReadFixedTransfer(SqlDataReader reader)
 		{
 			return new FixedTransfer(
-				(int)reader["FixedTransferId"],
-				(int)reader["EmployeeId"],
-				(int)reader["DebitAccountId"],
-				(int)reader["CreditAccountId"],
-				(decimal)reader["TransactionAmount"],
-				Enum.Parse<TransactionInterval>((string)reader["Interval"]),
-				(DateTime)reader["StartDate"],
-				(DateTime)reader["EndDate"],
-				reader["Description"] as string ?? string.Empty,
-				(string)reader["Status"],
-				(string)reader["RecipientName"]);
+			(int)reader["FixedTransferId"],
+			(int)reader["EmployeeId"],
+			(int)reader["FixedTransferDebitAccountId"],
+			(int)reader["FixedTransferCreditAccountId"],
+			(decimal)reader["FixedTransferAmount"],
+			Enum.Parse<TransactionInterval>((string)reader["FixedTransferInterval"]),
+			(DateTime)reader["FixedTransferStartDate"],
+			(DateTime)reader["FixedTransferEndDate"],
+			reader["FixedTransferDescription"] as string ?? string.Empty,
+			(string)reader["FixedTransferStatus"],
+			(string)reader["FixedTransferRecipientName"]);
 		}
 	}
 }

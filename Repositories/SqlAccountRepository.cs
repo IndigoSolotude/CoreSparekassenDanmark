@@ -11,8 +11,7 @@ namespace Core.Repositories
 		private readonly string _connectionString;
 
 		private const string SelectColumns =
-			"AccountId, CustomerId, AccountNumber, RegistrationNumber, AccountName, " +
-			"AccountType, Balance, InterestRate, CreatedDate, AccountStatus";
+		"AccountId, CustomerId, AccountNumber, RegistrationNumber, AccountName, " + "Balance, AccountStatus";
 
 		public SqlAccountRepository(string connectionString)
 		{
@@ -25,9 +24,8 @@ namespace Core.Repositories
 			connection.Open();
 
 			string sql = "INSERT INTO Account (CustomerId, AccountNumber, RegistrationNumber, " +
-						 "AccountName, AccountType, Balance, InterestRate, CreatedDate, AccountStatus) " +
-						 "VALUES (@customerId, @accountNumber, @registrationNumber, @accountName, " +
-						 "@accountType, @balance, @interestRate, @createdDate, @accountStatus)";
+			 "AccountName, Balance, AccountStatus) " + "VALUES (@customerId, @accountNumber, @registrationNumber, @accountName, " +
+			 "@balance, @accountStatus)";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, account);
@@ -122,10 +120,9 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			// CustomerId, Balance og CreatedDate ændres ikke her
+			// CustomerId og Balance ændres ikke her
 			string sql = "UPDATE Account SET AccountNumber = @accountNumber, " +
 						 "RegistrationNumber = @registrationNumber, AccountName = @accountName, " +
-						 "AccountType = @accountType, InterestRate = @interestRate, " +
 						 "AccountStatus = @accountStatus " +
 						 "WHERE AccountId = @accountId";
 
@@ -142,26 +139,20 @@ namespace Core.Repositories
 			command.Parameters.AddWithValue("@accountNumber", account.AccountNumber);
 			command.Parameters.AddWithValue("@registrationNumber", account.RegistrationNumber);
 			command.Parameters.AddWithValue("@accountName", account.AccountName);
-			command.Parameters.AddWithValue("@accountType", account.AccountType);
 			command.Parameters.AddWithValue("@balance", account.Balance);
-			command.Parameters.AddWithValue("@interestRate", account.InterestRate);
-			command.Parameters.AddWithValue("@createdDate", account.CreatedDate);
-			command.Parameters.AddWithValue("@accountStatus", account.AccountStatus);
+			command.Parameters.AddWithValue("@accountStatus", account.AccountStatus); ;
 		}
 
 		private static Account ReadAccount(SqlDataReader reader)
 		{
 			return new Account(
-				(int)reader["AccountId"],
-				(int)reader["CustomerId"],
-				(string)reader["AccountNumber"],
-				(string)reader["RegistrationNumber"],
-				(string)reader["AccountName"],
-				(string)reader["AccountType"],
-				(decimal)reader["Balance"],
-				(decimal)reader["InterestRate"],
-				(DateTime)reader["CreatedDate"],
-				(string)reader["AccountStatus"]);
+			(int)reader["AccountId"],
+			(int)reader["CustomerId"],
+			(string)reader["AccountNumber"],
+			(string)reader["RegistrationNumber"],
+			(string)reader["AccountName"],
+			(decimal)reader["Balance"],
+			(string)reader["AccountStatus"]);
 		}
 	}
 }

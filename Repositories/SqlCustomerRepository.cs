@@ -11,8 +11,8 @@ namespace Core.Repositories
 		private readonly string _connectionString; // Forbindelsesstrengen til databasen
 
 		private const string SelectColumns = // Kolonnerne, der hentes fra Customer. Samlet ét sted, så alle SELECT bruger samme rækkefølge
-			"CustomerId, FirstName, LastName, Email, Status, SSN, PhoneNumber, " +
-			"Address, ZipCode, City, RegistrationDate, CustomerType";
+			"CustomerId, EmployeeId, CustomerFirstName, CustomerLastName, CustomerEmail, CustomerStatus, SSN, " +
+			"CustomerPhoneNumber, CustomerAddress, CustomerZipCode, CustomerCity, RegistrationDate, CustomerType";
 
 		public SqlCustomerRepository(string connectionString) // Får forbindelsesstrengen udefra
 		{
@@ -24,10 +24,10 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString); // Forbindelse til databasen. "using" lukker den automatisk, når metoden er færdig
 			connection.Open(); // Åbner forbindelsen
 
-			string sql = "INSERT INTO Customer (FirstName, LastName, Email, Status, SSN, " + // SQL-sætningen. Navnene med @ er parametre, der udfyldes nedenunder
-						 "PhoneNumber, Address, ZipCode, City, RegistrationDate, CustomerType) " +
-						 "VALUES (@firstName, @lastName, @email, @status, @ssn, " +
-						 "@phoneNumber, @address, @zipCode, @city, @registrationDate, @customerType)";
+			string sql = "INSERT INTO Customer (EmployeeId, CustomerFirstName, CustomerLastName, CustomerEmail, CustomerStatus, SSN, " + // SQL-sætningen. Navnene med @ er parametre, der udfyldes nedenunder
+			 "CustomerPhoneNumber, CustomerAddress, CustomerZipCode, CustomerCity, RegistrationDate, CustomerType) " +
+			 "VALUES (@employeeId, @firstName, @lastName, @email, @status, @ssn, " +
+			 "@phoneNumber, @address, @zipCode, @city, @registrationDate, @customerType)";
 
 			using SqlCommand command = new SqlCommand(sql, connection); // Pakker SQL-sætningen og forbindelsen sammen
 			AddParameters(command, customer); // Udfylder @-parametrene med kundens værdier
@@ -62,12 +62,12 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "SELECT " + SelectColumns + " FROM Customer " + // LIKE finder rækker, hvor feltet indeholder søgeteksten
-						 "WHERE SSN LIKE @searchText " +
-						 "OR PhoneNumber LIKE @searchText " +
-						 "OR FirstName LIKE @searchText " +
-						 "OR LastName LIKE @searchText " +
-						 "OR (FirstName + ' ' + LastName) LIKE @searchText"; // Gør det muligt at søge på fuldt navn, fx "Anna Jensen"
+			string sql = "SELECT " + SelectColumns + " FROM Customer " +
+						"WHERE SSN LIKE @searchText " +
+						"OR CustomerPhoneNumber LIKE @searchText " +
+						"OR CustomerFirstName LIKE @searchText " +
+						"OR CustomerLastName LIKE @searchText " +
+						"OR (CustomerFirstName + ' ' + CustomerLastName) LIKE @searchText"; // Gør det muligt at søge på fuldt navn
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@searchText", "%" + searchText + "%"); // % betyder "hvad som helst", så teksten må stå hvor som helst i feltet
@@ -107,22 +107,23 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "UPDATE Customer SET FirstName = @firstName, LastName = @lastName, " +
-						 "Email = @email, Status = @status, SSN = @ssn, " +
-						 "PhoneNumber = @phoneNumber, Address = @address, ZipCode = @zipCode, " +
-						 "City = @city, RegistrationDate = @registrationDate, " +
-						 "CustomerType = @customerType " +
-						 "WHERE CustomerId = @customerId"; // Uden WHERE ville ALLE kunder blive ændret
+			string sql = "UPDATE Customer SET CustomerFirstName = @firstName, CustomerLastName = @lastName, " +
+			 "CustomerEmail = @email, CustomerStatus = @status, SSN = @ssn, " +
+			 "CustomerPhoneNumber = @phoneNumber, CustomerAddress = @address, CustomerZipCode = @zipCode, " +
+			 "CustomerCity = @city, RegistrationDate = @registrationDate, " +
+			 "CustomerType = @customerType " +
+			 "WHERE CustomerId = @customerId"; // Ret sikker på, at den er nødvendig? 
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, customer);
-			command.Parameters.AddWithValue("@customerId", customer.CustomerId); // Id'et til WHERE
+			command.Parameters.AddWithValue("@customerId", customer.CustomerId); // Id til WHERE
 
 			command.ExecuteNonQuery();
 		}
 
 		private static void AddParameters(SqlCommand command, Customer customer) // Hjælper: sætter kundens værdier ind i parametrene, så Add og Update ikke gentager det
 		{
+			command.Parameters.AddWithValue("@employeeId", customer.EmployeeId);
 			command.Parameters.AddWithValue("@firstName", customer.FirstName);
 			command.Parameters.AddWithValue("@lastName", customer.LastName);
 			command.Parameters.AddWithValue("@email", customer.Email);
@@ -133,24 +134,33 @@ namespace Core.Repositories
 			command.Parameters.AddWithValue("@zipCode", customer.ZipCode);
 			command.Parameters.AddWithValue("@city", customer.City);
 			command.Parameters.AddWithValue("@registrationDate", customer.RegistrationDate);
-			command.Parameters.AddWithValue("@customerType", customer.CustomerType);
+			command.Parameters.AddWithValue("@customerType", customer.CustomerType == "Business"); 
 		}
 
-		private static Customer ReadCustomer(SqlDataReader reader) // Hjælper: laver den aktuelle række om til et Customer-objekt
+		private static Customer ReadCustomer(SqlDataReader reader) // Laver den aktuelle række om til et Customer-objekt
 		{
+			bool isBusiness = (bool)reader["CustomerType"]; // I databasen er det en bit: 1 = Business 0 = Private -- Tjek lige med Rakul
+			string customerType = "Private";
+
+			if (isBusiness)
+			{
+				customerType = "Business";
+			}
+
 			return new Customer(
-				(int)reader["CustomerId"], // (int) omsætter værdien fra databasen til en int
-				(string)reader["FirstName"],
-				(string)reader["LastName"],
-				reader["Email"] as string ?? string.Empty, // Kolonnen kan være NULL i databasen, så vi bruger tom tekst i stedet
-				(string)reader["Status"],
+				(int)reader["CustomerId"], // "int" omsætter værdien fra databasen til en int
+				(int)reader["EmployeeId"],
+				(string)reader["CustomerFirstName"],
+				(string)reader["CustomerLastName"],
+				reader["CustomerEmail"] as string ?? string.Empty, // Kolonnen kan være NULL i databasen så vi bruger tom tekst i stedet
+				(string)reader["CustomerStatus"],
 				(string)reader["SSN"],
-				reader["PhoneNumber"] as string ?? string.Empty,
-				reader["Address"] as string ?? string.Empty,
-				reader["ZipCode"] as string ?? string.Empty,
-				reader["City"] as string ?? string.Empty,
+				reader["CustomerPhoneNumber"] as string ?? string.Empty,
+				reader["CustomerAddress"] as string ?? string.Empty,
+				reader["CustomerZipCode"] as string ?? string.Empty,
+				reader["CustomerCity"] as string ?? string.Empty,
 				(DateTime)reader["RegistrationDate"],
-				(string)reader["CustomerType"]);
+				customerType);
 		}
 
 		private const string AvailableAmountColumns = // Kolonnerne, der hentes fra AvailableAmount
