@@ -22,5 +22,10 @@ namespace Core.Views
         {
             InitializeComponent();
         }
-    }
+
+		private void ShowAllNews_Click(object sender, RoutedEventArgs e)
+		{
+			CategoryBox.SelectedItem = null; // Fjerner kategorifilteret så alle nyheder vises
+		}
+	}
 }

@@ -6,7 +6,61 @@
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+	<UserControl.Resources>
+		<BooleanToVisibilityConverter x:Key="BoolToVis" />
+	</UserControl.Resources>
+
+	<Grid>
+		<!-- Formular -->
+		<ScrollViewer VerticalScrollBarVisibility="Auto">  <!-- Denne kommer an på, hvor stor vi laver skærmen. Jeg har INGEN ide på nuværende tidspunkt -->
+			<StackPanel Width="400">
+				<TextBlock Text="Opret dokument" FontSize="24" />
+				<TextBlock Text="{Binding CreatedDate, StringFormat='Registreres: {0:dd-MM-yyyy}'}" />
+
+				<TextBlock Text="Titel" />
+				<TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
+
+				<TextBlock Text="Dokumenttype" />
+				<ComboBox ItemsSource="{Binding DocumentTypeList}" SelectedItem="{Binding SelectedDocumentType}" />
+
+				<TextBlock Text="Retsområde" />
+				<ComboBox ItemsSource="{Binding LegalAreaList}" SelectedItem="{Binding SelectedLegalArea}" />
+
+				<TextBlock Text="Retskilde" />
+				<ComboBox ItemsSource="{Binding LegalSourceList}" SelectedItem="{Binding SelectedLegalSource}" />
+
+				<TextBlock Text="Lov- eller sagshenvisning" />
+				<TextBox Text="{Binding LegalReference, UpdateSourceTrigger=PropertyChanged}" />
+
+				<TextBlock Text="Ikrafttrædelsesdato" />
+				<DatePicker SelectedDate="{Binding EffectiveDate}" />
+
+				<TextBlock Text="Status" />
+				<ComboBox ItemsSource="{Binding StatusList}" SelectedItem="{Binding SelectedStatus}" />
+
+				<TextBlock Text="Resumé" />
+				<TextBox Text="{Binding Summary, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="80" />
+
+				<StackPanel Orientation="Horizontal">
+					<Button Content="Vælg fil" Command="{Binding UploadFileCommand}" />
+					<TextBlock Text="{Binding FileName}" />
+				</StackPanel>
+
+				<StackPanel Orientation="Horizontal">
+					<Button Content="Opret" Command="{Binding CreateDocumentCommand}" />
+					<Button Content="Annuller" Command="{Binding CancelCreateCommand}" />
+				</StackPanel>
+			</StackPanel>
+		</ScrollViewer>
+
+		<!-- Kvittering (ligger oven på formularen og vises kun efter oprettelsen) -->
+		<Border Background="White" Visibility="{Binding IsReceiptVisible, Converter={StaticResource BoolToVis}}">
+			<StackPanel Width="400" VerticalAlignment="Center">
+				<TextBlock Text="Dokumentet er oprettet" FontSize="24" />
+				<TextBlock Text="{Binding CreatedDocument.Title}" FontWeight="Bold" />
+				<TextBlock Text="{Binding CreatedDocument.Summary}" TextWrapping="Wrap" />
+				<Button Content="Luk" Command="{Binding CloseReceiptCommand}" />
+			</StackPanel>
+		</Border>
+	</Grid>
 </UserControl>
