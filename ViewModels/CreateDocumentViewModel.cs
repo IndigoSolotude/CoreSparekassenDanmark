@@ -25,8 +25,8 @@ namespace Core.ViewModels
 			_publisher = publisher; // Gemmer udgiveren
 			UploadFileCommand = new RelayCommand(_ => ExecuteUploadFile()); // "Upload fil"-feltet -- Som de andre, er ikke sikker på denne. Kunne evt. være noget kosmetisk
 			CreateDocumentCommand = new RelayCommand(_ => ExecuteCreateDocument(), // "Opret dokument"-knappen - Der skal være en titel og valg i vores dropdown
-				_ => !string.IsNullOrWhiteSpace(Title) && SelectedDocumentType != string.Empty && SelectedLegalArea != string.Empty
-				&& SelectedLegalSource != string.Empty && SelectedStatus != string.Empty);
+			_ => !string.IsNullOrWhiteSpace(Title) && SelectedDocumentType != string.Empty && SelectedLegalArea != string.Empty
+			&& SelectedLegalSource != string.Empty && SelectedStatus != string.Empty);
 			CancelCreateCommand = new RelayCommand(_ => ExecuteCancelCreate()); // "Annuller"-knappen
 			CloseReceiptCommand = new RelayCommand(_ => ExecuteCloseReceipt()); // "Luk"-knappen på kvitteringen
 		}
