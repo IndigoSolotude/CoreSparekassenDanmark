@@ -6,7 +6,33 @@
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+	<DockPanel>
+		<!-- Overskrift og søgning -->
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+			<Button Content="Tilbage" Command="{Binding BackCommand}" />
+			<TextBlock Text="Kundesøgning" FontSize="24" />
+		</StackPanel>
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+			<TextBox Width="300" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+			<Button Content="Søg" Command="{Binding SearchCustomerCommand}" />
+			<TextBlock Text="{Binding ResultCount, StringFormat='{}{0} kunder'}" />
+		</StackPanel>
+
+		<!-- Vælg kunde -->
+		<Button DockPanel.Dock="Bottom" Content="Vælg kunde" Command="{Binding SelectCustomerCommand}" HorizontalAlignment="Right" />
+
+		<!-- Liste -->
+		<ListBox ItemsSource="{Binding CustomerList}" SelectedItem="{Binding SelectedCustomer}">
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+					<StackPanel Orientation="Horizontal">
+						<TextBlock Text="{Binding FirstName}" />
+						<TextBlock Text="{Binding LastName}" Margin="4,0,0,0" Width="150" />
+						<TextBlock Text="{Binding SSN}" Width="110" />
+						<TextBlock Text="{Binding PhoneNumber}" />
+					</StackPanel>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+	</DockPanel>
 </UserControl>

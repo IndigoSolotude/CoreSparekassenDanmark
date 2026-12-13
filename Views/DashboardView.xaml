@@ -6,7 +6,64 @@
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="*" />
+			<ColumnDefinition Width="*" />
+		</Grid.ColumnDefinitions>
+
+		<!-- Kundesøgning -->
+		<StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
+			<TextBox Width="300" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+			<Button Content="Søg kunde" Command="{Binding SearchCustomerCommand}" />
+		</StackPanel>
+
+		<!-- Nyheder -->
+		<DockPanel Grid.Row="1">
+			<TextBlock DockPanel.Dock="Top" Text="Nyheder" />
+			<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+				<ComboBox x:Name="CategoryBox" Width="120" ItemsSource="{Binding CategoryList}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name" />
+				<Button Content="Vis alle" Click="ShowAllNews_Click" />
+				<Button Content="Opret nyhed" Command="{Binding OpenCreateNewsCommand}" />
+			</StackPanel>
+			<StackPanel DockPanel.Dock="Bottom">
+				<ContentControl Content="{Binding SelectedNews}">
+					<ContentControl.ContentTemplate>
+						<DataTemplate>
+							<StackPanel>
+								<TextBlock Text="{Binding Title}" FontWeight="Bold" />
+								<TextBlock Text="{Binding Content}" TextWrapping="Wrap" />
+							</StackPanel>
+						</DataTemplate>
+					</ContentControl.ContentTemplate>
+				</ContentControl>
+				<Button Content="Luk nyhed" Command="{Binding CloseNewsCommand}" />
+			</StackPanel>
+			<ListBox ItemsSource="{Binding NewsList}" SelectedItem="{Binding SelectedNews}" DisplayMemberPath="Title" />
+		</DockPanel>
+
+		<!-- Dokumenter fra InfoBiblo -->
+		<DockPanel Grid.Row="1" Grid.Column="1">
+			<TextBlock DockPanel.Dock="Top" Text="Dokumenter" />
+			<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+				<ComboBox Width="150" ItemsSource="{Binding DocumentCategoryList}" SelectedItem="{Binding SelectedDocumentCategory}" />
+				<Button Content="Opret dokument" Command="{Binding OpenCreateDocumentCommand}" />
+				<Button Content="Se alle" Command="{Binding OpenLibraryCommand}" />
+			</StackPanel>
+			<ListBox ItemsSource="{Binding DocumentList}">
+				<ListBox.ItemTemplate>
+					<DataTemplate>
+						<StackPanel Orientation="Horizontal">
+							<TextBlock Text="{Binding Title}" Width="200" />
+							<Button Content="Åbn" Command="{Binding DataContext.OpenDocumentCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" />
+						</StackPanel>
+					</DataTemplate>
+				</ListBox.ItemTemplate>
+			</ListBox>
+		</DockPanel>
+	</Grid>
 </UserControl>

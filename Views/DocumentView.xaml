@@ -6,7 +6,22 @@
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+	<StackPanel Width="500" VerticalAlignment="Center">
+		<Button Content="Tilbage" Command="{Binding BackCommand}" HorizontalAlignment="Left" />
+		<TextBlock Text="{Binding Document.Title}" FontSize="24" TextWrapping="Wrap" />
+		<TextBlock Text="{Binding StatusText}" />
+
+		<TextBlock Text="{Binding Document.DocumentCategory, StringFormat='Dokumenttype: {0}'}" />
+		<TextBlock Text="{Binding Document.LegalArea, StringFormat='Retsområde: {0}'}" />
+		<TextBlock Text="{Binding Document.LegalSource, StringFormat='Retskilde: {0}'}" />
+		<TextBlock Text="{Binding Document.LegalReference, StringFormat='Henvisning: {0}'}" />
+		<TextBlock Text="{Binding Document.EffectiveDate, StringFormat='Træder i kraft: {0:dd-MM-yyyy}'}" />
+
+		<TextBlock Text="{Binding Document.Summary}" TextWrapping="Wrap" />
+
+		<StackPanel Orientation="Horizontal">
+			<Button Content="Vis fil" Command="{Binding ShowFileCommand}" />
+			<TextBlock Text="{Binding FileName}" />
+		</StackPanel>
+	</StackPanel>
 </UserControl>
