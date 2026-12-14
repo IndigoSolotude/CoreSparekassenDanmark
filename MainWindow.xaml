@@ -7,14 +7,60 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Core"
         mc:Ignorable="d"
-        Title="Core - Sparekassen Danmark" Height="450" Width="800">
+        Title="Core - Sparekassen Danmark" Height="800" Width="1280">
 	<Window.Resources>
+		<BooleanToVisibilityConverter x:Key="BoolToVis" />
+
 		<DataTemplate DataType="{x:Type vm:LoginViewModel}">
 			<views:LoginView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+			<views:DashboardView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:InformationLibraryViewModel}">
+			<views:InformationLibraryView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:DocumentViewModel}">
+			<views:DocumentView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CreateDocumentViewModel}">
+			<views:CreateDocumentView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CreateNewsViewModel}">
+			<views:CreateNewsView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CustomerSearchViewModel}">
+			<views:CustomerSearchView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CustomerOverviewViewModel}">
+			<views:CustomerOverviewView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:AccountOverviewViewModel}">
+			<views:AccountOverviewView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:AvailableAmountViewModel}">
+			<views:AvailableAmountView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:EditFinancialInfoViewModel}">
+			<views:EditFinancialInfoView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:FixedTransfersViewModel}">
+			<views:FixedTransfersView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CreateQuickTransferViewModel}">
+			<views:CreateQuickTransferView />
 		</DataTemplate>
 	</Window.Resources>
 
 	<Grid>
-		<ContentControl Content="{Binding CurrentViewModel}" />
+		<DockPanel>
+			<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Visibility="{Binding IsLoggedIn, Converter={StaticResource BoolToVis}}">
+				<Button Content="Dashboard" Command="{Binding NavigateCommand}" CommandParameter="Dashboard" />
+				<Button Content="Kunder" Command="{Binding NavigateCommand}" CommandParameter="Kunder" />
+				<Button Content="Bibliotek" Command="{Binding NavigateCommand}" CommandParameter="Bibliotek" />
+				<Button Content="Log ud" Command="{Binding LogoutCommand}" />
+			</StackPanel>
+			<ContentControl Content="{Binding CurrentViewModel}" />
+		</DockPanel>
 	</Grid>
 </Window>

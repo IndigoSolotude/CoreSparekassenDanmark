@@ -6,7 +6,41 @@
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+
+	<UserControl.Resources>
+		<BooleanToVisibilityConverter x:Key="BoolToVis" />
+	</UserControl.Resources>
+
+	<Grid>
+		<!-- The one and only Form -->
+		<StackPanel Width="400" VerticalAlignment="Center">
+			<TextBlock Text="Opret nyhed" FontSize="24" />
+			<TextBlock Text="{Binding PublisherName, StringFormat='Udgiver: {0}'}" />
+			<TextBlock Text="{Binding CreatedDate, StringFormat='Dato: {0:dd-MM-yyyy}'}" />
+
+			<TextBlock Text="Overskrift" />
+			<TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
+
+			<TextBlock Text="Kategori" />
+			<ComboBox ItemsSource="{Binding CategoryList}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name" />
+
+			<TextBlock Text="Indhold" />
+			<TextBox Text="{Binding Content, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="100" />
+
+			<StackPanel Orientation="Horizontal">
+				<Button Content="Opret" Command="{Binding PostCommand}" />
+				<Button Content="Annuller" Command="{Binding CancelPostCommand}" />
+			</StackPanel>
+		</StackPanel>
+
+		<!-- Kvittering (ligger oven på formularen og vises kun efter at man har oprettet et nyt NewsObject) -->
+		<Border Background="White" Visibility="{Binding IsReceiptVisible, Converter={StaticResource BoolToVis}}">
+			<StackPanel Width="400" VerticalAlignment="Center">
+				<TextBlock Text="Nyheden er oprettet" FontSize="24" />
+				<TextBlock Text="{Binding CreatedNews.Title}" FontWeight="Bold" />
+				<TextBlock Text="{Binding CreatedNews.Content}" TextWrapping="Wrap" />
+				<Button Content="Luk" Command="{Binding CloseReceiptCommand}" />
+			</StackPanel>
+		</Border>
+	</Grid>
 </UserControl>

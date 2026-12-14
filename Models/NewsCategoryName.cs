@@ -4,10 +4,9 @@ using System.Text;
 
 namespace Core.Models
 {
-	public enum TransactionStatus
+	public enum NewsCategoryName // De kategorier en nyhed kan have
 	{
-		Pending,
-		Processing,
-		Completed
+		Social,
+		Business
 	}
 }
