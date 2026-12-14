@@ -7,3 +7,4 @@ VALUES
 (2, 'Sven', 'Eriksen', 'EriksensEnergi@@example.dk', 'Active', '220379-2153', '23672192', 'Fantasigade 99', '9800', 'Hjørring', 1),
 (2, 'Ulla', 'Nørreskov', 'Ullanskov@@example.dk', 'Onboarding', '150592-4410', '31572846', 'Skovvej 12', '8000', 'Aarhus C', 0);
 GO
+
