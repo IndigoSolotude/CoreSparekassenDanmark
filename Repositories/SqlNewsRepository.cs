@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Core.Models;
 using Microsoft.Data.SqlClient;
+using System.Data;
 
 namespace Core.Repositories
 {
@@ -22,13 +23,52 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO News (NewsCategoryId, Title, Content, CreatedDate) " +
+			string sql = "INSERT INTO News (NewsCategoryId, Title, Content, CreatedDate) " + // "StoredProcedureNavn"
 						 "VALUES (@newsCategoryId, @title, @content, @createdDate)";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, news);
 
 			command.ExecuteNonQuery();
+		}
+
+		public void Add(News news, int employeeId)
+		{
+			using SqlConnection connection = new SqlConnection(_connectionString);
+			connection.Open();
+
+			string sql = "INSERT INTO News (NewsCategoryId, Title, Content, CreatedDate) " + // "StoredProcedureNavn"
+						 "VALUES (@newsCategoryId, @title, @content, @createdDate); " +
+						 "INSERT INTO NewsEmployee (NewsId, EmployeeId) " +
+						 "VALUES (SCOPE_IDENTITY(), @employeeId)";
+
+			using SqlCommand command = new SqlCommand(sql, connection);
+			AddParameters(command, news);
+			command.Parameters.AddWithValue("@employeeId", employeeId);
+
+			command.ExecuteNonQuery();
+		}
+
+		public List<NewsCategory> GetCategories()
+		{
+			List<NewsCategory> categories = new List<NewsCategory>();
+
+			using SqlConnection connection = new SqlConnection(_connectionString);
+			connection.Open();
+
+			string sql = "SELECT NewsCategoryId, Name FROM NewsCategory";
+
+			using SqlCommand command = new SqlCommand(sql, connection);
+			using SqlDataReader reader = command.ExecuteReader();
+
+			while (reader.Read())
+			{
+				categories.Add(new NewsCategory(
+					(int)reader["NewsCategoryId"],
+					Enum.Parse<NewsCategoryName>((string)reader["Name"])));
+			}
+
+			return categories;
 		}
 
 		public News? GetById(int id)

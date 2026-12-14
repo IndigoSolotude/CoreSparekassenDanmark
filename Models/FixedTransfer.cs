@@ -4,24 +4,26 @@ using System.Text;
 
 namespace Core.Models
 {
-	public class FixedTransfer
+	public class FixedTransfer // En fast overførsel, der gentages med et interval
 	{
 		public int FixedTransferId { get; }
+		public int EmployeeId { get; } // Medarbejderen, der har oprettet overførslen
 		public int DebitAccountId { get; }
 		public int CreditAccountId { get; }
 		public decimal Amount { get; set; }
-		public TransactionInterval Interval { get; set; }
+		public TransactionInterval Interval { get; set; } // Daily, Monthly eller Annually
 		public DateTime StartDate { get; set; }
 		public DateTime EndDate { get; set; }
 		public string Description { get; set; }
 		public string Status { get; set; }
-		public string RecipientName { get; set; }
+		public string RecipientName { get; set; } // Modtagerens navn
 
-		public FixedTransfer(int fixedTransferId, int debitAccountId, int creditAccountId,
+		public FixedTransfer(int fixedTransferId, int employeeId, int debitAccountId, int creditAccountId,
 			decimal amount, TransactionInterval interval, DateTime startDate,
 			DateTime endDate, string description, string status, string recipientName)
 		{
 			FixedTransferId = fixedTransferId;
+			EmployeeId = employeeId;
 			DebitAccountId = debitAccountId;
 			CreditAccountId = creditAccountId;
 			Amount = amount;
@@ -33,7 +35,7 @@ namespace Core.Models
 			RecipientName = recipientName;
 		}
 
-		public bool ValidateFixedTransfer()
+		public bool ValidateFixedTransfer() // Tjekker, at beløbet er positivt, at kontiene er forskellige, og at slutdatoen er efter startdatoen
 		{
 			if (Amount <= 0)
 			{

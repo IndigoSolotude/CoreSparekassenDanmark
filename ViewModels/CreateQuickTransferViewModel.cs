@@ -153,12 +153,12 @@ namespace Core.ViewModels
 
             Transaction transaction = new Transaction(
                 0,
-                null,
+				_employee.EmployeeId,
+				null,
                 SelectedDebitAccount.AccountId,
                 creditAccount.AccountId,
                 false,
                 TransactionType.StandardTransfer,
-                TransactionStatus.Pending,
                 TransferDate,
                 TransactionAmount,
                 TransferNote);

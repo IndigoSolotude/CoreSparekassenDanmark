@@ -55,7 +55,7 @@ namespace Core.Repositories
 			return new InformationLibrary(id, documents);
 		}
 
-		public void AddDocument(Document document)
+		public void AddDocument(Document document, int employeeId)
 		{
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
@@ -65,10 +65,13 @@ namespace Core.Repositories
 						 "DocumentStatus, Summary, FilePath, RegistrationDate) " +
 						 "VALUES (@informationLibraryId, @title, @documentCategory, " +
 						 "@legalArea, @legalSource, @legalReference, @effectiveDate, " +
-						 "@documentStatus, @summary, @filePath, @registrationDate)";
+						 "@documentStatus, @summary, @filePath, @registrationDate); " +
+						 "INSERT INTO DocumentEmployee (DocumentId, EmployeeId) " + // Knytter udgiveren til det nye dokument
+						 "VALUES (SCOPE_IDENTITY(), @employeeId)"; // SCOPE_IDENTITY() er id'et på dokumentet, der lige blev oprettet
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, document);
+			command.Parameters.AddWithValue("@employeeId", employeeId);
 
 			command.ExecuteNonQuery();
 		}

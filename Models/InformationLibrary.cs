@@ -4,10 +4,10 @@ using System.Text;
 
 namespace Core.Models
 {
-	public class InformationLibrary
+	public class InformationLibrary // Biblioteket med dokumenterne
 	{
 		public int InformationLibraryId { get; }
-		private List<Document> _documents;
+		private List<Document> _documents; // Privat, så listen kun kan læses via GetDocuments()
 
 		public InformationLibrary(int informationLibraryId, List<Document> documents)
 		{
@@ -15,7 +15,7 @@ namespace Core.Models
 			_documents = documents;
 		}
 
-		public List<Document> GetDocuments()
+		public List<Document> GetDocuments() // Giver adgang til bibliotekets dokumenter
 		{
 			return _documents;
 		}
