@@ -5,65 +5,88 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-	<Grid>
-		<Grid.RowDefinitions>
-			<RowDefinition Height="Auto" />
-			<RowDefinition Height="*" />
-		</Grid.RowDefinitions>
-		<Grid.ColumnDefinitions>
-			<ColumnDefinition Width="*" />
-			<ColumnDefinition Width="*" />
-		</Grid.ColumnDefinitions>
+             d:DesignHeight="800" d:DesignWidth="1280">
+	<Grid Background="{StaticResource BackgroundBrush}">
+		<Grid Margin="32">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="*" />
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*" />
+				<ColumnDefinition Width="*" />
+			</Grid.ColumnDefinitions>
 
-		<!-- Kundesøgning -->
-		<StackPanel Grid.ColumnSpan="2" Orientation="Horizontal">
-			<TextBox Width="300" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-			<Button Content="Søg kunde" Command="{Binding SearchCustomerCommand}" />
-		</StackPanel>
+			<!-- Kundesøgning -->
+			<Border Grid.ColumnSpan="2" Style="{StaticResource Card}" Margin="0,0,0,24">
+				<StackPanel>
+					<TextBlock Text="Find kunde (CPR, telefon eller navn)" Style="{StaticResource LabelText}" />
+					<DockPanel>
+						<Button DockPanel.Dock="Right" Content="Søg kunde" Style="{StaticResource PrimaryButton}" Command="{Binding SearchCustomerCommand}" Margin="12,0,0,0" />
+						<TextBox Style="{StaticResource FormTextBox}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+					</DockPanel>
+				</StackPanel>
+			</Border>
 
-		<!-- Nyheder -->
-		<DockPanel Grid.Row="1">
-			<TextBlock DockPanel.Dock="Top" Text="Nyheder" />
-			<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-				<ComboBox x:Name="CategoryBox" Width="120" ItemsSource="{Binding CategoryList}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name" />
-				<Button Content="Vis alle" Click="ShowAllNews_Click" />
-				<Button Content="Opret nyhed" Command="{Binding OpenCreateNewsCommand}" />
-			</StackPanel>
-			<StackPanel DockPanel.Dock="Bottom">
-				<ContentControl Content="{Binding SelectedNews}">
-					<ContentControl.ContentTemplate>
-						<DataTemplate>
-							<StackPanel>
-								<TextBlock Text="{Binding Title}" FontWeight="Bold" />
-								<TextBlock Text="{Binding Content}" TextWrapping="Wrap" />
-							</StackPanel>
-						</DataTemplate>
-					</ContentControl.ContentTemplate>
-				</ContentControl>
-				<Button Content="Luk nyhed" Command="{Binding CloseNewsCommand}" />
-			</StackPanel>
-			<ListBox ItemsSource="{Binding NewsList}" SelectedItem="{Binding SelectedNews}" DisplayMemberPath="Title" />
-		</DockPanel>
+			<!-- Nyheder -->
+			<Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,12,0">
+				<DockPanel>
+					<TextBlock DockPanel.Dock="Top" Text="Nyheder" Style="{StaticResource H2}" />
+					<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+						<ComboBox x:Name="CategoryBox" Width="140" Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding CategoryList}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name" />
+						<Button Content="Vis alle" Style="{StaticResource SecondaryButton}" Click="ShowAllNews_Click" Margin="8,0,0,0" />
+						<Button Content="Opret nyhed" Style="{StaticResource PrimaryButton}" Command="{Binding OpenCreateNewsCommand}" Margin="8,0,0,0" />
+					</StackPanel>
+					<StackPanel DockPanel.Dock="Bottom">
+						<ContentControl Content="{Binding SelectedNews}">
+							<ContentControl.ContentTemplate>
+								<DataTemplate>
+									<StackPanel Margin="0,12,0,12">
+										<TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16" Foreground="{StaticResource TextBrush}" />
+										<TextBlock Text="{Binding Content}" TextWrapping="Wrap" Foreground="{StaticResource BodyBrush}" Margin="0,4,0,0" />
+									</StackPanel>
+								</DataTemplate>
+							</ContentControl.ContentTemplate>
+						</ContentControl>
+						<Button Content="Luk nyhed" Style="{StaticResource SecondaryButton}" Command="{Binding CloseNewsCommand}" HorizontalAlignment="Left" />
+					</StackPanel>
+					<ListBox Style="{StaticResource PlainList}" ItemsSource="{Binding NewsList}" SelectedItem="{Binding SelectedNews}">
+						<ListBox.ItemTemplate>
+							<DataTemplate>
+								<StackPanel Margin="0,4">
+									<TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+									<TextBlock Text="{Binding CreatedDate, StringFormat='dd-MM-yyyy'}" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+								</StackPanel>
+							</DataTemplate>
+						</ListBox.ItemTemplate>
+					</ListBox>
+				</DockPanel>
+			</Border>
 
-		<!-- Dokumenter fra InfoBiblo -->
-		<DockPanel Grid.Row="1" Grid.Column="1">
-			<TextBlock DockPanel.Dock="Top" Text="Dokumenter" />
-			<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-				<ComboBox Width="150" ItemsSource="{Binding DocumentCategoryList}" SelectedItem="{Binding SelectedDocumentCategory}" />
-				<Button Content="Opret dokument" Command="{Binding OpenCreateDocumentCommand}" />
-				<Button Content="Se alle" Command="{Binding OpenLibraryCommand}" />
-			</StackPanel>
-			<ListBox ItemsSource="{Binding DocumentList}">
-				<ListBox.ItemTemplate>
-					<DataTemplate>
-						<StackPanel Orientation="Horizontal">
-							<TextBlock Text="{Binding Title}" Width="200" />
-							<Button Content="Åbn" Command="{Binding DataContext.OpenDocumentCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" />
-						</StackPanel>
-					</DataTemplate>
-				</ListBox.ItemTemplate>
-			</ListBox>
-		</DockPanel>
+			<!-- Dokumenter -->
+			<Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" Margin="12,0,0,0">
+				<DockPanel>
+					<TextBlock DockPanel.Dock="Top" Text="Dokumenter" Style="{StaticResource H2}" />
+					<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+						<ComboBox Width="160" Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding DocumentCategoryList}" SelectedItem="{Binding SelectedDocumentCategory}" />
+						<Button Content="Se alle" Style="{StaticResource SecondaryButton}" Command="{Binding OpenLibraryCommand}" Margin="8,0,0,0" />
+						<Button Content="Opret dokument" Style="{StaticResource PrimaryButton}" Command="{Binding OpenCreateDocumentCommand}" Margin="8,0,0,0" />
+					</StackPanel>
+					<ListBox Style="{StaticResource PlainList}" ItemsSource="{Binding DocumentList}">
+						<ListBox.ItemTemplate>
+							<DataTemplate>
+								<DockPanel Margin="0,4">
+									<Button DockPanel.Dock="Right" Content="Åbn" Style="{StaticResource SecondaryButton}" Height="32" Command="{Binding DataContext.OpenDocumentCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" />
+									<StackPanel>
+										<TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+										<TextBlock Text="{Binding DocumentCategory}" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+									</StackPanel>
+								</DockPanel>
+							</DataTemplate>
+						</ListBox.ItemTemplate>
+					</ListBox>
+				</DockPanel>
+			</Border>
+		</Grid>
 	</Grid>
 </UserControl>
