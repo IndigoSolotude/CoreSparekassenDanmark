@@ -27,3 +27,8 @@ GO
 GRANT SELECT ON NewsCategory TO AdministrationRole, AdvisorRole, TraineeRole;
 GRANT SELECT ON InformationLibrary TO AdministrationRole, AdvisorRole, TraineeRole;
 GO
+
+GRANT INSERT ON News TO TraineeRole;
+GRANT INSERT ON NewsEmployee TO TraineeRole;
+GRANT INSERT ON Document TO TraineeRole;
+GRANT INSERT ON DocumentEmployee TO TraineeRole;
