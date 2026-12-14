@@ -273,9 +273,23 @@ namespace Core.ViewModels
                 return;
             }
 
-			SelectedFixedTransfer.Status = "Cancelled";
-			_fixedTransferRepository.Update(SelectedFixedTransfer);
-			FinishWithReceipt("Overførslen er annulleret"); // Annuleret er bare noget jeg fandt på. Jeg tænker lige vi skal have revideret hvad vi kalder handlingen - Noa
+            ErrorMessage = string.Empty;
+            string oldStatus = SelectedFixedTransfer.Status;
+
+            try
+            {
+                SelectedFixedTransfer.Status = "Cancelled";
+                _fixedTransferRepository.Update(SelectedFixedTransfer);
+                FinishWithReceipt("Overførslen er annulleret"); // Annuleret er bare noget jeg fandt på. Jeg tænker lige vi skal have revideret hvad vi kalder handlingen - Noa
+            }
+            catch (Exception)
+            {
+                if (SelectedFixedTransfer != null)
+                {
+                    SelectedFixedTransfer.Status = oldStatus;
+                }
+                ErrorMessage = "Overførslen kunne ikke annulleres";
+            }
 		}
 
         private void ExecuteSave()
@@ -293,14 +307,20 @@ namespace Core.ViewModels
                 ErrorMessage = "Slutdatoen skal være efter startdatoen.";
                 return;
             }
-
-            if (_editedTransfer == null)
+            try
             {
-                CreateTransfer();
+                if (_editedTransfer == null)
+                {
+                    CreateTransfer();
+                }
+                else
+                {
+                    UpdateTransfer(_editedTransfer);
+                }
             }
-            else
+            catch (Exception)
             {
-                UpdateTransfer(_editedTransfer);
+                ErrorMessage = "Overførslen kunne ikke gemmes.";
             }
         }
 

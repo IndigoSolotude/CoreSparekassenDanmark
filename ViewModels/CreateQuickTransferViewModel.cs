@@ -137,41 +137,50 @@ namespace Core.ViewModels
                 return;
             }
 
-            Account? creditAccount = _accountRepository.GetByAccountNumber(RecipientAccount);
-
-            if (creditAccount == null)
+            try
             {
-                ErrorMessage = "Modtagerkontoen findes ikke.";
-                return;
-            }
+                Account? creditAccount = _accountRepository.GetByAccountNumber(RecipientAccount);
 
-            if (TransferDate.Date < DateTime.Today)
+                if (creditAccount == null)
+                {
+                    ErrorMessage = "Modtagerkontoen findes ikke.";
+                    return;
+                }
+
+                if (TransferDate.Date < DateTime.Today)
+                {
+                    ErrorMessage = "Overførselsdatoen må ikke være i fortiden.";
+                    return;
+                }
+
+                Transaction transaction = new Transaction(
+                    0,
+                    _employee.EmployeeId,
+                    null,
+                    SelectedDebitAccount.AccountId,
+                    creditAccount.AccountId,
+                    false,
+                    TransactionType.StandardTransfer,
+                    TransferDate,
+                    TransactionAmount,
+                    TransferNote);
+
+                if (!transaction.ValidateTransaction(SelectedDebitAccount))
+                {
+                    ErrorMessage = "Tjek beløbet, og at der er nok penge på kontoen.";
+                    return;
+                }
+
+
+                _transactionRepository.Add(transaction);
+                CreatedTransaction = transaction;
+                IsReceiptVisible = true;
+            }
+            catch (Exception)
             {
-                ErrorMessage = "Overførselsdatoen må ikke være i fortiden.";
-                return;
+                ErrorMessage = "Overførsel kunne ikke laves";
             }
-
-            Transaction transaction = new Transaction(
-                0,
-				_employee.EmployeeId,
-				null,
-                SelectedDebitAccount.AccountId,
-                creditAccount.AccountId,
-                false,
-                TransactionType.StandardTransfer,
-                TransferDate,
-                TransactionAmount,
-                TransferNote);
-
-            if (!transaction.ValidateTransaction(SelectedDebitAccount))
-            {
-                ErrorMessage = "Tjek beløbet, og at der er nok penge på kontoen.";
-                return;
-            }
-
-            _transactionRepository.Add(transaction);
-            CreatedTransaction = transaction;
-            IsReceiptVisible = true;
+        
         }
 
         private void ExecuteCloseReceipt()
