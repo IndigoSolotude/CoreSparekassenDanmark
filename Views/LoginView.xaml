@@ -7,21 +7,33 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
 	<Grid>
-		<StackPanel Width="300" VerticalAlignment="Center">
-			<TextBlock Text="Log ind" FontSize="24" Margin="0,0,0,20" />
+		<Grid.Background>
+			<RadialGradientBrush Center="0.5,0" GradientOrigin="0.5,0" RadiusX="0.7" RadiusY="0.6">
+				<GradientStop Color="#DDEDE6" Offset="0" />
+				<GradientStop Color="#F7F4F1" Offset="1" />
+			</RadialGradientBrush>
+		</Grid.Background>
 
-			<TextBlock Text="Brugernavn" />
-			<TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
-			Margin="0,0,0,10" />
+		<Border Width="380" VerticalAlignment="Center" Padding="36" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="20">
+			<Border.Effect>
+				<DropShadowEffect BlurRadius="30" ShadowDepth="8" Direction="270" Opacity="0.08" />
+			</Border.Effect>
 
-			<!-- PasswordBox var en fancy måde jeg fandt, der skuler selve teksten i Password feltet. Tænkte det gav mening nu hvor vi benytter Hash.-->
-			<TextBlock Text="Adgangskode" />
-			<PasswordBox PasswordChanged="PasswordBox_PasswordChanged" 
-                         Margin="0,0,0,10" />
+			<StackPanel>
+				<TextBlock Text="Core" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" HorizontalAlignment="Center" />
+				<TextBlock Text="Sparekassen Danmark" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,2,0,28" />
 
-			<TextBlock Text="{Binding ErrorMessage}" Foreground="Red" Margin="0,0,0,10" />
+				<TextBlock Text="Brugernavn" Style="{StaticResource LabelText}" />
+				<TextBox Style="{StaticResource FormTextBox}" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,18" />
 
-			<Button Content="Log ind" Command="{Binding LoginCommand}" />
-		</StackPanel>
+				<!-- PasswordBox skjuler teksten i adgangskodefeltet -->
+				<TextBlock Text="Adgangskode" Style="{StaticResource LabelText}" />
+				<PasswordBox Style="{StaticResource FormPasswordBox}" PasswordChanged="PasswordBox_PasswordChanged" Margin="0,0,0,18" />
+
+				<TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+				<Button Content="Log ind" Style="{StaticResource PrimaryButton}" Command="{Binding LoginCommand}" IsDefault="True" />
+			</StackPanel>
+		</Border>
 	</Grid>
 </UserControl>

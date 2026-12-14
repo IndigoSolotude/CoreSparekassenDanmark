@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Models
 {
-	public enum DocumentStatus
+	public enum DocumentStatus // Om et dokument stadig gælder eller er ophævet
 	{
 		Active,
 		Repealed

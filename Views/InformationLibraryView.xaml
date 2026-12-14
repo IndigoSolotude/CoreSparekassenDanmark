@@ -6,7 +6,42 @@
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+	<DockPanel>
+		<!-- Overskrift -->
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+			<Button Content="Tilbage" Command="{Binding BackCommand}" />
+			<TextBlock Text="Informationsbibliotek" FontSize="24" />
+			<Button Content="Opret dokument" Command="{Binding CreateDocumentCommand}" />
+		</StackPanel>
+
+		<!-- Filtre -->
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+			<TextBox Width="150" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+			<ComboBox Width="110" ItemsSource="{Binding DocumentTypeList}" SelectedItem="{Binding SelectedDocumentType}" />
+			<ComboBox Width="110" ItemsSource="{Binding LegalAreaList}" SelectedItem="{Binding SelectedLegalArea}" />
+			<ComboBox Width="110" ItemsSource="{Binding LegalSourceList}" SelectedItem="{Binding SelectedLegalSource}" />
+			<ComboBox Width="90" ItemsSource="{Binding StatusList}" SelectedItem="{Binding SelectedStatus}" />
+			<TextBlock Text="{Binding ResultCount, StringFormat='{}{0} dokumenter'}" />
+		</StackPanel>
+
+		<StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center">
+			<Button Content="Forrige" Command="{Binding PreviousPageCommand}" />
+			<TextBlock Text="{Binding PageText}" />
+			<Button Content="Næste" Command="{Binding NextPageCommand}" />
+		</StackPanel>
+
+		<!-- Liste -->
+		<ListBox ItemsSource="{Binding PagedDocuments}">
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+					<StackPanel Orientation="Horizontal">
+						<TextBlock Text="{Binding Title}" Width="250" />
+						<TextBlock Text="{Binding DocumentCategory}" Width="120" />
+						<TextBlock Text="{Binding EffectiveDate, StringFormat='dd-MM-yyyy'}" Width="90" />
+						<Button Content="Åbn" Command="{Binding DataContext.OpenDocumentCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" />
+					</StackPanel>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+	</DockPanel>
 </UserControl>

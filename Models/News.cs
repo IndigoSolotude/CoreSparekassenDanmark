@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Text;
 namespace Core.Models
 {
-	public class News
+	public class News // En nyhedspost
 	{
 		public int NewsId { get; }
-		public int NewsCategoryId { get; set; }
+		public int NewsCategoryId { get; set; } // Kategorien (Social eller Business) som id
 		public string Title { get; set; }
 		public string Content { get; set; }
 		public DateTime CreatedDate { get; set; }

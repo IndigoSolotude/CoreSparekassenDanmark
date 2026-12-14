@@ -2,7 +2,147 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Core">
-    <Application.Resources>
-         
-    </Application.Resources>
+	<Application.Resources>
+		<!-- Farver/Hex fra StyleGuide -->
+		<SolidColorBrush x:Key="BackgroundBrush" Color="#F7F4F1" />
+		<SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+		<SolidColorBrush x:Key="LineBrush" Color="#E8E2DB" />
+		<SolidColorBrush x:Key="TextBrush" Color="#3A332C" />
+		<SolidColorBrush x:Key="BodyBrush" Color="#5E554B" />
+		<SolidColorBrush x:Key="MutedBrush" Color="#6F665C" />
+		<SolidColorBrush x:Key="AccentBrush" Color="#1CB78D" />
+		<SolidColorBrush x:Key="ActionBrush" Color="#0F7D5F" />
+		<SolidColorBrush x:Key="ActionHoverBrush" Color="#0B6B50" />
+		<SolidColorBrush x:Key="DangerBrush" Color="#A8322B" />
+
+		<!-- Label over et felt -->
+		<Style x:Key="LabelText" TargetType="TextBlock">
+			<Setter Property="Foreground" Value="{StaticResource BodyBrush}" />
+			<Setter Property="FontSize" Value="14" />
+			<Setter Property="FontWeight" Value="SemiBold" />
+			<Setter Property="Margin" Value="0,0,0,6" />
+		</Style>
+
+		<!-- Tekstfelt -->
+		<Style x:Key="FormTextBox" TargetType="TextBox">
+			<Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
+			<Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+			<Setter Property="Height" Value="44" />
+			<Setter Property="Padding" Value="14,0" />
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="TextBox">
+						<Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding Background}" BorderThickness="1" CornerRadius="10">
+							<ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsKeyboardFocusWithin" Value="True">
+								<Setter TargetName="Box" Property="Background" Value="{StaticResource CardBrush}" />
+								<Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<!-- Adgangskodefelt -->
+		<Style x:Key="FormPasswordBox" TargetType="PasswordBox">
+			<Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
+			<Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+			<Setter Property="Height" Value="44" />
+			<Setter Property="Padding" Value="14,0" />
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="PasswordBox">
+						<Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding Background}" BorderThickness="1" CornerRadius="10">
+							<ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsKeyboardFocusWithin" Value="True">
+								<Setter TargetName="Box" Property="Background" Value="{StaticResource CardBrush}" />
+								<Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<!-- Primær knap -->
+		<Style x:Key="PrimaryButton" TargetType="Button">
+			<Setter Property="Background" Value="{StaticResource ActionBrush}" />
+			<Setter Property="Foreground" Value="White" />
+			<Setter Property="FontWeight" Value="SemiBold" />
+			<Setter Property="Height" Value="44" />
+			<Setter Property="Cursor" Value="Hand" />
+			<Setter Property="Padding" Value="20,0" />
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="10">
+							<ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+							</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter TargetName="Box" Property="Background" Value="{StaticResource ActionHoverBrush}" />
+							</Trigger>
+							<Trigger Property="IsEnabled" Value="False">
+								<Setter TargetName="Box" Property="Opacity" Value="0.4" />
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<!-- Sekundær knap -->
+		<Style x:Key="SecondaryButton" TargetType="Button">
+			<Setter Property="Background" Value="{StaticResource CardBrush}" />
+			<Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+			<Setter Property="Height" Value="44" />
+			<Setter Property="Padding" Value="20,0" />
+			<Setter Property="Cursor" Value="Hand" />
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="10">
+							<ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter TargetName="Box" Property="Background" Value="{StaticResource BackgroundBrush}" />
+							</Trigger>
+							<Trigger Property="IsEnabled" Value="False">
+								<Setter TargetName="Box" Property="Opacity" Value="0.4" />
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<!-- Kort -->
+		<Style x:Key="Card" TargetType="Border">
+			<Setter Property="Background" Value="{StaticResource CardBrush}" />
+			<Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+			<Setter Property="BorderThickness" Value="1" />
+			<Setter Property="CornerRadius" Value="16" />
+			<Setter Property="Padding" Value="24" />
+		</Style>
+
+		<!-- Overskrift i et kort -->
+		<Style x:Key="H2" TargetType="TextBlock">
+			<Setter Property="FontSize" Value="20" />
+			<Setter Property="FontWeight" Value="SemiBold" />
+			<Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+			<Setter Property="Margin" Value="0,0,0,12" />
+		</Style>
+
+		<!-- Liste uden kant -->
+		<Style x:Key="PlainList" TargetType="ListBox">
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderThickness" Value="0" />
+		</Style>
+	</Application.Resources>
 </Application>

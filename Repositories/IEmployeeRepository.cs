@@ -5,8 +5,8 @@ using System.Text;
 
 namespace Core.Repositories
 {
-	public interface IEmployeeRepository : IRepository<Employee>
+	public interface IEmployeeRepository // Arver ikke fra IRepository, da vi kun har brug for den medarbejder, der er logget ind
 	{
-		Employee? GetByUsername(string username);
+		Employee? GetCurrentEmployee(); // Henter den medarbejder, der er logget ind via proceduren usp_GetCurrentEmployee (database gøgl)
 	}
 }
