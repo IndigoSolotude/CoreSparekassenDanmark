@@ -491,3 +491,72 @@ WHERE NOT EXISTS (SELECT 1 FROM inserted i WHERE i.MeetingId = d.MeetingId AND i
 END
 GO
 
+
+--============AvailableAmount - ændring ===============
+ALTER TRIGGER trg_AvailableAmount_Audit ON AvailableAmount
+AFTER INSERT, UPDATE, DELETE 
+AS
+BEGIN
+SET NOCOUNT ON;
+
+--INSTERT
+INSERT INTO AuditLog(AuditLogTableName, AuditLogAction, AuditLogRecordId)
+SELECT 'AvailableAmount', 'INSERT', i.AvailableAmountId
+FROM inserted i
+WHERE NOT EXISTS (SELECT 1 FROM deleted d WHERE d.AvailableAmountId = i.AvailableAmountId);
+
+--UPDATE
+INSERT INTO AuditLog(AuditLogTableName, AuditLogAction, AuditLogRecordId)
+SELECT 'AvailableAmount', 'UPDATE', i.AvailableAmountId
+FROM inserted i
+WHERE EXISTS (SELECT 1 FROM deleted d WHERE d.AvailableAmountId = i.AvailableAmountId);
+
+--DELETE 
+INSERT INTO AuditLog(AuditLogTableName, AuditLogAction, AuditLogRecordId)
+SELECT 'AvailableAmount', 'DELETE', d.AvailableAmountId
+FROM deleted d
+WHERE NOT EXISTS (SELECT 1 FROM inserted i WHERE i.AvailableAmountId = d.AvailableAmountId);
+
+--Ændring
+UPDATE a
+SET AvailableAmountUpdatedDate = SYSDATETIME()
+FROM AvailableAmount a
+JOIN inserted i ON a.AvailableAmountId = i.AvailableAmountId
+WHERE EXISTS (SELECT 1 FROM deleted d WHERE d.AvailableAmountId = i.AvailableAmountId);
+END
+GO  
+
+
+--============Case - ændring===============
+ALTER TRIGGER trg_Case_Audit ON [Case]
+AFTER INSERT, UPDATE, DELETE 
+AS
+BEGIN
+SET NOCOUNT ON;
+
+--INSERT
+INSERT INTO AuditLog(AuditLogTableName, AuditLogAction, AuditLogRecordId)
+SELECT 'Case', 'INSERT', i.CaseId
+FROM inserted i
+WHERE NOT EXISTS (SELECT 1 FROM deleted d WHERE d.CaseId = i.CaseId);
+
+--UPDATE
+INSERT INTO AuditLog(AuditLogTableName, AuditLogAction, AuditLogRecordId)
+SELECT 'Case', 'UPDATE', i.CaseId
+FROM inserted i
+WHERE EXISTS (SELECT 1 FROM deleted d WHERE d.CaseId = i.CaseId);
+
+--DELETE 
+INSERT INTO AuditLog(AuditLogTableName, AuditLogAction, AuditLogRecordId)
+SELECT 'Case', 'DELETE', d.CaseId
+FROM deleted d
+WHERE NOT EXISTS (SELECT 1 FROM inserted i WHERE i.CaseId = d.CaseId);
+
+--Ændring
+UPDATE c
+SET CaseUpdatedDate = SYSDATETIME()
+FROM [Case] c
+JOIN inserted i ON c.CaseId = i.CaseId
+WHERE EXISTS (SELECT 1 FROM deleted d WHERE d.CaseId = i.CaseId);
+END
+GO  
