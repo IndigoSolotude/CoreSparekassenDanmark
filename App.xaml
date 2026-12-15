@@ -29,12 +29,13 @@
 			<Setter Property="Foreground" Value="{StaticResource TextBrush}" />
 			<Setter Property="Height" Value="44" />
 			<Setter Property="Padding" Value="14,0" />
+			<Setter Property="VerticalContentAlignment" Value="Center" />
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="TextBox">
 						<Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding Background}" BorderThickness="1" CornerRadius="10">
-							<ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
-						</Border>
+							<ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+							</Border>
 						<ControlTemplate.Triggers>
 							<Trigger Property="IsKeyboardFocusWithin" Value="True">
 								<Setter TargetName="Box" Property="Background" Value="{StaticResource CardBrush}" />
@@ -143,6 +144,20 @@
 		<Style x:Key="PlainList" TargetType="ListBox">
 			<Setter Property="Background" Value="Transparent" />
 			<Setter Property="BorderThickness" Value="0" />
+		</Style>
+
+		<!-- Sideoverskrift -->
+		<Style x:Key="H1" TargetType="TextBlock">
+			<Setter Property="FontSize" Value="28" />
+			<Setter Property="FontWeight" Value="SemiBold" />
+			<Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+			<Setter Property="Margin" Value="0,0,0,4" />
+		</Style>
+
+		<!-- Lille grå tekst (datoer og metadata) -->
+		<Style x:Key="Meta" TargetType="TextBlock">
+			<Setter Property="FontSize" Value="12" />
+			<Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
 		</Style>
 	</Application.Resources>
 </Application>

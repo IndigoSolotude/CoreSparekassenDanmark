@@ -1,12 +1,93 @@
 ﻿<UserControl x:Class="Core.Views.CreateQuickTransferView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Core.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1280"
+             Language="da-DK"
+             FontSize="14"
+             Foreground="{StaticResource BodyBrush}">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
+
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Width="660" Margin="32">
+                <Button Content="‹  Tilbage" Style="{StaticResource SecondaryButton}" Command="{Binding BackCommand}" HorizontalAlignment="Left" />
+
+                <!-- Overskrift -->
+                <TextBlock Foreground="{StaticResource MutedBrush}" Margin="0,20,0,0">
+					<Run Text="Kunde:" />
+					<Run Text="{Binding Customer.FirstName, Mode=OneWay}" />
+					<Run Text="{Binding Customer.LastName, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Text="Opret overførsel" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,0,0,20" />
+
+                
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Debiteringskonto" Style="{StaticResource LabelText}" />
+                        <ComboBox Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding AccountList}" SelectedItem="{Binding SelectedDebitAccount}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding AccountName}" />
+                                        <TextBlock Text="{Binding AccountNumber}" Margin="12,0,0,0" />
+                                        <TextBlock Text="{Binding Balance, StringFormat='{}{0:N2} kr.'}" Margin="12,0,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <TextBlock Text="Modtagerkonto" Style="{StaticResource LabelText}" Margin="0,16,0,6" />
+                        <TextBox Style="{StaticResource FormTextBox}" Text="{Binding RecipientAccount}" />
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="Beløb (kr.)" Style="{StaticResource LabelText}" />
+                                <TextBox Style="{StaticResource FormTextBox}" HorizontalContentAlignment="Right" Text="{Binding TransactionAmount, StringFormat=N2}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                <TextBlock Text="Overførselsdato" Style="{StaticResource LabelText}" />
+                                <DatePicker Height="44" VerticalContentAlignment="Center" SelectedDate="{Binding TransferDate}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Overførselsnote" Style="{StaticResource LabelText}" Margin="0,16,0,6" />
+                        <TextBox Style="{StaticResource FormTextBox}" MaxLength="250" Text="{Binding TransferNote}" />
+
+                        <!-- Fejlbesked fra ViewModel -->
+                        <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,16,0,0" />
+
+                        <DockPanel Margin="0,16,0,0">
+                            <Button DockPanel.Dock="Left" Content="Annuller" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" />
+                            <Button Content="Gennemfør" Style="{StaticResource PrimaryButton}" Command="{Binding CreateTransferCommand}" HorizontalAlignment="Right" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Kvittering: ligger oven på siden og vises kun, når IsReceiptVisible er true -->
+        <Border Background="#993A332C" Visibility="{Binding IsReceiptVisible, Converter={StaticResource BoolToVis}}">
+            <Border Style="{StaticResource Card}" Width="520" Padding="36" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Kvittering" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                    <TextBlock Text="Overførslen er gennemført" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,4,0,0" />
+                    <TextBlock Text="Overførslen er nu oprettet." TextWrapping="Wrap" Margin="0,8,0,0" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                        <Button Content="Luk" Style="{StaticResource SecondaryButton}" Command="{Binding CloseReceiptCommand}" />
+                        <Button Content="Kontooversigt" Style="{StaticResource PrimaryButton}" Command="{Binding GoToAccountOverviewCommand}" Margin="12,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
     </Grid>
 </UserControl>
