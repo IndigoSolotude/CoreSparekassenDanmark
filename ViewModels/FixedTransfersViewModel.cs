@@ -1,6 +1,7 @@
 ﻿using Core.Commands;
 using Core.Models;
 using Core.Repositories;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -317,6 +318,10 @@ namespace Core.ViewModels
                 {
                     UpdateTransfer(_editedTransfer);
                 }
+            }
+            catch (SqlException ex)
+            {
+                ErrorMessage = ex.Message;
             }
             catch (Exception)
             {

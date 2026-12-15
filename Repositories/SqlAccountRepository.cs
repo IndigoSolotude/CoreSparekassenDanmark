@@ -9,13 +9,15 @@ namespace Core.Repositories
 	public class SqlAccountRepository : IAccountRepository
 	{
 		private readonly string _connectionString;
+		private readonly bool _isTrainee; // Er den indloggede en praktikant? Så må vi kun læse grundoplysninger
 
 		private const string SelectColumns =
 		"AccountId, CustomerId, AccountNumber, RegistrationNumber, AccountName, " + "Balance, AccountStatus";
 
-		public SqlAccountRepository(string connectionString)
+		public SqlAccountRepository(string connectionString, bool isTrainee)
 		{
 			_connectionString = connectionString;
+			_isTrainee = isTrainee;
 		}
 
 		public void Add(Account account)
@@ -62,6 +64,11 @@ namespace Core.Repositories
 
 			string sql = "SELECT " + SelectColumns + " FROM Account WHERE CustomerId = @customerId";
 
+			if (_isTrainee)
+			{
+				sql = "SELECT AccountId, CustomerId, AccountName, AccountStatus FROM vw_AccountBasic WHERE CustomerId = @customerId"; // Praktikanten må kun læse viewet
+			}
+
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@customerId", customerId);
 
@@ -69,7 +76,14 @@ namespace Core.Repositories
 
 			while (reader.Read())
 			{
-				accounts.Add(ReadAccount(reader));
+				if (_isTrainee)
+				{
+					accounts.Add(ReadAccountBasic(reader)); // Kortere læsning til praktikanten
+				}
+				else
+				{
+					accounts.Add(ReadAccount(reader));
+				}
 			}
 
 			return accounts;
@@ -152,6 +166,17 @@ namespace Core.Repositories
 			(string)reader["RegistrationNumber"],
 			(string)reader["AccountName"],
 			(decimal)reader["Balance"],
+			(string)reader["AccountStatus"]);
+		}
+		private static Account ReadAccountBasic(SqlDataReader reader) // Til praktikanten: kun grundoplysningerne fra viewet. Resten er tomt
+		{
+			return new Account(
+			(int)reader["AccountId"],
+			(int)reader["CustomerId"],
+			string.Empty, // Kontonummer
+			string.Empty, // Registreringsnummer
+			(string)reader["AccountName"],
+			0m, // Saldo vises ikke for praktikanten
 			(string)reader["AccountStatus"]);
 		}
 	}

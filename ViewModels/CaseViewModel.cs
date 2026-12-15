@@ -100,7 +100,7 @@ namespace Core.ViewModels
 
             // Finder den kunde, som sagen tilhører.
             Customer = _customerRepository.GetById(
-                Case.AssignedCustomerId)
+                Case.CustomerId)
                 ?? throw new InvalidOperationException(
                     "Sagens kunde blev ikke fundet.");
 

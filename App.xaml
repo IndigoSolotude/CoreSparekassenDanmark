@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Core">
 	<Application.Resources>
+		<BooleanToVisibilityConverter x:Key="BoolToVis" />
 		<!-- Farver/Hex fra StyleGuide -->
 		<SolidColorBrush x:Key="BackgroundBrush" Color="#F7F4F1" />
 		<SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
