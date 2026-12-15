@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using Core.Models;
 using Microsoft.Data.SqlClient;
 
@@ -8,11 +9,6 @@ namespace Core.Repositories
 	public class SqlInformationLibraryRepository : IInformationLibraryRepository
 	{
 		private readonly string _connectionString;
-
-		private const string DocumentColumns =
-			"DocumentId, InformationLibraryId, Title, DocumentCategory, LegalArea, " +
-			"LegalSource, LegalReference, EffectiveDate, DocumentStatus, Summary, " +
-			"FilePath, RegistrationDate";
 
 		public SqlInformationLibraryRepository(string connectionString)
 		{
@@ -39,17 +35,19 @@ namespace Core.Repositories
 
 			List<Document> documents = new List<Document>();
 
-			string documentSql = "SELECT " + DocumentColumns +
-								 " FROM Document WHERE InformationLibraryId = @id";
-
-			using SqlCommand documentCommand = new SqlCommand(documentSql, connection);
-			documentCommand.Parameters.AddWithValue("@id", id);
+			using SqlCommand documentCommand = new SqlCommand("usp_SearchDocuments", connection); // Uden parametre giver proceduren alle dokumenter
+			documentCommand.CommandType = CommandType.StoredProcedure; // Fortæller, at det er en stored procedure og ikke SQL-tekst
 
 			using SqlDataReader reader = documentCommand.ExecuteReader();
 
 			while (reader.Read())
 			{
-				documents.Add(ReadDocument(reader));
+				Document document = ReadDocument(reader);
+
+				if (document.InformationLibraryId == id) // Proceduren returnerer alle biblioteker, så vi beholder kun dette bibliotek
+				{
+					documents.Add(document);
+				}
 			}
 
 			return new InformationLibrary(id, documents);

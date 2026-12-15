@@ -102,7 +102,7 @@ namespace Core.ViewModels
 		{
 			if (sender is LoginViewModel loginViewModel) // sender er den, der ringede med klokken, altså vores login
 			{
-				CreateRepositories(loginViewModel.ConnectionString); // Forbindelsen er først gyldig nu, hvor login er lykkedes
+				CreateRepositories(loginViewModel.ConnectionString, employee); // Forbindelsen er først gyldig nu, hvor login er lykkedes
 			}
 
 			CurrentEmployee = employee; // Husker hvem der er logget ind -- En af vores tre brugere
@@ -110,12 +110,13 @@ namespace Core.ViewModels
 			ShowDashboard(); // Dashboardet er første skærm efter login
 		}
 
-		private void CreateRepositories(string connectionString) // Opretter repositories, der bruger den indloggedes rettigheder
+		private void CreateRepositories(string connectionString, Employee employee) // Opretter repositories, der bruger den indloggedes rettigheder
 		{
-			_customerRepository = new SqlCustomerRepository(connectionString);
-			_accountRepository = new SqlAccountRepository(connectionString);
+			bool isTrainee = employee.Position == "Trainee"; // Praktikanten må kun se grundoplysninger om kunder
+			_customerRepository = new SqlCustomerRepository(connectionString, isTrainee);
+			_accountRepository = new SqlAccountRepository(connectionString, isTrainee);
 			_transactionRepository = new SqlTransactionRepository(connectionString);
-			_caseRepository = new SqlCaseRepository(connectionString);
+			_caseRepository = new SqlCaseRepository(connectionString, isTrainee);
 			_fixedTransferRepository = new SqlFixedTransferRepository(connectionString);
 			_newsRepository = new SqlNewsRepository(connectionString);
 			_informationLibraryRepository = new SqlInformationLibraryRepository(connectionString);
@@ -192,8 +193,7 @@ namespace Core.ViewModels
 				return; // Ingen kunde er valgt
 			}
 
-			var customerOverviewViewModel = new CustomerOverviewViewModel(_selectedCustomer, _accountRepository, _caseRepository, _customerRepository);
-			customerOverviewViewModel.AccountsRequested += OnAccountOverviewRequested; // Klokke: Vis konto
+			var customerOverviewViewModel = new CustomerOverviewViewModel(_selectedCustomer, _accountRepository, _caseRepository, _customerRepository, CurrentEmployee?.Position == "Trainee"); customerOverviewViewModel.AccountsRequested += OnAccountOverviewRequested; // Klokke: Vis konto
 			customerOverviewViewModel.AvailableAmountRequested += OnAvailableAmountRequested; // Klokke: Vis rådighedsbeløb
 			CurrentViewModel = customerOverviewViewModel;
 		}

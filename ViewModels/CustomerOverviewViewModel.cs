@@ -16,6 +16,7 @@ namespace Core.ViewModels
 
         // ---------- PROPERTIES ----------
         public Customer Customer { get; }
+        public bool ShowDetails { get; } // Til Trainee
 
         public string MaskedSSN
         {
@@ -48,13 +49,14 @@ namespace Core.ViewModels
         public event EventHandler<Customer>? AvailableAmountRequested;
         public event EventHandler<Case>? CaseRequested;
         public event EventHandler<Customer>? CasesRequested;
-        // NICE TO HAVE HVIS VI NÅR DET: InvestmentRequested, PensionRequested, FamilyGroupRequested (alle EventHandler<Customer>)
+		// NICE TO HAVE HVIS VI NÅR DET: InvestmentRequested, PensionRequested, FamilyGroupRequested (alle EventHandler<Customer>)
 
-        // ---------- CONSTRUCTOR ----------
-        public CustomerOverviewViewModel(Customer customer, IAccountRepository accountRepository, ICaseRepository caseRepository, ICustomerRepository customerRepository)
-        {
-            Customer = customer;
-            _accountRepository = accountRepository;
+		// ---------- CONSTRUCTOR ----------
+		public CustomerOverviewViewModel(Customer customer, IAccountRepository accountRepository, ICaseRepository caseRepository, ICustomerRepository customerRepository, bool isTrainee)
+		{
+			Customer = customer;
+			ShowDetails = !isTrainee;
+			_accountRepository = accountRepository;
             _caseRepository = caseRepository;
             _customerRepository = customerRepository;
 
@@ -70,7 +72,10 @@ namespace Core.ViewModels
             OpenCasesCommand = new RelayCommand(_ => ExecuteOpenCases());
 
             LoadAccounts();
-            LoadAvailableAmount();
+            if (ShowDetails) // Vores praktikant/trainee må ikke læse rådighedsbeløb
+            {
+                LoadAvailableAmount();
+            }
             LoadCases();
         }
 

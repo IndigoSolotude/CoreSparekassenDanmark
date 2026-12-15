@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
 using Core.Models;
 using Microsoft.Data.SqlClient;
@@ -9,14 +10,16 @@ namespace Core.Repositories
 	public class SqlCustomerRepository : ICustomerRepository
 	{
 		private readonly string _connectionString; // Forbindelsesstrengen til databasen
+		private readonly bool _isTrainee; // Er den indloggede en praktikant? Så må vi kun læse grundoplysninger
 
 		private const string SelectColumns = // Kolonnerne, der hentes fra Customer. Samlet ét sted, så alle SELECT bruger samme rækkefølge
 			"CustomerId, EmployeeId, CustomerFirstName, CustomerLastName, CustomerEmail, CustomerStatus, SSN, " +
 			"CustomerPhoneNumber, CustomerAddress, CustomerZipCode, CustomerCity, RegistrationDate, CustomerType";
 
-		public SqlCustomerRepository(string connectionString) // Får forbindelsesstrengen udefra
+		public SqlCustomerRepository(string connectionString, bool isTrainee) // Får forbindelsesstrengen og om brugeren er praktikant udefra
 		{
 			_connectionString = connectionString;
+			_isTrainee = isTrainee;
 		}
 
 		public void Add(Customer customer) // Indsætter en ny kunde. CustomerId laves af databasen
@@ -42,6 +45,12 @@ namespace Core.Repositories
 
 			string sql = "SELECT " + SelectColumns + " FROM Customer WHERE CustomerId = @id";
 
+			if (_isTrainee)
+			{
+				sql = "SELECT CustomerId, CustomerFirstName, CustomerLastName, CustomerStatus, CustomerType, RegistrationDate " +
+					  "FROM vw_CustomerBasic WHERE CustomerId = @id"; // Praktikanten må kun læse viewet
+			}
+
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@id", id); // Sætter id'et ind i @id. Parametre beskytter mod SQL injection
 
@@ -49,6 +58,11 @@ namespace Core.Repositories
 
 			if (reader.Read()) // Read() går til næste række og giver false, når der ikke er flere
 			{
+				if (_isTrainee)
+				{
+					return ReadCustomerBasic(reader); // Kortere læsning til praktikanten
+				}
+
 				return ReadCustomer(reader); // Laver rækken om til et Customer-objekt
 			}
 
@@ -62,21 +76,30 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "SELECT " + SelectColumns + " FROM Customer " +
-						"WHERE SSN LIKE @searchText " +
-						"OR CustomerPhoneNumber LIKE @searchText " +
-						"OR CustomerFirstName LIKE @searchText " +
-						"OR CustomerLastName LIKE @searchText " +
-						"OR (CustomerFirstName + ' ' + CustomerLastName) LIKE @searchText"; // Gør det muligt at søge på fuldt navn
+			string procedureName = "usp_SearchCustomers"; // Rådgiver og administration søger i CPR, telefon og navn
 
-			using SqlCommand command = new SqlCommand(sql, connection);
-			command.Parameters.AddWithValue("@searchText", "%" + searchText + "%"); // % betyder "hvad som helst", så teksten må stå hvor som helst i feltet
+			if (_isTrainee)
+			{
+				procedureName = "usp_SearchCustomersBasic"; // Praktikanten søger kun i navn og ser kun grundoplysninger
+			}
+
+			using SqlCommand command = new SqlCommand(procedureName, connection);
+			command.CommandType = CommandType.StoredProcedure; // Fortæller at det er en stored procedure og ikke SQL-tekst
+
+			command.Parameters.AddWithValue("@SearchText", searchText);
 
 			using SqlDataReader reader = command.ExecuteReader();
 
 			while (reader.Read()) // Én runde pr. fundet række
 			{
-				customers.Add(ReadCustomer(reader)); // Lægger kunden i listen
+				if (_isTrainee)
+				{
+					customers.Add(ReadCustomerBasic(reader)); // Kortere læsning til praktikanten
+				}
+				else
+				{
+					customers.Add(ReadCustomer(reader)); // Lægger kunden i listen
+				}
 			}
 
 			return customers;
@@ -159,6 +182,31 @@ namespace Core.Repositories
 				reader["CustomerAddress"] as string ?? string.Empty,
 				reader["CustomerZipCode"] as string ?? string.Empty,
 				reader["CustomerCity"] as string ?? string.Empty,
+				(DateTime)reader["RegistrationDate"],
+				customerType);
+		}
+
+		private static Customer ReadCustomerBasic(SqlDataReader reader) // Til praktikanten: kun grundoplysningerne fra viewet. Resten er tomt
+		{
+			string customerType = "Private";
+
+			if ((bool)reader["CustomerType"]) // 1 = Business 0 = Private
+			{
+				customerType = "Business";
+			}
+
+			return new Customer(
+				(int)reader["CustomerId"],
+				0, // Rådgiver vises ikke for praktikanten
+				(string)reader["CustomerFirstName"],
+				(string)reader["CustomerLastName"],
+				string.Empty, // E-mail
+				(string)reader["CustomerStatus"],
+				string.Empty, // CPR
+				string.Empty, // Telefon
+				string.Empty, // Adresse
+				string.Empty, // Postnummer
+				string.Empty, // By
 				(DateTime)reader["RegistrationDate"],
 				customerType);
 		}

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Core.Models;
 using Microsoft.Data.SqlClient;
+using System.Data;
 
 namespace Core.Repositories
 {
@@ -18,20 +19,22 @@ namespace Core.Repositories
 		{
 			_connectionString = connectionString;
 		}
-
-		public void Add(FixedTransfer fixedTransfer)
+		public void Add(FixedTransfer fixedTransfer) // Opretter aftalen. Proceduren flytter ingen penge og sætter selv medarbejder og status 'Active'
 		{
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO FixedTransfer (EmployeeId, FixedTransferDebitAccountId, FixedTransferCreditAccountId, FixedTransferAmount, FixedTransferInterval, " +
-						 "FixedTransferStartDate, FixedTransferEndDate, FixedTransferDescription, FixedTransferStatus, FixedTransferRecipientName) " +
-						 "StartDate, EndDate, Description, Status, RecipientName) " +
-						 "VALUES (@employeeId, @debitAccountId, @creditAccountId, @amount, @interval, " +
-						 "@startDate, @endDate, @description, @status, @recipientName)";
+			using SqlCommand command = new SqlCommand("usp_CreateFixedTransfer", connection);
+			command.CommandType = CommandType.StoredProcedure; // Fortæller, at det er en stored procedure og ikke SQL-tekst
 
-			using SqlCommand command = new SqlCommand(sql, connection);
-			AddParameters(command, fixedTransfer);
+			command.Parameters.AddWithValue("@DebitAccountId", fixedTransfer.DebitAccountId); // Navnene skal være de samme som i proceduren
+			command.Parameters.AddWithValue("@CreditAccountId", fixedTransfer.CreditAccountId);
+			command.Parameters.AddWithValue("@Amount", fixedTransfer.Amount);
+			command.Parameters.AddWithValue("@Interval", fixedTransfer.Interval.ToString());
+			command.Parameters.AddWithValue("@StartDate", fixedTransfer.StartDate);
+			command.Parameters.AddWithValue("@EndDate", fixedTransfer.EndDate);
+			command.Parameters.AddWithValue("@RecipientName", fixedTransfer.RecipientName);
+			command.Parameters.AddWithValue("@Description", fixedTransfer.Description);
 
 			command.ExecuteNonQuery();
 		}
