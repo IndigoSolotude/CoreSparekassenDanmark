@@ -11,36 +11,41 @@
 		<BooleanToVisibilityConverter x:Key="BoolToVis" />
 	</UserControl.Resources>
 
-	<Grid>
+	<Grid Background="{StaticResource BackgroundBrush}">
 		<!-- The one and only Form -->
-		<StackPanel Width="400" VerticalAlignment="Center">
-			<TextBlock Text="Opret nyhed" FontSize="24" />
-			<TextBlock Text="{Binding PublisherName, StringFormat='Udgiver: {0}'}" />
-			<TextBlock Text="{Binding CreatedDate, StringFormat='Dato: {0:dd-MM-yyyy}'}" />
+		<Border Style="{StaticResource Card}" Width="520" Padding="36" VerticalAlignment="Center">
+			<StackPanel>
+				<TextBlock Text="Opret nyhed" Style="{StaticResource H1}" />
+				<TextBlock Text="{Binding PublisherName, StringFormat='Udgiver: {0}'}" Style="{StaticResource Meta}" />
+				<TextBlock Text="{Binding CreatedDate, StringFormat='Dato: {0:dd-MM-yyyy}'}" Style="{StaticResource Meta}" Margin="0,0,0,24" />
 
-			<TextBlock Text="Overskrift" />
-			<TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
+				<TextBlock Text="Overskrift" Style="{StaticResource LabelText}" />
+				<TextBox Style="{StaticResource FormTextBox}" Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,18" />
 
-			<TextBlock Text="Kategori" />
-			<ComboBox ItemsSource="{Binding CategoryList}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name" />
+				<TextBlock Text="Kategori" Style="{StaticResource LabelText}" />
+				<ComboBox Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding CategoryList}" SelectedItem="{Binding SelectedCategory}" DisplayMemberPath="Name" Margin="0,0,0,18" />
 
-			<TextBlock Text="Indhold" />
-			<TextBox Text="{Binding Content, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="100" />
+				<TextBlock Text="Indhold" Style="{StaticResource LabelText}" />
+				<TextBox Style="{StaticResource FormTextBox}" Text="{Binding Content, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="140" VerticalContentAlignment="Top" Padding="14,12" Margin="0,0,0,24" />
 
-			<StackPanel Orientation="Horizontal">
-				<Button Content="Opret" Command="{Binding PostCommand}" />
-				<Button Content="Annuller" Command="{Binding CancelPostCommand}" />
-			</StackPanel>
-		</StackPanel>
-
-		<!-- Kvittering (ligger oven på formularen og vises kun efter at man har oprettet et nyt NewsObject) -->
-		<Border Background="White" Visibility="{Binding IsReceiptVisible, Converter={StaticResource BoolToVis}}">
-			<StackPanel Width="400" VerticalAlignment="Center">
-				<TextBlock Text="Nyheden er oprettet" FontSize="24" />
-				<TextBlock Text="{Binding CreatedNews.Title}" FontWeight="Bold" />
-				<TextBlock Text="{Binding CreatedNews.Content}" TextWrapping="Wrap" />
-				<Button Content="Luk" Command="{Binding CloseReceiptCommand}" />
+				<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+					<Button Content="Annuller" Style="{StaticResource SecondaryButton}" Command="{Binding CancelPostCommand}" />
+					<Button Content="Opret" Style="{StaticResource PrimaryButton}" Command="{Binding PostCommand}" Margin="8,0,0,0" />
+				</StackPanel>
 			</StackPanel>
 		</Border>
+
+		<!-- Kvittering (ligger oven på formularen og vises kun efter oprettelsen af det nye NewsObject) -->
+		<Grid Background="{StaticResource BackgroundBrush}" Visibility="{Binding IsReceiptVisible, Converter={StaticResource BoolToVis}}">
+			<Border Style="{StaticResource Card}" Width="520" Padding="36" VerticalAlignment="Center">
+				<StackPanel>
+					<TextBlock Text="Kvittering" FontWeight="SemiBold" Foreground="{StaticResource ActionBrush}" />
+					<TextBlock Text="Nyheden er oprettet" Style="{StaticResource H1}" />
+					<TextBlock Text="{Binding CreatedNews.Title}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,16,0,0" />
+					<TextBlock Text="{Binding CreatedNews.Content}" TextWrapping="Wrap" Foreground="{StaticResource BodyBrush}" Margin="0,4,0,24" />
+					<Button Content="Luk" Style="{StaticResource PrimaryButton}" Command="{Binding CloseReceiptCommand}" HorizontalAlignment="Right" />
+				</StackPanel>
+			</Border>
+		</Grid>
 	</Grid>
 </UserControl>
