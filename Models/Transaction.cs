@@ -8,23 +8,19 @@ namespace Core.Models
 	{
 		public int TransactionId { get; }
 		public int EmployeeId { get; } // Medarbejderen, der har oprettet overførslen
-		public int? FixedTransferId { get; set; } // ? fordi kun overførsler fra en fast overførsel har et id
 		public int DebitAccountId { get; }
 		public int CreditAccountId { get; }
-		public bool IsFixedTransfer { get; set; }
 		public TransactionType TransactionType { get; set; } // InstantTransfer eller StandardTransfer
 		public DateTime TransactionDate { get; set; }
 		public decimal TransactionAmount { get; set; }
 		public string Reference { get; set; }
 
-		public Transaction(int transactionId, int employeeId, int? fixedTransferId, int debitAccountId, int creditAccountId, bool isFixedTransfer, TransactionType transactionType, DateTime transactionDate, decimal transactionAmount, string reference)
+		public Transaction(int transactionId, int employeeId, int debitAccountId, int creditAccountId, TransactionType transactionType, DateTime transactionDate, decimal transactionAmount, string reference)
 		{
 			TransactionId = transactionId;
 			EmployeeId = employeeId;
-			FixedTransferId = fixedTransferId;
 			DebitAccountId = debitAccountId;
 			CreditAccountId = creditAccountId;
-			IsFixedTransfer = isFixedTransfer;
 			TransactionType = transactionType;
 			TransactionDate = transactionDate;
 			TransactionAmount = transactionAmount;

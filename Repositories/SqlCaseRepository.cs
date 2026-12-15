@@ -24,10 +24,10 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO [Case] (CustomerId, EmployeeId, CaseName, CaseDescription, CaseNotes, " +
-			 "CaseCreationDate, CaseUpdatedDate, CaseStatus, CaseAssignedDepartment, CaseDueDate) " +
-			 "VALUES (@customerId, @employeeId, @caseName, @description, @notes, " +
-			 "@creationDate, @updatedDate, @status, @assignedDepartment, @dueDate)";
+			string sql = "INSERT INTO [Case] (CustomerId, EmployeeId, CaseName, CaseDescription, CaseNotes, " +   // Oprettelses- og opdateringsdato kommer fra Databasen
+			"CaseStatus, CaseAssignedDepartment, CaseDueDate) " + 
+			"VALUES (@customerId, @employeeId, @caseName, @description, @notes, " +
+			"@status, @assignedDepartment, @dueDate)";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, customerCase);
@@ -105,10 +105,10 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			// CustomerId og CreationDate ændres ikke her
+			// CustomerId og CreationDate ændres ikke her - UpdateDate kommer fra Databasen
 			string sql = "UPDATE [Case] SET EmployeeId = @employeeId, " +
 						 "CaseName = @caseName, CaseDescription = @description, CaseNotes = @notes, " +
-						 "CaseUpdatedDate = @updatedDate, CaseStatus = @status, " +
+						 "CaseStatus = @status, " +
 						 "CaseAssignedDepartment = @assignedDepartment, CaseDueDate = @dueDate " +
 						 "WHERE CaseId = @caseId";
 
@@ -126,8 +126,6 @@ namespace Core.Repositories
 			command.Parameters.AddWithValue("@caseName", customerCase.CaseName);
 			command.Parameters.AddWithValue("@description", customerCase.Description);
 			command.Parameters.AddWithValue("@notes", customerCase.Notes);
-			command.Parameters.AddWithValue("@creationDate", customerCase.CreationDate);
-			command.Parameters.AddWithValue("@updatedDate", (object?)customerCase.UpdatedDate ?? DBNull.Value);
 			command.Parameters.AddWithValue("@status", customerCase.Status);
 			command.Parameters.AddWithValue("@assignedDepartment", (object?)customerCase.AssignedDepartment?.ToString() ?? DBNull.Value);
 			command.Parameters.AddWithValue("@dueDate", (object?)customerCase.DueDate ?? DBNull.Value);

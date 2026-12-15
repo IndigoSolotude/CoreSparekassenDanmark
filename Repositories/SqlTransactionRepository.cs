@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
 using Core.Models;
 using Microsoft.Data.SqlClient;
@@ -11,26 +12,27 @@ namespace Core.Repositories
 		private readonly string _connectionString;
 
 		private const string SelectColumns =
-			"TransactionId, EmployeeId, FixedTransferId, DebitAccountId, CreditAccountId, IsFixedTransfer, " +
-			"TransactionType, TransactionDate, TransactionAmount, Reference";
+		"TransactionId, EmployeeId, TransactionDebitAccountId, TransactionCreditAccountId, " +
+		"TransactionType, TransactionDate, TransactionAmount, TransactionReference";
 
 		public SqlTransactionRepository(string connectionString)
 		{
 			_connectionString = connectionString;
 		}
 
-		public void Add(Transaction transaction)
+		public void Add(Transaction transaction) // Opretter en overførsel. Proceduren flytter pengene og gemmer overførslen
 		{
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO [Transaction] (EmployeeId, FixedTransferId, DebitAccountId, CreditAccountId, " +
-						 "IsFixedTransfer, TransactionType, TransactionDate, " + "TransactionAmount, Reference) " +
-						 "VALUES (@employeeId, @fixedTransferId, @debitAccountId, @creditAccountId, " +
-						 "@isFixedTransfer, @transactionType, @transactionDate, " + "@transactionAmount, @reference)";
+			using SqlCommand command = new SqlCommand("usp_CreateTransaction", connection);
+			command.CommandType = CommandType.StoredProcedure; // Fortæller, at det er en stored procedure og ikke SQL-tekst
 
-			using SqlCommand command = new SqlCommand(sql, connection);
-			AddParameters(command, transaction);
+			command.Parameters.AddWithValue("@DebitAccountId", transaction.DebitAccountId); // Navnene skal være de samme som i proceduren
+			command.Parameters.AddWithValue("@CreditAccountId", transaction.CreditAccountId);
+			command.Parameters.AddWithValue("@Amount", transaction.TransactionAmount);
+			command.Parameters.AddWithValue("@TransactionType", transaction.TransactionType.ToString());
+			command.Parameters.AddWithValue("@Reference", transaction.Reference);
 
 			command.ExecuteNonQuery();
 		}
@@ -63,8 +65,8 @@ namespace Core.Repositories
 			connection.Open();
 
 			string sql = "SELECT " + SelectColumns + " FROM [Transaction] " +
-						 "WHERE DebitAccountId = @accountId OR CreditAccountId = @accountId " +
-						 "ORDER BY TransactionDate DESC";
+			 "WHERE TransactionDebitAccountId = @accountId OR TransactionCreditAccountId = @accountId " +
+			 "ORDER BY TransactionDate DESC";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@accountId", accountId);
@@ -100,32 +102,17 @@ namespace Core.Repositories
 		}
 
 
-		private static void AddParameters(SqlCommand command, Transaction transaction)
-		{
-			command.Parameters.AddWithValue("@employeeId", transaction.EmployeeId);
-			command.Parameters.AddWithValue("@fixedTransferId", (object?)transaction.FixedTransferId ?? DBNull.Value);
-			command.Parameters.AddWithValue("@debitAccountId", transaction.DebitAccountId);
-			command.Parameters.AddWithValue("@creditAccountId", transaction.CreditAccountId);
-			command.Parameters.AddWithValue("@isFixedTransfer", transaction.IsFixedTransfer);
-			command.Parameters.AddWithValue("@transactionType", transaction.TransactionType.ToString());
-			command.Parameters.AddWithValue("@transactionDate", transaction.TransactionDate);
-			command.Parameters.AddWithValue("@transactionAmount", transaction.TransactionAmount);
-			command.Parameters.AddWithValue("@reference", transaction.Reference);
-		}
-
 		private static Transaction ReadTransaction(SqlDataReader reader)
 		{
 			return new Transaction(
 			(int)reader["TransactionId"],
 			(int)reader["EmployeeId"],
-			reader["FixedTransferId"] as int?,
-			(int)reader["DebitAccountId"],
-			(int)reader["CreditAccountId"],
-			(bool)reader["IsFixedTransfer"],
+			(int)reader["TransactionDebitAccountId"],
+			(int)reader["TransactionCreditAccountId"],
 			Enum.Parse<TransactionType>((string)reader["TransactionType"]),
 			(DateTime)reader["TransactionDate"],
 			(decimal)reader["TransactionAmount"],
-			reader["Reference"] as string ?? string.Empty);
+			reader["TransactionReference"] as string ?? string.Empty);
 		}
 	}
 }

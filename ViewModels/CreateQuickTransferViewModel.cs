@@ -156,10 +156,8 @@ namespace Core.ViewModels
                 Transaction transaction = new Transaction(
                     0,
                     _employee.EmployeeId,
-                    null,
                     SelectedDebitAccount.AccountId,
                     creditAccount.AccountId,
-                    false,
                     TransactionType.StandardTransfer,
                     TransferDate,
                     TransactionAmount,

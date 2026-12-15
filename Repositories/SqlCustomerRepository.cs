@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
 using Core.Models;
 using Microsoft.Data.SqlClient;
@@ -62,15 +63,10 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "SELECT " + SelectColumns + " FROM Customer " +
-						"WHERE SSN LIKE @searchText " +
-						"OR CustomerPhoneNumber LIKE @searchText " +
-						"OR CustomerFirstName LIKE @searchText " +
-						"OR CustomerLastName LIKE @searchText " +
-						"OR (CustomerFirstName + ' ' + CustomerLastName) LIKE @searchText"; // Gør det muligt at søge på fuldt navn
+			using SqlCommand command = new SqlCommand("usp_SearchCustomers", connection); // Proceduren søger i CPR, telefon, fornavn, efternavn og fuldt navn
+			command.CommandType = CommandType.StoredProcedure; // Fortæller at det er en stored procedure og ikke SQL-tekst
 
-			using SqlCommand command = new SqlCommand(sql, connection);
-			command.Parameters.AddWithValue("@searchText", "%" + searchText + "%"); // % betyder "hvad som helst", så teksten må stå hvor som helst i feltet
+			command.Parameters.AddWithValue("@SearchText", searchText);
 
 			using SqlDataReader reader = command.ExecuteReader();
 
