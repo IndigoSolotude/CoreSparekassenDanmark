@@ -100,6 +100,17 @@ namespace Core.ViewModels
             }
         }
 
+        private string _errorMessage = string.Empty;
+        public string ErrorMessage
+        {
+            get { return _errorMessage; }
+            set 
+            {
+                _errorMessage = value;
+                OnPropertyChanged();
+            }
+        }
+
         // ------ COMMANDS ------
         public ICommand UpdateAvailableAmountCommand { get; }
         public ICommand CancelCommand { get; }
@@ -138,12 +149,21 @@ namespace Core.ViewModels
 
         private void ExecuteUpdateAvailableAmount()
         {
-            _customerRepository.UpdateAvailableAmount(_financialInfo);
+            ErrorMessage = string.Empty;
 
-            CurrentAvailableAmount = NewAvailableAmount;
-            OnPropertyChanged(nameof(CurrentAvailableAmount));
+            try
+            {
+                _customerRepository.UpdateAvailableAmount(_financialInfo);
 
-            IsReceiptVisible = true;
+                CurrentAvailableAmount = NewAvailableAmount;
+                OnPropertyChanged(nameof(CurrentAvailableAmount));
+
+                IsReceiptVisible = true;
+            }
+            catch(Exception)
+            {
+                ErrorMessage = "Oplysningerne kunne ikke gemmes.";
+            }
         }
 
         private void ExecuteCancel()

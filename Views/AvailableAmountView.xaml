@@ -1,12 +1,107 @@
 ﻿<UserControl x:Class="Core.Views.AvailableAmountView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Core.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1280"
+             Language="da-DK"
+             FontSize="14"
+             Foreground="{StaticResource BodyBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Background="{StaticResource BackgroundBrush}">
+        <StackPanel Margin="32">
+            <!-- Knapper -->
+            <DockPanel Margin="0,0,0,24">
+                <Button DockPanel.Dock="Left" Content="‹  Tilbage" Style="{StaticResource SecondaryButton}" Command="{Binding BackCommand}" />
+                <Button Content="Rediger økonomiske oplysninger" Style="{StaticResource SecondaryButton}" Command="{Binding EditFinancialInfoCommand}" HorizontalAlignment="Right" />
+            </DockPanel>
+
+            <!-- Rådighedsbeløb -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,24">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding FinancialInfo.AvailableAmountUpdatedDate, StringFormat='Opdateret d. {0:dd-MM-yyyy}'}" VerticalAlignment="Bottom" />
+                    <StackPanel>
+                        <TextBlock Text="Rådighedsbeløb" Style="{StaticResource LabelText}" />
+                        <TextBlock Text="{Binding AvailableAmount, StringFormat='{}{0:N0} kr.'}" FontSize="36" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Indkomster -->
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Indkomster" Style="{StaticResource H2}" />
+                    <Border Style="{StaticResource Card}" Padding="24,6">
+                        <StackPanel>
+                            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding FinancialInfo.Salary, StringFormat='{}{0:N0} kr.'}" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="Løn (netto)" Foreground="{StaticResource TextBrush}" />
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding FinancialInfo.RentalIncome, StringFormat='{}{0:N0} kr.'}" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="Lejeindtægt" Foreground="{StaticResource TextBrush}" />
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding FinancialInfo.ChildBenefit, StringFormat='{}{0:N0} kr.'}" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="Børne- og ungeydelse" Foreground="{StaticResource TextBrush}" />
+                                </DockPanel>
+                            </Border>
+                            <Border Padding="0,14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding TotalIncome, StringFormat='{}{0:N0} kr.'}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="Total" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Faste udgifter -->
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <TextBlock Text="Faste udgifter" Style="{StaticResource H2}" />
+                    <Border Style="{StaticResource Card}" Padding="24,6">
+                        <StackPanel>
+                            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding FinancialInfo.HousingExpense, StringFormat='{}{0:N0} kr.'}" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="Boligudgift" Foreground="{StaticResource TextBrush}" />
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding FinancialInfo.LoanAndRepayment, StringFormat='{}{0:N0} kr.'}" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="Lån og afdrag" Foreground="{StaticResource TextBrush}" />
+                                </DockPanel>
+                            </Border>
+                            <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding FinancialInfo.InsuranceAndSubscriptions, StringFormat='{}{0:N0} kr.'}" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="Forsikringer og abonnementer" Foreground="{StaticResource TextBrush}" />
+                                </DockPanel>
+                            </Border>
+                            <Border Padding="0,14">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding TotalExpenses, StringFormat='{}{0:N0} kr.'}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                    <TextBlock Text="Total" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="Indkomst − Faste udgifter = Rådighedsbeløb" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,28,0,0" />
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

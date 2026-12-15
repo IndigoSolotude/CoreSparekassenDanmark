@@ -17,6 +17,11 @@ namespace Core.ViewModels
         // ---------- PROPERTIES ----------
         public Customer Customer { get; }
 
+        public string MaskedSSN
+        {
+            get { return Customer.SSN.Length >= 6 ? Customer.SSN.Substring(0, 6) + "-****" : string.Empty; }
+        }
+
         public ObservableCollection<Account> AccountList { get; set; } = new ObservableCollection<Account>();
         public ObservableCollection<Case> CaseList { get; set; } = new ObservableCollection<Case>();
 
