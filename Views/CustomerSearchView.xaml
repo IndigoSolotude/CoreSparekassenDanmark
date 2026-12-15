@@ -5,34 +5,40 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-	<DockPanel>
-		<!-- Overskrift og søgning -->
-		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-			<Button Content="Tilbage" Command="{Binding BackCommand}" />
-			<TextBlock Text="Kundesøgning" FontSize="24" />
+             d:DesignHeight="800" d:DesignWidth="1280">
+	<DockPanel Margin="32" Background="{StaticResource BackgroundBrush}">
+		<!-- Overskrift -->
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,20">
+			<Button Content="Tilbage" Style="{StaticResource SecondaryButton}" Command="{Binding BackCommand}" />
+			<TextBlock Text="Kundesøgning" Style="{StaticResource H1}" VerticalAlignment="Center" Margin="16,0,0,0" />
 		</StackPanel>
-		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-			<TextBox Width="300" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-			<Button Content="Søg" Command="{Binding SearchCustomerCommand}" />
-			<TextBlock Text="{Binding ResultCount, StringFormat='{}{0} kunder'}" />
-		</StackPanel>
+
+		<!-- Søgning -->
+		<Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="20" Margin="0,0,0,20">
+			<StackPanel Orientation="Horizontal">
+				<TextBox Width="320" Style="{StaticResource FormTextBox}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+				<Button Content="Søg" Style="{StaticResource PrimaryButton}" Command="{Binding SearchCustomerCommand}" Margin="12,0,0,0" />
+				<TextBlock Text="{Binding ResultCount, StringFormat='{}{0} kunder'}" Style="{StaticResource Meta}" VerticalAlignment="Center" Margin="16,0,0,0" />
+			</StackPanel>
+		</Border>
 
 		<!-- Vælg kunde -->
-		<Button DockPanel.Dock="Bottom" Content="Vælg kunde" Command="{Binding SelectCustomerCommand}" HorizontalAlignment="Right" />
+		<Button DockPanel.Dock="Bottom" Content="Vælg kunde" Style="{StaticResource PrimaryButton}" Command="{Binding SelectCustomerCommand}" HorizontalAlignment="Right" Margin="0,20,0,0" />
 
 		<!-- Liste -->
-		<ListBox ItemsSource="{Binding CustomerList}" SelectedItem="{Binding SelectedCustomer}">
-			<ListBox.ItemTemplate>
-				<DataTemplate>
-					<StackPanel Orientation="Horizontal">
-						<TextBlock Text="{Binding FirstName}" />
-						<TextBlock Text="{Binding LastName}" Margin="4,0,0,0" Width="150" />
-						<TextBlock Text="{Binding SSN}" Width="110" />
-						<TextBlock Text="{Binding PhoneNumber}" />
-					</StackPanel>
-				</DataTemplate>
-			</ListBox.ItemTemplate>
-		</ListBox>
+		<Border Style="{StaticResource Card}" Padding="12">
+			<ListBox Style="{StaticResource PlainList}" ItemsSource="{Binding CustomerList}" SelectedItem="{Binding SelectedCustomer}">
+				<ListBox.ItemTemplate>
+					<DataTemplate>
+						<StackPanel Orientation="Horizontal" Margin="0,6">
+							<TextBlock Text="{Binding FirstName}" Foreground="{StaticResource TextBrush}" />
+							<TextBlock Text="{Binding LastName}" Foreground="{StaticResource TextBrush}" Margin="4,0,0,0" Width="150" />
+							<TextBlock Text="{Binding SSN}" Foreground="{StaticResource BodyBrush}" Width="110" />
+							<TextBlock Text="{Binding PhoneNumber}" Foreground="{StaticResource BodyBrush}" />
+						</StackPanel>
+					</DataTemplate>
+				</ListBox.ItemTemplate>
+			</ListBox>
+		</Border>
 	</DockPanel>
 </UserControl>
