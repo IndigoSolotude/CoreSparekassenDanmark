@@ -327,7 +327,6 @@ namespace Core.ViewModels
                 0,
                 SelectedCustomer.CustomerId,
                 _creator.EmployeeId,
-                SelectedCaseType,
                 CaseName,
                 CaseDescription,
                 Notes,
