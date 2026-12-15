@@ -20,7 +20,7 @@ namespace Core.ViewModels
 
         public string MaskedSSN
         {
-            get { return Customer.SSN.Length >= 6 ? Customer.SSN.Substring(0, 6) + "-****" : string.Empty; }
+            get { return Customer.SSN.Length >= 6 ? Customer.SSN.Substring(0, 6) + "-****" : string.Empty; } // ? I stedet for en if/else statement.
         }
 
         public ObservableCollection<Account> AccountList { get; set; } = new ObservableCollection<Account>();
