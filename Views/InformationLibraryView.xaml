@@ -5,43 +5,54 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-	<DockPanel>
-		<!-- Overskrift -->
-		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-			<Button Content="Tilbage" Command="{Binding BackCommand}" />
-			<TextBlock Text="Informationsbibliotek" FontSize="24" />
-			<Button Content="Opret dokument" Command="{Binding CreateDocumentCommand}" />
-		</StackPanel>
+             d:DesignHeight="800" d:DesignWidth="1280">
+	<Grid Background="{StaticResource BackgroundBrush}">
+		<DockPanel Margin="32">
+			<!-- Overskrift -->
+			<DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+				<Button DockPanel.Dock="Left" Content="Tilbage" Style="{StaticResource SecondaryButton}" Command="{Binding BackCommand}" Margin="0,0,16,0" />
+				<Button DockPanel.Dock="Right" Content="Opret dokument" Style="{StaticResource PrimaryButton}" Command="{Binding CreateDocumentCommand}" />
+				<TextBlock Text="Informationsbibliotek" Style="{StaticResource H1}" VerticalAlignment="Center" />
+			</DockPanel>
 
-		<!-- Filtre -->
-		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-			<TextBox Width="150" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
-			<ComboBox Width="110" ItemsSource="{Binding DocumentTypeList}" SelectedItem="{Binding SelectedDocumentType}" />
-			<ComboBox Width="110" ItemsSource="{Binding LegalAreaList}" SelectedItem="{Binding SelectedLegalArea}" />
-			<ComboBox Width="110" ItemsSource="{Binding LegalSourceList}" SelectedItem="{Binding SelectedLegalSource}" />
-			<ComboBox Width="90" ItemsSource="{Binding StatusList}" SelectedItem="{Binding SelectedStatus}" />
-			<TextBlock Text="{Binding ResultCount, StringFormat='{}{0} dokumenter'}" />
-		</StackPanel>
+			<!-- Filtre -->
+			<Border DockPanel.Dock="Top" Style="{StaticResource Card}" Padding="20" Margin="0,0,0,20">
+				<StackPanel Orientation="Horizontal">
+					<TextBox Style="{StaticResource FormTextBox}" Width="260" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+					<ComboBox Width="150" Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding DocumentTypeList}" SelectedItem="{Binding SelectedDocumentType}" Margin="12,0,0,0" />
+					<ComboBox Width="150" Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding LegalAreaList}" SelectedItem="{Binding SelectedLegalArea}" Margin="12,0,0,0" />
+					<ComboBox Width="150" Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding LegalSourceList}" SelectedItem="{Binding SelectedLegalSource}" Margin="12,0,0,0" />
+					<ComboBox Width="120" Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding StatusList}" SelectedItem="{Binding SelectedStatus}" Margin="12,0,0,0" />
+					<TextBlock Text="{Binding ResultCount, StringFormat='{}{0} dokumenter'}" Style="{StaticResource Meta}" VerticalAlignment="Center" Margin="16,0,0,0" />
+				</StackPanel>
+			</Border>
 
-		<StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center">
-			<Button Content="Forrige" Command="{Binding PreviousPageCommand}" />
-			<TextBlock Text="{Binding PageText}" />
-			<Button Content="Næste" Command="{Binding NextPageCommand}" />
-		</StackPanel>
+			<!-- Sideskift -->
+			<StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+				<Button Content="Forrige" Style="{StaticResource SecondaryButton}" Command="{Binding PreviousPageCommand}" />
+				<TextBlock Text="{Binding PageText}" Style="{StaticResource Meta}" VerticalAlignment="Center" Margin="16,0" />
+				<Button Content="Næste" Style="{StaticResource SecondaryButton}" Command="{Binding NextPageCommand}" />
+			</StackPanel>
 
-		<!-- Liste -->
-		<ListBox ItemsSource="{Binding PagedDocuments}">
-			<ListBox.ItemTemplate>
-				<DataTemplate>
-					<StackPanel Orientation="Horizontal">
-						<TextBlock Text="{Binding Title}" Width="250" />
-						<TextBlock Text="{Binding DocumentCategory}" Width="120" />
-						<TextBlock Text="{Binding EffectiveDate, StringFormat='dd-MM-yyyy'}" Width="90" />
-						<Button Content="Åbn" Command="{Binding DataContext.OpenDocumentCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" />
-					</StackPanel>
-				</DataTemplate>
-			</ListBox.ItemTemplate>
-		</ListBox>
-	</DockPanel>
+			<!-- Liste -->
+			<Border Style="{StaticResource Card}" Padding="12">
+				<ListBox Style="{StaticResource PlainList}" ItemsSource="{Binding PagedDocuments}">
+					<ListBox.ItemTemplate>
+						<DataTemplate>
+							<DockPanel Margin="0,4">
+								<Button DockPanel.Dock="Right" Content="Åbn" Style="{StaticResource SecondaryButton}" Height="32" Command="{Binding DataContext.OpenDocumentCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" />
+								<StackPanel>
+									<TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+									<StackPanel Orientation="Horizontal">
+										<TextBlock Text="{Binding DocumentCategory}" Style="{StaticResource Meta}" />
+										<TextBlock Text="{Binding EffectiveDate, StringFormat='dd-MM-yyyy'}" Style="{StaticResource Meta}" Margin="12,0,0,0" />
+									</StackPanel>
+								</StackPanel>
+							</DockPanel>
+						</DataTemplate>
+					</ListBox.ItemTemplate>
+				</ListBox>
+			</Border>
+		</DockPanel>
+	</Grid>
 </UserControl>

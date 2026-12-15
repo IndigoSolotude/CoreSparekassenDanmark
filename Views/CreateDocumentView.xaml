@@ -10,57 +10,62 @@
 		<BooleanToVisibilityConverter x:Key="BoolToVis" />
 	</UserControl.Resources>
 
-	<Grid>
+	<Grid Background="{StaticResource BackgroundBrush}">
 		<!-- Formular -->
-		<ScrollViewer VerticalScrollBarVisibility="Auto">  <!-- Denne kommer an på, hvor stor vi laver skærmen. Jeg har INGEN ide på nuværende tidspunkt -->
-			<StackPanel Width="400">
-				<TextBlock Text="Opret dokument" FontSize="24" />
-				<TextBlock Text="{Binding CreatedDate, StringFormat='Registreres: {0:dd-MM-yyyy}'}" />
+		<ScrollViewer VerticalScrollBarVisibility="Auto">
+			<Border Style="{StaticResource Card}" Width="520" Padding="36" Margin="0,32">
+				<StackPanel>
+					<TextBlock Text="Opret dokument" Style="{StaticResource H1}" />
+					<TextBlock Text="{Binding CreatedDate, StringFormat='Registreres: {0:dd-MM-yyyy}'}" Style="{StaticResource Meta}" Margin="0,0,0,24" />
 
-				<TextBlock Text="Titel" />
-				<TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
+					<TextBlock Text="Titel" Style="{StaticResource LabelText}" />
+					<TextBox Style="{StaticResource FormTextBox}" Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,18" />
 
-				<TextBlock Text="Dokumenttype" />
-				<ComboBox ItemsSource="{Binding DocumentTypeList}" SelectedItem="{Binding SelectedDocumentType}" />
+					<TextBlock Text="Dokumenttype" Style="{StaticResource LabelText}" />
+					<ComboBox Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding DocumentTypeList}" SelectedItem="{Binding SelectedDocumentType}" Margin="0,0,0,18" />
 
-				<TextBlock Text="Retsområde" />
-				<ComboBox ItemsSource="{Binding LegalAreaList}" SelectedItem="{Binding SelectedLegalArea}" />
+					<TextBlock Text="Retsområde" Style="{StaticResource LabelText}" />
+					<ComboBox Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding LegalAreaList}" SelectedItem="{Binding SelectedLegalArea}" Margin="0,0,0,18" />
 
-				<TextBlock Text="Retskilde" />
-				<ComboBox ItemsSource="{Binding LegalSourceList}" SelectedItem="{Binding SelectedLegalSource}" />
+					<TextBlock Text="Retskilde" Style="{StaticResource LabelText}" />
+					<ComboBox Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding LegalSourceList}" SelectedItem="{Binding SelectedLegalSource}" Margin="0,0,0,18" />
 
-				<TextBlock Text="Lov- eller sagshenvisning" />
-				<TextBox Text="{Binding LegalReference, UpdateSourceTrigger=PropertyChanged}" />
+					<TextBlock Text="Lov- eller sagshenvisning" Style="{StaticResource LabelText}" />
+					<TextBox Style="{StaticResource FormTextBox}" Text="{Binding LegalReference, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,18" />
 
-				<TextBlock Text="Ikrafttrædelsesdato" />
-				<DatePicker SelectedDate="{Binding EffectiveDate}" />
+					<TextBlock Text="Ikrafttrædelsesdato" Style="{StaticResource LabelText}" />
+					<DatePicker Height="44" VerticalContentAlignment="Center" SelectedDate="{Binding EffectiveDate}" Margin="0,0,0,18" />
 
-				<TextBlock Text="Status" />
-				<ComboBox ItemsSource="{Binding StatusList}" SelectedItem="{Binding SelectedStatus}" />
+					<TextBlock Text="Status" Style="{StaticResource LabelText}" />
+					<ComboBox Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding StatusList}" SelectedItem="{Binding SelectedStatus}" Margin="0,0,0,18" />
 
-				<TextBlock Text="Resumé" />
-				<TextBox Text="{Binding Summary, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="80" />
+					<TextBlock Text="Resumé" Style="{StaticResource LabelText}" />
+					<TextBox Style="{StaticResource FormTextBox}" Text="{Binding Summary, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="100" VerticalContentAlignment="Top" Padding="14,12" Margin="0,0,0,18" />
 
-				<StackPanel Orientation="Horizontal">
-					<Button Content="Vælg fil" Command="{Binding UploadFileCommand}" />
-					<TextBlock Text="{Binding FileName}" />
+					<StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+						<Button Content="Vælg fil" Style="{StaticResource SecondaryButton}" Command="{Binding UploadFileCommand}" />
+						<TextBlock Text="{Binding FileName}" Style="{StaticResource Meta}" VerticalAlignment="Center" Margin="12,0,0,0" />
+					</StackPanel>
+
+					<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+						<Button Content="Annuller" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCreateCommand}" />
+						<Button Content="Opret" Style="{StaticResource PrimaryButton}" Command="{Binding CreateDocumentCommand}" Margin="8,0,0,0" />
+					</StackPanel>
 				</StackPanel>
-
-				<StackPanel Orientation="Horizontal">
-					<Button Content="Opret" Command="{Binding CreateDocumentCommand}" />
-					<Button Content="Annuller" Command="{Binding CancelCreateCommand}" />
-				</StackPanel>
-			</StackPanel>
+			</Border>
 		</ScrollViewer>
 
 		<!-- Kvittering (ligger oven på formularen og vises kun efter oprettelsen) -->
-		<Border Background="White" Visibility="{Binding IsReceiptVisible, Converter={StaticResource BoolToVis}}">
-			<StackPanel Width="400" VerticalAlignment="Center">
-				<TextBlock Text="Dokumentet er oprettet" FontSize="24" />
-				<TextBlock Text="{Binding CreatedDocument.Title}" FontWeight="Bold" />
-				<TextBlock Text="{Binding CreatedDocument.Summary}" TextWrapping="Wrap" />
-				<Button Content="Luk" Command="{Binding CloseReceiptCommand}" />
-			</StackPanel>
-		</Border>
+		<Grid Background="{StaticResource BackgroundBrush}" Visibility="{Binding IsReceiptVisible, Converter={StaticResource BoolToVis}}">
+			<Border Style="{StaticResource Card}" Width="520" Padding="36" VerticalAlignment="Center">
+				<StackPanel>
+					<TextBlock Text="Kvittering" FontWeight="SemiBold" Foreground="{StaticResource ActionBrush}" />
+					<TextBlock Text="Dokumentet er oprettet" Style="{StaticResource H1}" />
+					<TextBlock Text="{Binding CreatedDocument.Title}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,16,0,0" />
+					<TextBlock Text="{Binding CreatedDocument.Summary}" TextWrapping="Wrap" Foreground="{StaticResource BodyBrush}" Margin="0,4,0,24" />
+					<Button Content="Luk" Style="{StaticResource PrimaryButton}" Command="{Binding CloseReceiptCommand}" HorizontalAlignment="Right" />
+				</StackPanel>
+			</Border>
+		</Grid>
 	</Grid>
 </UserControl>
