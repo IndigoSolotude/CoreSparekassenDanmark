@@ -86,6 +86,17 @@ namespace Core.ViewModels
 			}
 		}
 
+		private string _errorMessage = string.Empty;
+		public string ErrorMessage // Fejlbesked som Viewet viser
+		{
+			get => _errorMessage;
+			set
+			{
+				_errorMessage = value;
+				OnPropertyChanged();
+			}
+		}
+
 		// Commands
 		public ICommand PostCommand { get; }
 		public ICommand CancelPostCommand { get; }
@@ -96,18 +107,27 @@ namespace Core.ViewModels
 		public event EventHandler? CreateCancelled; // Melder, at brugeren annullerede
 
 		// Methods
-		private void ExecutePost() // Opretter nyheden i databasen og viser kvitteringen
+				private void ExecutePost() // Opretter nyheden i databasen og viser kvitteringen
 		{
+			ErrorMessage = string.Empty; // Fjerner en gammel fejlbesked
+
 			if (SelectedCategory == null) // Sikkerhedstjek: uden kategori kan nyheden ikke oprettes
 			{
 				return;
 			}
 
-			News news = new News(0, SelectedCategory.NewsCategoryId, Title, Content, CreatedDate); // Laver nyheden med id 0 (databasen giver det rigtige id)
-			_newsRepository.Add(news, _publisher.EmployeeId); // Gemmer nyheden og knytter udgiveren til den
+			try
+			{
+				News news = new News(0, SelectedCategory.NewsCategoryId, Title, Content, CreatedDate); // Laver nyheden med id 0 (databasen giver det rigtige id)
+				_newsRepository.Add(news, _publisher.EmployeeId); // Gemmer nyheden og knytter udgiveren til den
 
-			CreatedNews = news; // Gemmer nyheden til kvitteringen
-			IsReceiptVisible = true; // Viser kvitteringen
+				CreatedNews = news; // Gemmer nyheden til kvitteringen
+				IsReceiptVisible = true; // Viser kvitteringen
+			}
+			catch (Exception) // Fx hvis databasen ikke kan nås
+			{
+				ErrorMessage = "Nyheden kunne ikke oprettes. Prøv igen senere.";
+			}
 		}
 
 		private void ExecuteCancelPost() // Annullerer uden at gemme noget
