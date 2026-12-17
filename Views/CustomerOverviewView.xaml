@@ -37,11 +37,11 @@
         <!-- Kundetype på dansk -->
         <Style x:Key="CustomerTypeText" TargetType="TextBlock">
             <Style.Triggers>
-                <DataTrigger Binding="{Binding Customer.CustomerType}" Value="Private">
-                    <Setter Property="Text" Value="Privat" />
+				<DataTrigger Binding="{Binding Customer.CustomerType}" Value="False">
+					<Setter Property="Text" Value="Privat" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding Customer.CustomerType}" Value="Business">
-                    <Setter Property="Text" Value="Erhverv" />
+				<DataTrigger Binding="{Binding Customer.CustomerType}" Value="True">
+					<Setter Property="Text" Value="Erhverv" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>

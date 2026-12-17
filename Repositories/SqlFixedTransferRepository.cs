@@ -27,14 +27,14 @@ namespace Core.Repositories
 			using SqlCommand command = new SqlCommand("usp_CreateFixedTransfer", connection);
 			command.CommandType = CommandType.StoredProcedure; // Fortæller, at det er en stored procedure og ikke SQL-tekst
 
-			command.Parameters.AddWithValue("@DebitAccountId", fixedTransfer.DebitAccountId); // Navnene skal være de samme som i proceduren
-			command.Parameters.AddWithValue("@CreditAccountId", fixedTransfer.CreditAccountId);
-			command.Parameters.AddWithValue("@Amount", fixedTransfer.Amount);
-			command.Parameters.AddWithValue("@Interval", fixedTransfer.Interval.ToString());
-			command.Parameters.AddWithValue("@StartDate", fixedTransfer.StartDate);
-			command.Parameters.AddWithValue("@EndDate", fixedTransfer.EndDate);
-			command.Parameters.AddWithValue("@RecipientName", fixedTransfer.RecipientName);
-			command.Parameters.AddWithValue("@Description", fixedTransfer.Description);
+			command.Parameters.AddWithValue("@DebitAccountId", fixedTransfer.FixedTransferDebitAccountId); // Navnene skal være de samme som i proceduren
+			command.Parameters.AddWithValue("@CreditAccountId", fixedTransfer.FixedTransferCreditAccountId);
+			command.Parameters.AddWithValue("@Amount", fixedTransfer.FixedTransferAmount);
+			command.Parameters.AddWithValue("@Interval", fixedTransfer.FixedTransferInterval.ToString());
+			command.Parameters.AddWithValue("@StartDate", fixedTransfer.FixedTransferStartDate);
+			command.Parameters.AddWithValue("@EndDate", fixedTransfer.FixedTransferEndDate);
+			command.Parameters.AddWithValue("@RecipientName", fixedTransfer.FixedTransferRecipientName);
+			command.Parameters.AddWithValue("@Description", fixedTransfer.FixedTransferDescription);
 
 			command.ExecuteNonQuery();
 		}
@@ -121,15 +121,15 @@ namespace Core.Repositories
 		private static void AddParameters(SqlCommand command, FixedTransfer fixedTransfer)
 		{
 			command.Parameters.AddWithValue("@employeeId", fixedTransfer.EmployeeId);
-			command.Parameters.AddWithValue("@debitAccountId", fixedTransfer.DebitAccountId);
-			command.Parameters.AddWithValue("@creditAccountId", fixedTransfer.CreditAccountId);
-			command.Parameters.AddWithValue("@amount", fixedTransfer.Amount);
-			command.Parameters.AddWithValue("@interval", fixedTransfer.Interval.ToString());
-			command.Parameters.AddWithValue("@startDate", fixedTransfer.StartDate);
-			command.Parameters.AddWithValue("@endDate", fixedTransfer.EndDate);
-			command.Parameters.AddWithValue("@description", fixedTransfer.Description);
-			command.Parameters.AddWithValue("@status", fixedTransfer.Status);
-			command.Parameters.AddWithValue("@recipientName", fixedTransfer.RecipientName);
+			command.Parameters.AddWithValue("@debitAccountId", fixedTransfer.FixedTransferDebitAccountId);
+			command.Parameters.AddWithValue("@creditAccountId", fixedTransfer.FixedTransferCreditAccountId);
+			command.Parameters.AddWithValue("@amount", fixedTransfer.FixedTransferAmount);
+			command.Parameters.AddWithValue("@interval", fixedTransfer.FixedTransferInterval.ToString());
+			command.Parameters.AddWithValue("@startDate", fixedTransfer.FixedTransferStartDate);
+			command.Parameters.AddWithValue("@endDate", fixedTransfer.FixedTransferEndDate);
+			command.Parameters.AddWithValue("@description", fixedTransfer.FixedTransferDescription);
+			command.Parameters.AddWithValue("@status", fixedTransfer.FixedTransferStatus);
+			command.Parameters.AddWithValue("@recipientName", fixedTransfer.FixedTransferRecipientName);
 		}
 
 		private static FixedTransfer ReadFixedTransfer(SqlDataReader reader)

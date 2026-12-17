@@ -150,25 +150,19 @@ namespace Core.Repositories
 			command.Parameters.AddWithValue("@firstName", customer.FirstName);
 			command.Parameters.AddWithValue("@lastName", customer.LastName);
 			command.Parameters.AddWithValue("@email", customer.Email);
-			command.Parameters.AddWithValue("@status", customer.Status);
+			command.Parameters.AddWithValue("@status", customer.Status.ToString()); // Enum-værdien bliver til tekst, fx "Active"
 			command.Parameters.AddWithValue("@ssn", customer.SSN);
 			command.Parameters.AddWithValue("@phoneNumber", customer.PhoneNumber);
 			command.Parameters.AddWithValue("@address", customer.Address);
 			command.Parameters.AddWithValue("@zipCode", customer.ZipCode);
 			command.Parameters.AddWithValue("@city", customer.City);
 			command.Parameters.AddWithValue("@registrationDate", customer.RegistrationDate);
-			command.Parameters.AddWithValue("@customerType", customer.CustomerType == "Business"); 
+			command.Parameters.AddWithValue("@customerType", customer.CustomerType); // bool bliver til en bit i databasen
 		}
 
 		private static Customer ReadCustomer(SqlDataReader reader) // Laver den aktuelle række om til et Customer-objekt
 		{
 			bool isBusiness = (bool)reader["CustomerType"]; // I databasen er det en bit: 1 = Business 0 = Private -- Tjek lige med Rakul
-			string customerType = "Private";
-
-			if (isBusiness)
-			{
-				customerType = "Business";
-			}
 
 			return new Customer(
 				(int)reader["CustomerId"], // "int" omsætter værdien fra databasen til en int
@@ -176,24 +170,18 @@ namespace Core.Repositories
 				(string)reader["CustomerFirstName"],
 				(string)reader["CustomerLastName"],
 				reader["CustomerEmail"] as string ?? string.Empty, // Kolonnen kan være NULL i databasen så vi bruger tom tekst i stedet
-				(string)reader["CustomerStatus"],
+				Enum.Parse<CustomerStatus>((string)reader["CustomerStatus"]),
 				(string)reader["SSN"],
 				reader["CustomerPhoneNumber"] as string ?? string.Empty,
 				reader["CustomerAddress"] as string ?? string.Empty,
 				reader["CustomerZipCode"] as string ?? string.Empty,
 				reader["CustomerCity"] as string ?? string.Empty,
 				(DateTime)reader["RegistrationDate"],
-				customerType);
+				isBusiness);
 		}
 
 		private static Customer ReadCustomerBasic(SqlDataReader reader) // Til praktikanten: kun grundoplysningerne fra viewet. Resten er tomt
 		{
-			string customerType = "Private";
-
-			if ((bool)reader["CustomerType"]) // 1 = Business 0 = Private
-			{
-				customerType = "Business";
-			}
 
 			return new Customer(
 				(int)reader["CustomerId"],
@@ -201,14 +189,14 @@ namespace Core.Repositories
 				(string)reader["CustomerFirstName"],
 				(string)reader["CustomerLastName"],
 				string.Empty, // E-mail
-				(string)reader["CustomerStatus"],
+				Enum.Parse<CustomerStatus>((string)reader["CustomerStatus"]), // Teksten fra databasen bliver til en enum-værdi
 				string.Empty, // CPR
 				string.Empty, // Telefon
 				string.Empty, // Adresse
 				string.Empty, // Postnummer
 				string.Empty, // By
 				(DateTime)reader["RegistrationDate"],
-				customerType);
+				(bool)reader["CustomerType"]); // 1 = Business, 0 = Private
 		}
 
 		private const string AvailableAmountColumns = // Kolonnerne, der hentes fra AvailableAmount
