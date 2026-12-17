@@ -8,46 +8,46 @@ namespace Core.Models
 	{
 		public int FixedTransferId { get; }
 		public int EmployeeId { get; } // Medarbejderen, der har oprettet overførslen
-		public int TransactionDebitAccountId { get; }
-		public int TransactionCreditAccountId { get; }
-		public decimal Amount { get; set; }
+		public int FixedTransferDebitAccountId { get; }
+		public int FixedTransferCreditAccountId { get; }
+		public decimal FixedTransferAmount { get; set; }
 		public TransactionInterval Interval { get; set; } // Daily, Monthly eller Annually
-		public DateTime StartDate { get; set; }
-		public DateTime EndDate { get; set; }
-		public string Description { get; set; }
-		public string Status { get; set; }
-		public string RecipientName { get; set; } // Modtagerens navn
+		public DateTime FixedTransferStartDate { get; set; }
+		public DateTime FixedTransferEndDate { get; set; }
+		public string FixedTransferDescription { get; set; }
+		public string FixedTransferStatus { get; set; }
+		public string FixedTransferRecipientName { get; set; } // Modtagerens navn
 
-		public FixedTransfer(int fixedTransferId, int employeeId, int transactiondebitAccountId, int transactioncreditAccountId,
-			decimal amount, TransactionInterval interval, DateTime startDate,
-			DateTime endDate, string description, string status, string recipientName)
+		public FixedTransfer(int fixedTransferId, int employeeId, int fixedtransferdebitAccountId, int fixedtransfercreditAccountId,
+			decimal fixedtransferamount, TransactionInterval interval, DateTime fixedtransferstartDate,
+			DateTime fixedtransferendDate, string fixedtransferdescription, string fixedtransferstatus, string fixedtransferrecipientName)
 		{
 			FixedTransferId = fixedTransferId;
 			EmployeeId = employeeId;
-            TransactionDebitAccountId = transactiondebitAccountId;
-            TransactionCreditAccountId = transactioncreditAccountId;
-			Amount = amount;
+            FixedTransferDebitAccountId = fixedtransferdebitAccountId;
+            FixedTransferCreditAccountId = fixedtransfercreditAccountId;
+            FixedTransferAmount = fixedtransferamount;
 			Interval = interval;
-			StartDate = startDate;
-			EndDate = endDate;
-			Description = description;
-			Status = status;
-			RecipientName = recipientName;
+            FixedTransferStartDate = fixedtransferstartDate;
+            FixedTransferEndDate = fixedtransferendDate;
+            FixedTransferDescription = fixedtransferdescription;
+            FixedTransferStatus = fixedtransferstatus;
+            FixedTransferRecipientName = fixedtransferrecipientName;
 		}
 
 		public bool ValidateFixedTransfer() // Tjekker, at beløbet er positivt, at kontiene er forskellige, og at slutdatoen er efter startdatoen
 		{
-			if (Amount <= 0)
+			if (FixedTransferAmount <= 0)
 			{
 				return false;
 			}
 
-			if (TransactionDebitAccountId == TransactionCreditAccountId)
+			if (FixedTransferDebitAccountId == FixedTransferCreditAccountId)
 			{
 				return false;
 			}
 
-			if (EndDate <= StartDate)
+			if (FixedTransferEndDate <= FixedTransferStartDate)
 			{
 				return false;
 			}
