@@ -8,23 +8,23 @@ namespace Core.Models
 	{
 		public int TransactionId { get; }
 		public int EmployeeId { get; } // Medarbejderen, der har oprettet overførslen
-		public int DebitAccountId { get; }
-		public int CreditAccountId { get; }
+		public int TransactionDebitAccountId { get; }
+		public int TransactionCreditAccountId { get; }
 		public TransactionType TransactionType { get; set; } // InstantTransfer eller StandardTransfer
 		public DateTime TransactionDate { get; set; }
 		public decimal TransactionAmount { get; set; }
-		public string Reference { get; set; }
+		public string TransactionReference { get; set; }
 
-		public Transaction(int transactionId, int employeeId, int debitAccountId, int creditAccountId, TransactionType transactionType, DateTime transactionDate, decimal transactionAmount, string reference)
+		public Transaction(int transactionId, int employeeId, int transactiondebitAccountId, int transactioncreditAccountId, TransactionType transactionType, DateTime transactionDate, decimal transactionAmount, string Transactionreference)
 		{
 			TransactionId = transactionId;
 			EmployeeId = employeeId;
-			DebitAccountId = debitAccountId;
-			CreditAccountId = creditAccountId;
+			TransactionDebitAccountId = transactiondebitAccountId;
+			TransactionCreditAccountId = transactioncreditAccountId;
 			TransactionType = transactionType;
 			TransactionDate = transactionDate;
 			TransactionAmount = transactionAmount;
-			Reference = reference;
+			TransactionReference = Transactionreference;
 		}
 
 
@@ -35,12 +35,12 @@ namespace Core.Models
 				return false;
 			}
 
-			if (DebitAccountId == CreditAccountId) // Hvis Debitkonto er det samme som Kreditkonto
+			if (TransactionDebitAccountId == TransactionCreditAccountId) // Hvis Debitkonto er det samme som Kreditkonto
 			{
 				return false;
 			}
 
-			if (debitAccount.AccountId != DebitAccountId) // Hvis debitkontonummer-feltet ikke matcher DebitkontoID'et
+			if (debitAccount.AccountId != TransactionDebitAccountId) // Hvis debitkontonummer-feltet ikke matcher DebitkontoID'et
 			{
 				return false;
 			}
