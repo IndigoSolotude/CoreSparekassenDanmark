@@ -127,17 +127,17 @@ namespace Core.ViewModels
 				return;
 			}
 
-			Meeting meeting = new Meeting(0, _currentEmployee.EmployeeId, null, Title, MeetingDate.Date, MeetingDate.Date + start, MeetingDate.Date + end, Description, _currentEmployee.FirstName + " " + _currentEmployee.LastName, SelectedPlatform);
+			Meeting meeting = new Meeting(0, Title, MeetingDate.Date, start, end, Description, _currentEmployee.FirstName + " " + _currentEmployee.LastName, SelectedPlatform);
 
 			try
 			{
-				_meetingRepository.Add(meeting);
+				_meetingRepository.Add(meeting, _currentEmployee.EmployeeId);
 				IsCreateVisible = false;
 				LoadMeetings(); // Viser det nye møde i listen
 			}
-			catch (Exception ex)
+			catch (Exception)
 			{
-				ErrorMessage = ex.Message; // MIDLERTIDIG: viser databasens rigtige fejl
+				ErrorMessage = "Mødet kunne ikke oprettes. Prøv igen senere.";
 			}
 		}
 
