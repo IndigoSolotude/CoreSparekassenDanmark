@@ -11,9 +11,9 @@ namespace Core.Models
 		public string RegistrationNumber { get; set; }
 		public string AccountName { get; set; }
 		public decimal Balance { get; } // Kun "get": saldoen opdateres af databasen, ikke af koden
-		public string AccountStatus { get; set; }
+		public AccountStatus AccountStatus { get; set; }
 
-		public Account(int accountId, int customerId, string accountNumber, string registrationNumber, string accountName, decimal balance, string accountStatus)
+		public Account(int accountId, int customerId, string accountNumber, string registrationNumber, string accountName, decimal balance, AccountStatus accountStatus)
 		{
 			AccountId = accountId;
 			CustomerId = customerId;
