@@ -23,8 +23,8 @@ namespace Core.ViewModels
 
         public ObservableCollection<FixedTransfer> FixedTransferList { get; } 
         = new ObservableCollection<FixedTransfer>();
-        public List<TransactionInterval> IntervalList { get; }
-        = Enum.GetValues<TransactionInterval>().ToList();
+        public List<FixedTransferInterval> IntervalList { get; }
+        = Enum.GetValues<FixedTransferInterval>().ToList();
 
         // Modtagerkonto kan kun ændres, når man opretter en ny
         public bool IsNewTransfer { get {  return _editedTransfer == null; }  }
@@ -85,8 +85,8 @@ namespace Core.ViewModels
             }
         }
 
-        private TransactionInterval _selectedInterval = TransactionInterval.Monthly;
-        public TransactionInterval SelectedInterval
+        private FixedTransferInterval _selectedInterval = FixedTransferInterval.Monthly;
+        public FixedTransferInterval SelectedInterval
         {
             get { return _selectedInterval; }
             set
@@ -228,7 +228,7 @@ namespace Core.ViewModels
             RecipientName = string.Empty;
             RecipientAccount = string.Empty;
             Amount = 0;
-            SelectedInterval = TransactionInterval.Monthly;
+            SelectedInterval = FixedTransferInterval.Monthly;
             StartDate = DateTime.Today;
             EndDate = DateTime.Today.AddYears(1);
             Description = string.Empty;
@@ -254,16 +254,16 @@ namespace Core.ViewModels
             _editedTransfer = SelectedFixedTransfer;
             OnPropertyChanged(nameof(IsNewTransfer));
 
-            Account? creditAccount = _accountRepository.GetById(_editedTransfer.CreditAccountId);
+            Account? creditAccount = _accountRepository.GetById(_editedTransfer.FixedTransferCreditAccountId);
 
-            RecipientName = _editedTransfer.RecipientName;
+            RecipientName = _editedTransfer.FixedTransferRecipientName;
             RecipientAccount = creditAccount?.AccountNumber ?? string.Empty;
-            Amount = _editedTransfer.Amount;
-            SelectedInterval = _editedTransfer.Interval;
-            StartDate = _editedTransfer.StartDate;
-            EndDate = _editedTransfer.EndDate;
-            Description = _editedTransfer.Description;
-            SelectedStatus = _editedTransfer.Status;
+            Amount = _editedTransfer.FixedTransferAmount;
+            SelectedInterval = _editedTransfer.FixedTransferInterval;
+            StartDate = _editedTransfer.FixedTransferStartDate;
+            EndDate = _editedTransfer.FixedTransferEndDate;
+            Description = _editedTransfer.FixedTransferDescription;
+            SelectedStatus = _editedTransfer.FixedTransferStatus;
             IsFormEnabled = true;
         }
 
@@ -275,11 +275,11 @@ namespace Core.ViewModels
             }
 
             ErrorMessage = string.Empty;
-            string oldStatus = SelectedFixedTransfer.Status;
+            string oldStatus = SelectedFixedTransfer.FixedTransferStatus;
 
             try
             {
-                SelectedFixedTransfer.Status = "Cancelled";
+                SelectedFixedTransfer.FixedTransferStatus = "Cancelled";
                 _fixedTransferRepository.Update(SelectedFixedTransfer);
                 FinishWithReceipt("Overførslen er annulleret"); // Annuleret er bare noget jeg fandt på. Jeg tænker lige vi skal have revideret hvad vi kalder handlingen - Noa
             }
@@ -287,7 +287,7 @@ namespace Core.ViewModels
             {
                 if (SelectedFixedTransfer != null)
                 {
-                    SelectedFixedTransfer.Status = oldStatus;
+                    SelectedFixedTransfer.FixedTransferStatus = oldStatus;
                 }
                 ErrorMessage = "Overførslen kunne ikke annulleres";
             }
@@ -347,13 +347,13 @@ namespace Core.ViewModels
 
         private void UpdateTransfer(FixedTransfer fixedTransfer)
         {
-            fixedTransfer.RecipientName = RecipientName;
-            fixedTransfer.Amount = Amount;
-            fixedTransfer.Interval = SelectedInterval;
-            fixedTransfer.StartDate = StartDate;
-            fixedTransfer.EndDate = EndDate;
-            fixedTransfer.Description = Description;
-            fixedTransfer.Status = SelectedStatus;
+            fixedTransfer.FixedTransferRecipientName = RecipientName;
+            fixedTransfer.FixedTransferAmount = Amount;
+            fixedTransfer.FixedTransferInterval = SelectedInterval;
+            fixedTransfer.FixedTransferStartDate = StartDate;
+            fixedTransfer.FixedTransferEndDate = EndDate;
+            fixedTransfer.FixedTransferDescription = Description;
+            fixedTransfer.FixedTransferStatus = SelectedStatus;
 
             _fixedTransferRepository.Update(fixedTransfer);
             FinishWithReceipt("Overførslen er redigeret");

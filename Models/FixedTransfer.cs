@@ -11,7 +11,7 @@ namespace Core.Models
 		public int FixedTransferDebitAccountId { get; }
 		public int FixedTransferCreditAccountId { get; }
 		public decimal FixedTransferAmount { get; set; }
-		public TransactionInterval Interval { get; set; } // Daily, Monthly eller Annually
+		public FixedTransferInterval FixedTransferInterval { get; set; } // Daily, Monthly eller Annually
 		public DateTime FixedTransferStartDate { get; set; }
 		public DateTime FixedTransferEndDate { get; set; }
 		public string FixedTransferDescription { get; set; }
@@ -19,7 +19,7 @@ namespace Core.Models
 		public string FixedTransferRecipientName { get; set; } // Modtagerens navn
 
 		public FixedTransfer(int fixedTransferId, int employeeId, int fixedtransferdebitAccountId, int fixedtransfercreditAccountId,
-			decimal fixedtransferamount, TransactionInterval interval, DateTime fixedtransferstartDate,
+			decimal fixedtransferamount, FixedTransferInterval fixedtransferinterval, DateTime fixedtransferstartDate,
 			DateTime fixedtransferendDate, string fixedtransferdescription, string fixedtransferstatus, string fixedtransferrecipientName)
 		{
 			FixedTransferId = fixedTransferId;
@@ -27,7 +27,7 @@ namespace Core.Models
             FixedTransferDebitAccountId = fixedtransferdebitAccountId;
             FixedTransferCreditAccountId = fixedtransfercreditAccountId;
             FixedTransferAmount = fixedtransferamount;
-			Interval = interval;
+			FixedTransferInterval = fixedtransferinterval;
             FixedTransferStartDate = fixedtransferstartDate;
             FixedTransferEndDate = fixedtransferendDate;
             FixedTransferDescription = fixedtransferdescription;
