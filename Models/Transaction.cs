@@ -13,9 +13,9 @@ namespace Core.Models
 		public TransactionType TransactionType { get; set; } // InstantTransfer eller StandardTransfer
 		public DateTime TransactionDate { get; set; }
 		public decimal TransactionAmount { get; set; }
-		public string Reference { get; set; }
+		public string TransactionReference { get; set; }
 
-		public Transaction(int transactionId, int employeeId, int TransactiondebitAccountId, int TransactioncreditAccountId, TransactionType transactionType, DateTime transactionDate, decimal transactionAmount, string reference)
+		public Transaction(int transactionId, int employeeId, int TransactiondebitAccountId, int TransactioncreditAccountId, TransactionType transactionType, DateTime transactionDate, decimal transactionAmount, string Transactionreference)
 		{
 			TransactionId = transactionId;
 			EmployeeId = employeeId;
@@ -24,7 +24,7 @@ namespace Core.Models
 			TransactionType = transactionType;
 			TransactionDate = transactionDate;
 			TransactionAmount = transactionAmount;
-			Reference = reference;
+			TransactionReference = Transactionreference;
 		}
 
 
