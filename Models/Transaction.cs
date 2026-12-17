@@ -15,12 +15,12 @@ namespace Core.Models
 		public decimal TransactionAmount { get; set; }
 		public string TransactionReference { get; set; }
 
-		public Transaction(int transactionId, int employeeId, int TransactiondebitAccountId, int TransactioncreditAccountId, TransactionType transactionType, DateTime transactionDate, decimal transactionAmount, string Transactionreference)
+		public Transaction(int transactionId, int employeeId, int transactiondebitAccountId, int transactioncreditAccountId, TransactionType transactionType, DateTime transactionDate, decimal transactionAmount, string Transactionreference)
 		{
 			TransactionId = transactionId;
 			EmployeeId = employeeId;
-			TransactionDebitAccountId = TransactiondebitAccountId;
-			TransactionCreditAccountId = TransactioncreditAccountId;
+			TransactionDebitAccountId = transactiondebitAccountId;
+			TransactionCreditAccountId = transactioncreditAccountId;
 			TransactionType = transactionType;
 			TransactionDate = transactionDate;
 			TransactionAmount = transactionAmount;

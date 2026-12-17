@@ -8,8 +8,8 @@ namespace Core.Models
 	{
 		public int FixedTransferId { get; }
 		public int EmployeeId { get; } // Medarbejderen, der har oprettet overførslen
-		public int DebitAccountId { get; }
-		public int CreditAccountId { get; }
+		public int TransactionDebitAccountId { get; }
+		public int TransactionCreditAccountId { get; }
 		public decimal Amount { get; set; }
 		public TransactionInterval Interval { get; set; } // Daily, Monthly eller Annually
 		public DateTime StartDate { get; set; }
@@ -18,14 +18,14 @@ namespace Core.Models
 		public string Status { get; set; }
 		public string RecipientName { get; set; } // Modtagerens navn
 
-		public FixedTransfer(int fixedTransferId, int employeeId, int debitAccountId, int creditAccountId,
+		public FixedTransfer(int fixedTransferId, int employeeId, int transactiondebitAccountId, int transactioncreditAccountId,
 			decimal amount, TransactionInterval interval, DateTime startDate,
 			DateTime endDate, string description, string status, string recipientName)
 		{
 			FixedTransferId = fixedTransferId;
 			EmployeeId = employeeId;
-			DebitAccountId = debitAccountId;
-			CreditAccountId = creditAccountId;
+            TransactionDebitAccountId = transactiondebitAccountId;
+            TransactionCreditAccountId = transactioncreditAccountId;
 			Amount = amount;
 			Interval = interval;
 			StartDate = startDate;
@@ -42,7 +42,7 @@ namespace Core.Models
 				return false;
 			}
 
-			if (DebitAccountId == CreditAccountId)
+			if (TransactionDebitAccountId == TransactionCreditAccountId)
 			{
 				return false;
 			}
