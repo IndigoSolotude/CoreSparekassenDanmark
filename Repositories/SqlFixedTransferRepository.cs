@@ -140,7 +140,7 @@ namespace Core.Repositories
 			(int)reader["FixedTransferDebitAccountId"],
 			(int)reader["FixedTransferCreditAccountId"],
 			(decimal)reader["FixedTransferAmount"],
-			Enum.Parse<TransactionInterval>((string)reader["FixedTransferInterval"]),
+			Enum.Parse<FixedTransferInterval>((string)reader["FixedTransferInterval"]),
 			(DateTime)reader["FixedTransferStartDate"],
 			(DateTime)reader["FixedTransferEndDate"],
 			reader["FixedTransferDescription"] as string ?? string.Empty,
