@@ -98,9 +98,9 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "SELECT " + SelectColumns + " FROM News ORDER BY CreatedDate DESC";
+			using SqlCommand command = new SqlCommand("usp_SearchNews", connection); // Uden parameter giver proceduren alle nyheder
+			command.CommandType = CommandType.StoredProcedure; // Fortæller at det er en stored procedure og ikke SQL-tekst
 
-			using SqlCommand command = new SqlCommand(sql, connection);
 			using SqlDataReader reader = command.ExecuteReader();
 
 			while (reader.Read())
