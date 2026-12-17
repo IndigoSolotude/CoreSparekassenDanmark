@@ -154,7 +154,7 @@ namespace Core.Repositories
 			command.Parameters.AddWithValue("@registrationNumber", account.RegistrationNumber);
 			command.Parameters.AddWithValue("@accountName", account.AccountName);
 			command.Parameters.AddWithValue("@balance", account.Balance);
-			command.Parameters.AddWithValue("@accountStatus", account.AccountStatus); ;
+			command.Parameters.AddWithValue("@accountStatus", account.AccountStatus.ToString()); // Enum-værdien bliver til tekst, fx "Open"
 		}
 
 		private static Account ReadAccount(SqlDataReader reader)
@@ -166,7 +166,7 @@ namespace Core.Repositories
 			(string)reader["RegistrationNumber"],
 			(string)reader["AccountName"],
 			(decimal)reader["Balance"],
-			(string)reader["AccountStatus"]);
+			Enum.Parse<AccountStatus>((string)reader["AccountStatus"]));
 		}
 		private static Account ReadAccountBasic(SqlDataReader reader) // Til praktikanten: kun grundoplysningerne fra viewet. Resten er tomt
 		{
@@ -177,7 +177,7 @@ namespace Core.Repositories
 			string.Empty, // Registreringsnummer
 			(string)reader["AccountName"],
 			0m, // Saldo vises ikke for praktikanten
-			(string)reader["AccountStatus"]);
+			Enum.Parse<AccountStatus>((string)reader["AccountStatus"])); // Teksten fra databasen bliver til en enum-værdi
 		}
 	}
 }
