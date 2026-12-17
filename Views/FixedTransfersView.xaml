@@ -28,13 +28,13 @@
 
         <Style x:Key="RowIntervalText" TargetType="TextBlock">
             <Style.Triggers>
-                <DataTrigger Binding="{Binding Interval}" Value="Daily">
+                <DataTrigger Binding="{Binding FixedTransferInterval}" Value="Daily">
                     <Setter Property="Text" Value="Dagligt" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding Interval}" Value="Monthly">
+                <DataTrigger Binding="{Binding FixedTransferInterval}" Value="Monthly">
                     <Setter Property="Text" Value="Månedligt" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding Interval}" Value="Annually">
+                <DataTrigger Binding="{Binding FixedTransferInterval}" Value="Annually">
                     <Setter Property="Text" Value="Årligt" />
                 </DataTrigger>
             </Style.Triggers>
@@ -42,13 +42,13 @@
 
         <Style x:Key="RowStatusText" TargetType="TextBlock">
             <Style.Triggers>
-                <DataTrigger Binding="{Binding Status}" Value="Active">
+                <DataTrigger Binding="{Binding FixedTransferStatus}" Value="Active">
                     <Setter Property="Text" Value="Aktiv" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding Status}" Value="Paused">
+                <DataTrigger Binding="{Binding FixedTransferStatus}" Value="Paused">
                     <Setter Property="Text" Value="På pause" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding Status}" Value="Cancelled">
+                <DataTrigger Binding="{Binding FixedTransferStatus}" Value="Cancelled">
                     <Setter Property="Text" Value="Annulleret" />
                 </DataTrigger>
             </Style.Triggers>
@@ -134,8 +134,8 @@
                                     <ColumnDefinition Width="75" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding FixedTransferId, StringFormat='FO-{0}'}" Foreground="{StaticResource MutedBrush}" />
-                                <TextBlock Grid.Column="1" Text="{Binding RecipientName}" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextBrush}" />
-                                <TextBlock Grid.Column="2" Text="{Binding Amount, StringFormat='{}{0:N2} kr.'}" HorizontalAlignment="Right" Margin="0,0,14,0" Foreground="{StaticResource TextBrush}" />
+                                <TextBlock Grid.Column="1" Text="{Binding FixedTransferRecipientName}" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextBrush}" />
+                                <TextBlock Grid.Column="2" Text="{Binding FixedTransferAmount, StringFormat='{}{0:N2} kr.'}" HorizontalAlignment="Right" Margin="0,0,14,0" Foreground="{StaticResource TextBrush}" />
                                 <TextBlock Grid.Column="3" Style="{StaticResource RowIntervalText}" />
                                 <TextBlock Grid.Column="4" Style="{StaticResource RowStatusText}" />
                             </Grid>
