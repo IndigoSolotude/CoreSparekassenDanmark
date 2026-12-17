@@ -125,7 +125,7 @@
                                             <DockPanel>
                                                 <TextBlock DockPanel.Dock="Left" Width="110" Text="{Binding TransactionDate, StringFormat='dd-MM-yyyy'}" Foreground="{StaticResource MutedBrush}" />
                                                 <TextBlock DockPanel.Dock="Right" Text="{Binding TransactionAmount, StringFormat='{}{0:N2} kr.'}" Foreground="{StaticResource TextBrush}" />
-                                                <TextBlock Text="{Binding Reference}" TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextBrush}" Margin="0,0,12,0" />
+                                                <TextBlock Text="{Binding TransactionReference}" TextTrimming="CharacterEllipsis" Foreground="{StaticResource TextBrush}" Margin="0,0,12,0" />
                                             </DockPanel>
                                         </Border>
                                     </DataTemplate>
