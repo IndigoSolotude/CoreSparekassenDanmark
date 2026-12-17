@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Core.Models
 {
-	public enum TransactionInterval // Hvor ofte en fast overførsel gentages
+	public enum FixedTransferInterval // Hvor ofte en fast overførsel gentages
 	{
 		Daily,
 		Monthly,

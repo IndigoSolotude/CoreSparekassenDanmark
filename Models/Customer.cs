@@ -11,17 +11,17 @@ namespace Core.Models
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
-        public string Status { get; set; }
-        public string SSN { get; set; } // CPR-nummer
+		public CustomerStatus Status { get; set; }
+		public string SSN { get; set; } // CPR-nummer
         public string PhoneNumber { get; set; }
         public string Address { get; set; }
         public string ZipCode { get; set; }
         public string City { get; set; }
         public DateTime RegistrationDate { get; set; }
-        public string CustomerType { get; set; }
+		public bool CustomerType { get; set; } // true = Business, false = Private // Databasen
 
-        public Customer(int customerId, int employeeId, string firstName, string lastName, string email, string status, string ssn, string phoneNumber, string address, string zipCode, string city, DateTime registrationDate, string customerType)
-        {
+		public Customer(int customerId, int employeeId, string firstName, string lastName, string email, CustomerStatus status, string ssn, string phoneNumber, string address, string zipCode, string city, DateTime registrationDate, bool customerType)
+		{
             CustomerId = customerId;
             EmployeeId = employeeId;
 			FirstName = firstName;

@@ -56,8 +56,19 @@ namespace Core.ViewModels
             }
         }
 
-        // Commands
-        public ICommand SearchCustomerCommand { get; }
+		private string _errorMessage = string.Empty;
+		public string ErrorMessage // Fejlbesked som Viewet viser (hvis nu at vores database ikke er "tilgængelig"
+		{
+			get => _errorMessage;
+			set
+			{
+				_errorMessage = value;
+				OnPropertyChanged();
+			}
+		}
+
+		// Commands
+		public ICommand SearchCustomerCommand { get; }
         public ICommand SelectCustomerCommand { get; }
         public ICommand BackCommand { get; }
 
@@ -68,11 +79,19 @@ namespace Core.ViewModels
 		// Methods
 		private void ExecuteSearchCustomer() // Søger efter kunder og fylder listen med resultatet
 		{
+			ErrorMessage = string.Empty; // Fjerner en gammel fejlbesked
 			CustomerList.Clear(); // Fjerner det gamle søgeresultat
 
-			foreach (Customer customer in _customerRepository.Search(SearchText)) // Henter de kunder, der matcher søgeteksten
+			try
 			{
-				CustomerList.Add(customer); // Lægger kunden i listen
+				foreach (Customer customer in _customerRepository.Search(SearchText)) // Henter de kunder, der matcher søgeteksten
+				{
+					CustomerList.Add(customer); // Lægger kunden i listen
+				}
+			}
+			catch (Exception) // Hvis vores database er nede
+			{
+				ErrorMessage = "Kundeoplysningerne er ikke tilgængelige lige nu. Prøv igen senere.";
 			}
 
 			OnPropertyChanged(nameof(ResultCount)); // Fortæller Viewet, at antallet af resultater er ændret

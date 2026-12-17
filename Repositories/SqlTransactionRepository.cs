@@ -28,11 +28,11 @@ namespace Core.Repositories
 			using SqlCommand command = new SqlCommand("usp_CreateTransaction", connection);
 			command.CommandType = CommandType.StoredProcedure; // Fortæller, at det er en stored procedure og ikke SQL-tekst
 
-			command.Parameters.AddWithValue("@DebitAccountId", transaction.DebitAccountId); // Navnene skal være de samme som i proceduren
-			command.Parameters.AddWithValue("@CreditAccountId", transaction.CreditAccountId);
+			command.Parameters.AddWithValue("@DebitAccountId", transaction.TransactionDebitAccountId); // Navnene skal være de samme som i proceduren
+			command.Parameters.AddWithValue("@CreditAccountId", transaction.TransactionCreditAccountId);
 			command.Parameters.AddWithValue("@Amount", transaction.TransactionAmount);
 			command.Parameters.AddWithValue("@TransactionType", transaction.TransactionType.ToString());
-			command.Parameters.AddWithValue("@Reference", transaction.Reference);
+			command.Parameters.AddWithValue("@Reference", transaction.TransactionReference);
 
 			command.ExecuteNonQuery();
 		}
