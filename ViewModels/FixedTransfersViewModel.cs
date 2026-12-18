@@ -129,9 +129,9 @@ namespace Core.ViewModels
             }
         }
 
-        private string _selectedStatus = "Active";
-        public string SelectedStatus
-        {
+		private FixedTransferStatus _selectedStatus = FixedTransferStatus.Active;
+		public FixedTransferStatus SelectedStatus
+		{
             get { return _selectedStatus; }
             set
             {
@@ -232,8 +232,8 @@ namespace Core.ViewModels
             StartDate = DateTime.Today;
             EndDate = DateTime.Today.AddYears(1);
             Description = string.Empty;
-            SelectedStatus = "Active";
-            ErrorMessage = string.Empty;
+			SelectedStatus = FixedTransferStatus.Active;
+			ErrorMessage = string.Empty;
             IsFormEnabled = false;
         }
 
@@ -275,12 +275,10 @@ namespace Core.ViewModels
             }
 
             ErrorMessage = string.Empty;
-            string oldStatus = SelectedFixedTransfer.FixedTransferStatus;
-
-            try
+			FixedTransferStatus oldStatus = SelectedFixedTransfer.FixedTransferStatus;
+			try
             {
-                SelectedFixedTransfer.FixedTransferStatus = "Cancelled";
-                _fixedTransferRepository.Update(SelectedFixedTransfer);
+				SelectedFixedTransfer.FixedTransferStatus = FixedTransferStatus.Cancelled; _fixedTransferRepository.Update(SelectedFixedTransfer);
                 FinishWithReceipt("Overførslen er annulleret"); // Annuleret er bare noget jeg fandt på. Jeg tænker lige vi skal have revideret hvad vi kalder handlingen - Noa
             }
             catch (Exception)

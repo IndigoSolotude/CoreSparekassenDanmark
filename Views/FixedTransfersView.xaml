@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:Core.Views"
+             xmlns:models="clr-namespace:Core.Models"
              mc:Ignorable="d"
              d:DesignHeight="800" d:DesignWidth="1280"
              Language="da-DK"
@@ -202,10 +203,10 @@
                            
                             <TextBlock Text="Status" Style="{StaticResource LabelText}" Margin="0,16,0,6" />
                             <ComboBox Height="44" VerticalContentAlignment="Center" SelectedValuePath="Tag" SelectedValue="{Binding SelectedStatus}">
-                                <ComboBoxItem Content="Aktiv" Tag="Active" />
-                                <ComboBoxItem Content="På pause" Tag="Paused" />
-                                <ComboBoxItem Content="Annulleret" Tag="Cancelled" />
-                            </ComboBox>
+								<ComboBoxItem Content="Aktiv" Tag="{x:Static models:FixedTransferStatus.Active}" />
+								<ComboBoxItem Content="På pause" Tag="{x:Static models:FixedTransferStatus.Paused}" />
+								<ComboBoxItem Content="Annulleret" Tag="{x:Static models:FixedTransferStatus.Cancelled}" />
+							</ComboBox>
 
                             <!-- Fejlbesked fra ViewModel -->
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">

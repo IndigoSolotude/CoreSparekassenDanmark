@@ -9,3 +9,4 @@ CONSTRAINT UQ_NewsCategory_Name UNIQUE (Name),
 CONSTRAINT CK_NewsCategory_Name CHECK(Name IN ('Social', 'Business'))
 );
 GO
+
