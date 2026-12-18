@@ -53,6 +53,15 @@
 		<DataTemplate DataType="{x:Type vm:CalendarViewModel}">
 			<views:CalendarView />
 		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CustomerCasesViewModel}">
+			<views:CustomerCasesView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CaseViewModel}">
+			<views:CaseView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CreateCaseViewModel}">
+			<views:CreateCaseView />
+		</DataTemplate>
 	</Window.Resources>
 
 	<Grid>

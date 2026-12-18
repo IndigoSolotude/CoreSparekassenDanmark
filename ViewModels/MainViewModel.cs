@@ -200,6 +200,10 @@ namespace Core.ViewModels
 
 			var customerOverviewViewModel = new CustomerOverviewViewModel(_selectedCustomer, _accountRepository, _caseRepository, _customerRepository, CurrentEmployee?.Position == "Trainee"); customerOverviewViewModel.AccountsRequested += OnAccountOverviewRequested; // Klokke: Vis konto
 			customerOverviewViewModel.AvailableAmountRequested += OnAvailableAmountRequested; // Klokke: Vis rådighedsbeløb
+			customerOverviewViewModel.AvailableAmountRequested += OnAvailableAmountRequested; // Klokke: Vis rådighedsbeløb
+			customerOverviewViewModel.CasesRequested += OnCustomerCasesRequested; // Klokke: Vis kundens sager
+			customerOverviewViewModel.CaseRequested += OnCaseRequested; // Klokke: Åbn en sag
+			CurrentViewModel = customerOverviewViewModel;
 			CurrentViewModel = customerOverviewViewModel;
 		}
 
@@ -373,6 +377,78 @@ namespace Core.ViewModels
 		{
 			ShowAccountOverview();
 		}
+
+		private void OnCustomerCasesRequested(object? sender, Customer customer) // Brugeren vil se kundens sager
+		{
+			ShowCustomerCases();
+		}
+
+		private void ShowCustomerCases() // Viser kundens sager
+		{
+			if (_selectedCustomer == null)
+			{
+				return; // Ingen kunde er valgt
+			}
+
+			var customerCasesViewModel = new CustomerCasesViewModel(_selectedCustomer, _caseRepository);
+			customerCasesViewModel.CaseRequested += OnCaseRequested; // Klokke: Åbn en sag
+			customerCasesViewModel.CreateCaseRequested += OnCreateCaseRequested; // Klokke: Opret sag
+			customerCasesViewModel.BackRequested += OnBackToCustomerOverview; // Klokke: Tilbage
+			CurrentViewModel = customerCasesViewModel;
+		}
+
+		private void OnCaseRequested(object? sender, Case customerCase) // En sag skal åbnes 
+		{
+			ShowCase(customerCase);
+		}
+
+		private void ShowCase(Case customerCase) // Viser én sag
+		{
+			if (_selectedCustomer == null)
+			{
+				return; // Ingen kunde er valgt
+			}
+
+			Employee? createdBy = null; // Vi kender kun navnet
+
+			if (CurrentEmployee != null && customerCase.EmployeeId == CurrentEmployee.EmployeeId)
+			{
+				createdBy = CurrentEmployee;
+			}
+
+			_previousViewModel = CurrentViewModel; // Husker skærmen brugeren kom fra
+			var caseViewModel = new CaseViewModel(customerCase, _selectedCustomer, createdBy);
+			caseViewModel.BackRequested += OnCaseBack; // Klokke: Tilbage
+			CurrentViewModel = caseViewModel;
+		}
+
+		private void OnCaseBack(object? sender, EventArgs e) // Brugeren vil tilbage til den forrige skærm
+		{
+			CurrentViewModel = _previousViewModel;
+		}
+
+		private void OnCreateCaseRequested(object? sender, Customer customer) // Brugeren vil oprette en sag for kunden
+		{
+			ShowCreateCase(customer);
+		}
+
+		private void ShowCreateCase(Customer customer) // Viser Opret sag med kunden valgt på forhånd
+		{
+			if (CurrentEmployee == null)
+			{
+				return; // Ingen er logget ind
+			}
+
+			var createCaseViewModel = new CreateCaseViewModel(_caseRepository, _customerRepository, CurrentEmployee, customer);
+			createCaseViewModel.DashboardRequested += OnCreateCaseDashboard; // Klokke: Tilbage til dashboardet
+			CurrentViewModel = createCaseViewModel;
+		}
+
+		private void OnCreateCaseDashboard(object? sender, EventArgs e) // Kvitteringen
+		{
+			ShowDashboard();
+		}
 	}
 }
+	
 
