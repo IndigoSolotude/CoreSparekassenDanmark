@@ -7,27 +7,23 @@ namespace Core.Models
 	public class Meeting // Et møde i medarbejderens kalender
 	{
 		public int MeetingId { get; }
-		public int EmployeeId { get; set; }
-		public int? CustomerId { get; } // Kunden, mødet handler om
-		public string Title { get; set; }
-		public DateTime Date { get; set; }
-		public DateTime StartTime { get; set; }
-		public DateTime EndTime { get; set; }
+		public string MeetingTitle { get; set; }
+		public DateTime MeetingDate { get; set; }
+		public TimeSpan MeetingStartTime { get; set; }
+		public TimeSpan MeetingEndTime { get; set; }
 		public string MeetingDescription { get; set; }
-		public string Participants { get; set; } // Deltagernes navne som tekst, adskilt af komma
-		public string MeetingPlatform { get; set; } // fx Microsoft Teams, Zoom eller Fysisk møde
+		public string MeetingParticipants { get; set; } 
+		public string MeetingPlatform { get; set; } 
 
-		public Meeting(int meetingId, int employeeId, int? customerId, string title, DateTime date, DateTime startTime, DateTime endTime, string meetingDescription, string participants, string meetingPlatform)
+		public Meeting(int meetingId, string meetingTitle, DateTime meetingDate, TimeSpan meetingStartTime, TimeSpan meetingEndTime, string meetingDescription, string meetingParticipants, string meetingPlatform)
 		{
 			MeetingId = meetingId;
-			EmployeeId = employeeId;
-			CustomerId = customerId;
-			Title = title;
-			Date = date;
-			StartTime = startTime;
-			EndTime = endTime;
+			MeetingTitle = meetingTitle;
+			MeetingDate = meetingDate;
+			MeetingStartTime = meetingStartTime;
+			MeetingEndTime = meetingEndTime;
 			MeetingDescription = meetingDescription;
-			Participants = participants;
+			MeetingParticipants = meetingParticipants;
 			MeetingPlatform = meetingPlatform;
 		}
 	}

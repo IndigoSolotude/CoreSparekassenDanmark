@@ -16,6 +16,7 @@ namespace Core.ViewModels
 		private IFixedTransferRepository _fixedTransferRepository = null!;
 		private INewsRepository _newsRepository = null!;
 		private IInformationLibraryRepository _informationLibraryRepository = null!;
+		private IMeetingRepository _meetingRepository = null!;
 		private readonly int _informationLibraryId = 1; // 1 fordi vi kun har det ene library i Databasen -- Rakul og Noa: Snak lige angående denne logik
 		private ViewModelBase? _currentViewModel;
 
@@ -75,10 +76,13 @@ namespace Core.ViewModels
 					ShowDashboard();
 					break;
 				case "Kunder":
-					ShowCustomerSearch(string.Empty); // Tom søgning = ingen forudfyldt tekst
+					ShowCustomerSearch(string.Empty); // Tom søgning = ingen tekst
 					break;
 				case "Bibliotek":
 					ShowLibrary();
+					break;
+				case "Kalender":
+					ShowCalendar();
 					break;
 			}
 		}
@@ -120,6 +124,7 @@ namespace Core.ViewModels
 			_fixedTransferRepository = new SqlFixedTransferRepository(connectionString);
 			_newsRepository = new SqlNewsRepository(connectionString);
 			_informationLibraryRepository = new SqlInformationLibraryRepository(connectionString);
+			_meetingRepository = new SqlMeetingRepository(connectionString);
 		}
 
 
@@ -210,6 +215,16 @@ namespace Core.ViewModels
 			libraryViewModel.BackRequested += OnLibraryBack; // Klokke: Tilbage
 			libraryViewModel.CreateDocumentRequested += OnCreateDocumentRequested; // Klokke: Opret dokument
 			CurrentViewModel = libraryViewModel;
+		}
+
+		private void ShowCalendar() // Viser kalenderen
+		{
+			if (CurrentEmployee == null)
+			{
+				return;
+			}
+
+			CurrentViewModel = new CalendarViewModel(CurrentEmployee, _meetingRepository);
 		}
 
 		private void OnLibraryBack(object? sender, EventArgs e) // Brugeren vil tilbage til dashboardet

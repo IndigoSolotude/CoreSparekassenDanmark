@@ -128,7 +128,7 @@ namespace Core.Repositories
 			command.Parameters.AddWithValue("@startDate", fixedTransfer.FixedTransferStartDate);
 			command.Parameters.AddWithValue("@endDate", fixedTransfer.FixedTransferEndDate);
 			command.Parameters.AddWithValue("@description", fixedTransfer.FixedTransferDescription);
-			command.Parameters.AddWithValue("@status", fixedTransfer.FixedTransferStatus);
+			command.Parameters.AddWithValue("@status", fixedTransfer.FixedTransferStatus.ToString()); // Enum-værdien bliver til tekst fx "Active"
 			command.Parameters.AddWithValue("@recipientName", fixedTransfer.FixedTransferRecipientName);
 		}
 
@@ -144,7 +144,7 @@ namespace Core.Repositories
 			(DateTime)reader["FixedTransferStartDate"],
 			(DateTime)reader["FixedTransferEndDate"],
 			reader["FixedTransferDescription"] as string ?? string.Empty,
-			(string)reader["FixedTransferStatus"],
+			Enum.Parse<FixedTransferStatus>((string)reader["FixedTransferStatus"]),
 			(string)reader["FixedTransferRecipientName"]);
 		}
 	}
