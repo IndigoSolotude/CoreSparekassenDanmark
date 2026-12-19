@@ -8,7 +8,7 @@ namespace Core.Models
 	{
 		public int CaseId { get; }
 		public int CustomerId { get; }
-		public int EmployeeId { get; set; } // Medarbejderen, der har sagen
+		public int EmployeeId { get; set; } // Medarbejderen der har sagen
 		public string CaseName { get; set; }
 		public string Description { get; set; }
 		public string Notes { get; set; }
@@ -31,6 +31,20 @@ namespace Core.Models
 			Status = status;
 			AssignedDepartment = assignedDepartment;
 			DueDate = dueDate;
+		}
+
+		// En sag er overskredet
+		public bool IsOverdue
+		{
+			get
+			{
+				if (DueDate == null || Status == "Completed")
+				{
+					return false;
+				}
+
+				return DueDate.Value.Date < DateTime.Today;
+			}
 		}
 	}
 }

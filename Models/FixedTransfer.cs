@@ -15,12 +15,12 @@ namespace Core.Models
 		public DateTime FixedTransferStartDate { get; set; }
 		public DateTime FixedTransferEndDate { get; set; }
 		public string FixedTransferDescription { get; set; }
-		public string FixedTransferStatus { get; set; }
+		public FixedTransferStatus FixedTransferStatus { get; set; }
 		public string FixedTransferRecipientName { get; set; } // Modtagerens navn
 
 		public FixedTransfer(int fixedTransferId, int employeeId, int fixedtransferdebitAccountId, int fixedtransfercreditAccountId,
 			decimal fixedtransferamount, FixedTransferInterval fixedtransferinterval, DateTime fixedtransferstartDate,
-			DateTime fixedtransferendDate, string fixedtransferdescription, string fixedtransferstatus, string fixedtransferrecipientName)
+			DateTime fixedtransferendDate, string fixedtransferdescription, FixedTransferStatus fixedtransferstatus, string fixedtransferrecipientName)
 		{
 			FixedTransferId = fixedTransferId;
 			EmployeeId = employeeId;

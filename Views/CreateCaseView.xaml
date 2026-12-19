@@ -1,12 +1,100 @@
 ﻿<UserControl x:Class="Core.Views.CreateCaseView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Core.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="clr-namespace:Core.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:CreateCaseViewModel}"
+             d:DesignHeight="800" d:DesignWidth="1000"
+             Language="da-DK"
+             Background="{StaticResource BackgroundBrush}">
+
+	<Grid>
+		<!-- Formularen -->
+		<ScrollViewer VerticalScrollBarVisibility="Auto">
+			<Border Style="{StaticResource Card}" Width="560" Padding="36" Margin="0,24">
+				<StackPanel>
+					<TextBlock Text="Opret sag" Style="{StaticResource H1}" Margin="0,0,0,24" />
+
+					<!-- Kundesøgning: Enter i feltet søger også -->
+					<TextBlock Text="Kunde" Style="{StaticResource LabelText}" />
+					<DockPanel Margin="0,0,0,16">
+						<Button DockPanel.Dock="Right" Content="Søg" Style="{StaticResource SecondaryButton}"
+						        Command="{Binding SearchCustomerCommand}" Margin="8,0,0,0" />
+						<TextBox Style="{StaticResource FormTextBox}" Text="{Binding CustomerSearchText, UpdateSourceTrigger=PropertyChanged}">
+							<TextBox.InputBindings>
+								<KeyBinding Key="Enter" Command="{Binding SearchCustomerCommand}" />
+							</TextBox.InputBindings>
+						</TextBox>
+					</DockPanel>
+
+					<!-- Kundekort: skjules, så længe der ikke er fundet en kunde -->
+					<Border Background="{StaticResource BackgroundBrush}" CornerRadius="12" Padding="16" Margin="0,0,0,20">
+						<Border.Style>
+							<Style TargetType="Border">
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding SelectedCustomer}" Value="{x:Null}">
+										<Setter Property="Visibility" Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</Border.Style>
+						<StackPanel>
+							<TextBlock Style="{StaticResource H2}" FontSize="18" Margin="0,0,0,6"><Run Text="{Binding SelectedCustomer.FirstName, Mode=OneWay}" /><Run Text=" " /><Run Text="{Binding SelectedCustomer.LastName, Mode=OneWay}" /></TextBlock>
+							<TextBlock Style="{StaticResource Meta}" Text="{Binding MaskedSSN, StringFormat='CPR: {0}'}" />
+							<TextBlock Style="{StaticResource Meta}" Text="{Binding SelectedCustomer.PhoneNumber, StringFormat='Tlf.: {0}'}" />
+							<TextBlock Style="{StaticResource Meta}" Text="{Binding SelectedCustomer.Email, StringFormat='E-mail: {0}'}" />
+						</StackPanel>
+					</Border>
+
+					<TextBlock Text="Sagsnavn" Style="{StaticResource LabelText}" />
+					<TextBox Style="{StaticResource FormTextBox}" Text="{Binding CaseName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,18" />
+
+					<TextBlock Text="Sagsbeskrivelse" Style="{StaticResource LabelText}" />
+					<TextBox Style="{StaticResource FormTextBox}" Text="{Binding CaseDescription, UpdateSourceTrigger=PropertyChanged}"
+					         AcceptsReturn="True" TextWrapping="Wrap" Height="92" VerticalContentAlignment="Top" Padding="14,12" Margin="0,0,0,18" />
+
+					<TextBlock Text="Noter og instrukser" Style="{StaticResource LabelText}" />
+					<TextBox Style="{StaticResource FormTextBox}" Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}"
+					         AcceptsReturn="True" TextWrapping="Wrap" Height="92" VerticalContentAlignment="Top" Padding="14,12" Margin="0,0,0,18" />
+
+					<TextBlock Text="Ansvarlig afdeling" Style="{StaticResource LabelText}" />
+					<ComboBox Height="44" VerticalContentAlignment="Center" ItemsSource="{Binding DepartmentList}"
+					          SelectedItem="{Binding SelectedDepartment}" Margin="0,0,0,18" />
+
+					<TextBlock Text="Frist" Style="{StaticResource LabelText}" />
+					<DatePicker Height="44" VerticalContentAlignment="Center" SelectedDate="{Binding DueDate}" Margin="0,0,0,24" />
+
+					<TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,-12,0,12" />
+
+					<!-- Teksten på den grønne knap skifter med valgt afdeling, fx "Send til Credit" -->
+					<DockPanel>
+						<StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+							<Button Content="Send til Opgaveoversigt" Style="{StaticResource SecondaryButton}"
+							        Command="{Binding SendToTaskOverviewCommand}" Margin="0,0,10,0" />
+							<Button Content="{Binding SendButtonText}" Style="{StaticResource PrimaryButton}"
+							        Command="{Binding SendToDepartmentCommand}" />
+						</StackPanel>
+						<TextBlock Text="{Binding CreatedDate, StringFormat='Oprettet: {0:dd-MM-yyyy}'}" Style="{StaticResource Meta}" VerticalAlignment="Center" />
+					</DockPanel>
+				</StackPanel>
+			</Border>
+		</ScrollViewer>
+
+		<!-- Kvittering: ligger oven på formularen og vises, når sagen er gemt -->
+		<Grid Background="{StaticResource BackgroundBrush}" Visibility="{Binding IsCaseCreatedPopupVisible, Converter={StaticResource BoolToVis}}">
+			<Border Style="{StaticResource Card}" Width="520" Padding="36" VerticalAlignment="Center">
+				<StackPanel>
+					<TextBlock Text="Kvittering" FontWeight="SemiBold" Foreground="{StaticResource ActionBrush}" />
+					<TextBlock Text="Sagen er oprettet" Style="{StaticResource H1}" />
+					<TextBlock TextWrapping="Wrap" Foreground="{StaticResource BodyBrush}" Margin="0,16,0,24"><Run Text="Sag " /><Run FontWeight="SemiBold" Text="{Binding CreatedCase.CaseId, Mode=OneWay, StringFormat='SAG-{0}'}" /><Run Text=" er nu oprettet og sendt videre til " /><Run FontWeight="SemiBold" Text="{Binding CreatedCase.AssignedDepartment, Mode=OneWay, TargetNullValue='Opgaveoversigt'}" /><Run Text="." /></TextBlock>
+					<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+						<Button Content="Luk" Style="{StaticResource SecondaryButton}" Command="{Binding ClosePopupCommand}" Margin="0,0,12,0" />
+						<Button Content="Dashboard" Style="{StaticResource PrimaryButton}" Command="{Binding GoToDashboardCommand}" />
+					</StackPanel>
+				</StackPanel>
+			</Border>
+		</Grid>
+	</Grid>
 </UserControl>

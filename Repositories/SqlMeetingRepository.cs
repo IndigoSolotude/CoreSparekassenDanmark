@@ -11,8 +11,8 @@ namespace Core.Repositories
 		private readonly string _connectionString;
 
 		private const string SelectColumns =
-			"MeetingId, EmployeeId, CustomerId, Title, [Date], StartTime, EndTime, " +
-			"MeetingDescription, Participants, MeetingPlatform";
+			"Meeting.MeetingId, MeetingTitle, MeetingDate, MeetingStartTime, MeetingEndTime, " +
+			"MeetingDescription, MeetingParticipants, MeetingPlatform";
 
 		public SqlMeetingRepository(string connectionString)
 		{
@@ -24,15 +24,32 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO Meeting (EmployeeId, CustomerId, Title, [Date], " +
-						 "StartTime, EndTime, MeetingDescription, Participants, " +
-						 "MeetingPlatform) " +
-						 "VALUES (@employeeId, @customerId, @title, @date, " +
-						 "@startTime, @endTime, @meetingDescription, @participants, " +
-						 "@meetingPlatform)";
+			string sql = "INSERT INTO Meeting (MeetingTitle, MeetingDate, MeetingStartTime, MeetingEndTime, " +
+						 "MeetingDescription, MeetingParticipants, MeetingPlatform) " +
+						 "VALUES (@title, @date, @startTime, @endTime, " +
+						 "@description, @participants, @platform)";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, meeting);
+
+			command.ExecuteNonQuery();
+		}
+
+		public void Add(Meeting meeting, int employeeId) // Gemmer mødet og knytter medarbejderen til det i MeetingEmployee
+		{
+			using SqlConnection connection = new SqlConnection(_connectionString);
+			connection.Open();
+
+			string sql = "INSERT INTO Meeting (MeetingTitle, MeetingDate, MeetingStartTime, MeetingEndTime, " +
+						 "MeetingDescription, MeetingParticipants, MeetingPlatform) " +
+						 "VALUES (@title, @date, @startTime, @endTime, " +
+						 "@description, @participants, @platform); " +
+						 "INSERT INTO MeetingEmployee (MeetingId, EmployeeId) " +
+						 "VALUES (SCOPE_IDENTITY(), @employeeId)";
+
+			using SqlCommand command = new SqlCommand(sql, connection);
+			AddParameters(command, meeting);
+			command.Parameters.AddWithValue("@employeeId", employeeId);
 
 			command.ExecuteNonQuery();
 		}
@@ -42,8 +59,7 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "SELECT " + SelectColumns +
-						 " FROM Meeting WHERE MeetingId = @id";
+			string sql = "SELECT " + SelectColumns + " FROM Meeting WHERE Meeting.MeetingId = @id";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@id", id);
@@ -78,7 +94,7 @@ namespace Core.Repositories
 			return meetings;
 		}
 
-		public List<Meeting> GetByMonth(int employeeId, int year, int month)
+		public List<Meeting> GetByMonth(int employeeId, int year, int month) // Henter medarbejderens møder via MeetingEmployee
 		{
 			List<Meeting> meetings = new List<Meeting>();
 
@@ -89,9 +105,10 @@ namespace Core.Repositories
 			connection.Open();
 
 			string sql = "SELECT " + SelectColumns +
-						 " FROM Meeting WHERE EmployeeId = @employeeId " +
-						 "AND [Date] >= @firstDay AND [Date] < @firstDayNextMonth " +
-						 "ORDER BY [Date], StartTime";
+						 " FROM Meeting INNER JOIN MeetingEmployee ON Meeting.MeetingId = MeetingEmployee.MeetingId " +
+						 "WHERE MeetingEmployee.EmployeeId = @employeeId " +
+						 "AND MeetingDate >= @firstDay AND MeetingDate < @firstDayNextMonth " +
+						 "ORDER BY MeetingDate, MeetingStartTime";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@employeeId", employeeId);
@@ -113,11 +130,11 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "UPDATE Meeting SET EmployeeId = @employeeId, Title = @title, " +
-						 "[Date] = @date, StartTime = @startTime, EndTime = @endTime, " +
-						 "MeetingDescription = @meetingDescription, " +
-						 "Participants = @participants, " +
-						 "MeetingPlatform = @meetingPlatform " +
+			string sql = "UPDATE Meeting SET MeetingTitle = @title, MeetingDate = @date, " +
+						 "MeetingStartTime = @startTime, MeetingEndTime = @endTime, " +
+						 "MeetingDescription = @description, " +
+						 "MeetingParticipants = @participants, " +
+						 "MeetingPlatform = @platform " +
 						 "WHERE MeetingId = @meetingId";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
@@ -132,7 +149,7 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "DELETE FROM Meeting WHERE MeetingId = @id";
+			string sql = "DELETE FROM Meeting WHERE MeetingId = @id"; // MeetingEmployee og MeetingCustomer slettes med (ON DELETE CASCADE)
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@id", id);
@@ -142,30 +159,26 @@ namespace Core.Repositories
 
 		private static void AddParameters(SqlCommand command, Meeting meeting)
 		{
-			command.Parameters.AddWithValue("@employeeId", meeting.EmployeeId);
-			command.Parameters.AddWithValue("@customerId", (object?)meeting.CustomerId ?? DBNull.Value);
-			command.Parameters.AddWithValue("@title", meeting.Title);
-			command.Parameters.AddWithValue("@date", meeting.Date);
-			command.Parameters.AddWithValue("@startTime", meeting.StartTime);
-			command.Parameters.AddWithValue("@endTime", meeting.EndTime);
-			command.Parameters.AddWithValue("@meetingDescription", meeting.MeetingDescription);
-			command.Parameters.AddWithValue("@participants", meeting.Participants);
-			command.Parameters.AddWithValue("@meetingPlatform", meeting.MeetingPlatform);
+			command.Parameters.AddWithValue("@title", meeting.MeetingTitle);
+			command.Parameters.AddWithValue("@date", meeting.MeetingDate);
+			command.Parameters.AddWithValue("@startTime", meeting.MeetingStartTime);
+			command.Parameters.AddWithValue("@endTime", meeting.MeetingEndTime);
+			command.Parameters.AddWithValue("@description", meeting.MeetingDescription);
+			command.Parameters.AddWithValue("@participants", meeting.MeetingParticipants);
+			command.Parameters.AddWithValue("@platform", meeting.MeetingPlatform);
 		}
 
 		private static Meeting ReadMeeting(SqlDataReader reader)
 		{
 			return new Meeting(
 				(int)reader["MeetingId"],
-				(int)reader["EmployeeId"],
-				reader["CustomerId"] as int?,
-				(string)reader["Title"],
-				(DateTime)reader["Date"],
-				(DateTime)reader["StartTime"],
-				(DateTime)reader["EndTime"],
+				(string)reader["MeetingTitle"],
+				(DateTime)reader["MeetingDate"],
+				(TimeSpan)reader["MeetingStartTime"], // TIME i databasen bliver til TimeSpan
+				(TimeSpan)reader["MeetingEndTime"],
 				reader["MeetingDescription"] as string ?? string.Empty,
-				reader["Participants"] as string ?? string.Empty,
-				reader["MeetingPlatform"] as string ?? string.Empty);
+				(string)reader["MeetingParticipants"],
+				(string)reader["MeetingPlatform"]);
 		}
 	}
 }

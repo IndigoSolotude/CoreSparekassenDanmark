@@ -50,6 +50,18 @@
 		<DataTemplate DataType="{x:Type vm:CreateQuickTransferViewModel}">
 			<views:CreateQuickTransferView />
 		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CalendarViewModel}">
+			<views:CalendarView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CustomerCasesViewModel}">
+			<views:CustomerCasesView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CaseViewModel}">
+			<views:CaseView />
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:CreateCaseViewModel}">
+			<views:CreateCaseView />
+		</DataTemplate>
 	</Window.Resources>
 
 	<Grid>
@@ -61,7 +73,8 @@
 						<TextBlock Text="Core" Style="{StaticResource H2}" VerticalAlignment="Center" Margin="0,0,32,0" />
 						<Button Content="Dashboard" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="Dashboard" Margin="0,0,8,0" />
 						<Button Content="Kunder" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="Kunder" Margin="0,0,8,0" />
-						<Button Content="Bibliotek" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="Bibliotek" />
+						<Button Content="Bibliotek" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="Bibliotek" Margin="0,0,8,0" />
+						<Button Content="Kalender" Style="{StaticResource SecondaryButton}" Command="{Binding NavigateCommand}" CommandParameter="Kalender" />
 					</StackPanel>
 				</DockPanel>
 			</Border>
