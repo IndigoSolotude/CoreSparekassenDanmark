@@ -48,7 +48,11 @@
 								</DataTemplate>
 							</ContentControl.ContentTemplate>
 						</ContentControl>
-						<Button Content="Luk nyhed" Style="{StaticResource SecondaryButton}" Command="{Binding CloseNewsCommand}" HorizontalAlignment="Left" />
+						<TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+						<StackPanel Orientation="Horizontal">
+							<Button Content="Luk nyhed" Style="{StaticResource SecondaryButton}" Command="{Binding CloseNewsCommand}" />
+							<Button Content="Slet" Style="{StaticResource SecondaryButton}" Foreground="{StaticResource DangerBrush}" Command="{Binding DeleteNewsCommand}" Margin="8,0,0,0" />
+						</StackPanel>
 					</StackPanel>
 					<ListBox Style="{StaticResource PlainList}" ItemsSource="{Binding NewsList}" SelectedItem="{Binding SelectedNews}">
 						<ListBox.ItemTemplate>

@@ -244,7 +244,7 @@ namespace Core.ViewModels
 		private void ShowDocument(Document document) // Viser et dokument
 		{
 			_previousViewModel = CurrentViewModel; // Husker skærmen brugeren kom fra
-			var documentViewModel = new DocumentViewModel(document);
+			var documentViewModel = new DocumentViewModel(document, _informationLibraryRepository);
 			documentViewModel.BackRequested += OnDocumentBack; // Klokke: Tilbage
 			CurrentViewModel = documentViewModel;
 		}
@@ -417,8 +417,7 @@ namespace Core.ViewModels
 			}
 
 			_previousViewModel = CurrentViewModel; // Husker skærmen brugeren kom fra
-			var caseViewModel = new CaseViewModel(customerCase, _selectedCustomer, createdBy);
-			caseViewModel.BackRequested += OnCaseBack; // Klokke: Tilbage
+			var caseViewModel = new CaseViewModel(customerCase, _selectedCustomer, createdBy, _caseRepository, CurrentEmployee?.Position == "Trainee"); caseViewModel.BackRequested += OnCaseBack; // Klokke: Tilbage
 			CurrentViewModel = caseViewModel;
 		}
 

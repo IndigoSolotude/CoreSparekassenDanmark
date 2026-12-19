@@ -25,6 +25,7 @@ namespace Core.ViewModels
 			OpenCreateCommand = new RelayCommand(_ => ExecuteOpenCreate()); // Åbner "Opret møde"
 			CreateMeetingCommand = new RelayCommand(_ => ExecuteCreateMeeting(), _ => !string.IsNullOrWhiteSpace(Title)); // Kræver en titel
 			CancelCreateCommand = new RelayCommand(_ => ExecuteCancelCreate()); // Lukker uden at gemme
+			DeleteMeetingCommand = new RelayCommand(_ => ExecuteDeleteMeeting(), _ => SelectedMeeting != null); // Slet møde -- Kun når et møde er valgt
 			LoadMeetings(); // Viser den nuværende måned fra start
 		}
 
@@ -65,6 +66,7 @@ namespace Core.ViewModels
 		// Navigeringsknapper (Commands)
 		public ICommand PreviousMonthCommand { get; }
 		public ICommand NextMonthCommand { get; }
+		public ICommand DeleteMeetingCommand { get; } 
 
 		// Methods
 		private void ChangeMonth(int months) // Skifter måned og henter den nye måneds møder
@@ -109,6 +111,27 @@ namespace Core.ViewModels
 		{
 			ErrorMessage = string.Empty;
 			IsCreateVisible = false;
+		}
+
+		private void ExecuteDeleteMeeting() // Sletter det valgte møde og henter månedens møder igen
+		{
+			if (SelectedMeeting == null)
+			{
+				return;
+			}
+
+			ErrorMessage = string.Empty;
+
+			try
+			{
+				_meetingRepository.Delete(SelectedMeeting.MeetingId);
+				SelectedMeeting = null;
+				LoadMeetings(); // Henter listen igen, så mødet er væk
+			}
+			catch (Exception)
+			{
+				ErrorMessage = "Mødet kunne ikke slettes. Prøv igen senere.";
+			}
 		}
 
 		private void ExecuteCreateMeeting() // Gemmer mødet

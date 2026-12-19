@@ -132,7 +132,8 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "DELETE FROM News WHERE NewsId = @id";
+			string sql = "DELETE FROM NewsEmployee WHERE NewsId = @id; " + 
+			 "DELETE FROM News WHERE NewsId = @id";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@id", id);

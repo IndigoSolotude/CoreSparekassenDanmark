@@ -26,6 +26,7 @@ namespace Core.ViewModels
 			SearchCustomerCommand = new RelayCommand(_ => ExecuteSearchCustomer(), _ => !string.IsNullOrWhiteSpace(SearchText)); // "Søg"-knappen. Kan kun bruges, når der er skrevet noget
 			OpenCreateNewsCommand = new RelayCommand(_ => ExecuteOpenCreateNews()); // "Opret nyhed"-knappen
 			CloseNewsCommand = new RelayCommand(_ => ExecuteCloseNews()); // Lukker den åbne nyhed
+			DeleteNewsCommand = new RelayCommand(_ => ExecuteDeleteNews(), _ => SelectedNews != null); // Sletter den åbne nyhed
 			OpenDocumentCommand = new RelayCommand(parameter => ExecuteOpenDocument(parameter as Document)); // Åbner det valgte dokument
 			OpenCreateDocumentCommand = new RelayCommand(_ => ExecuteOpenCreateDocument()); // "Opret dokument"-knappen
 			OpenLibraryCommand = new RelayCommand(_ => ExecuteOpenLibrary()); // "Se alle"-knappen
@@ -61,6 +62,13 @@ namespace Core.ViewModels
 			set { _selectedNews = value; OnPropertyChanged(); }
 		}
 
+		private string _errorMessage = string.Empty;
+		public string ErrorMessage // Fejlbesked til brugeren, hvis en nyhed ikke kunne slettes
+		{
+			get => _errorMessage;
+			set { _errorMessage = value; OnPropertyChanged(); }
+		}
+
 		public ObservableCollection<Document> DocumentList { get; } = new ObservableCollection<Document>(); // Dokumenterne, der vises (efter filtrering)
 		public List<string> DocumentCategoryList { get; } = new List<string>(); // Kategorierne til dropdownen. "Alle" står først
 
@@ -75,6 +83,7 @@ namespace Core.ViewModels
 		public ICommand SearchCustomerCommand { get; } // Klokke: Der skal søges!
 		public ICommand OpenCreateNewsCommand { get; } // Klokke - Der skal oprettes en News
 		public ICommand CloseNewsCommand { get; } // Klokke - News skal lukkes
+		public ICommand DeleteNewsCommand { get; } // Klokke: - News skal slettes
 		public ICommand OpenDocumentCommand { get; } // Åbner et dokument (dokumentet kommer med som parameter)
 		public ICommand OpenCreateDocumentCommand { get; } // "Opret dokument"-knappen
 		public ICommand OpenLibraryCommand { get; } // "Se alle"-knappen til biblioteket
@@ -100,6 +109,29 @@ namespace Core.ViewModels
 		private void ExecuteCloseNews()
 		{
 			SelectedNews = null;
+		}
+
+		private void ExecuteDeleteNews() // Sletter den åbne nyhed i databasen og fjerner den fra listerne
+		{
+			if (SelectedNews == null)
+			{
+				return;
+			}
+
+			News news = SelectedNews; // Gemmer nyheden, for SelectedNews bliver tom, når den fjernes fra listen
+			ErrorMessage = string.Empty;
+
+			try
+			{
+				_newsRepository.Delete(news.NewsId);
+				_allNews.Remove(news);
+				NewsList.Remove(news);
+				SelectedNews = null;
+			}
+			catch (Exception)
+			{
+				ErrorMessage = "Nyheden kunne ikke slettes. Prøv igen senere.";
+			}
 		}
 
 		private void ApplyNewsFilter()
