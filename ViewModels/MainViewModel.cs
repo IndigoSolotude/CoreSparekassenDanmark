@@ -200,10 +200,8 @@ namespace Core.ViewModels
 
 			var customerOverviewViewModel = new CustomerOverviewViewModel(_selectedCustomer, _accountRepository, _caseRepository, _customerRepository, CurrentEmployee?.Position == "Trainee"); customerOverviewViewModel.AccountsRequested += OnAccountOverviewRequested; // Klokke: Vis konto
 			customerOverviewViewModel.AvailableAmountRequested += OnAvailableAmountRequested; // Klokke: Vis rådighedsbeløb
-			customerOverviewViewModel.AvailableAmountRequested += OnAvailableAmountRequested; // Klokke: Vis rådighedsbeløb
 			customerOverviewViewModel.CasesRequested += OnCustomerCasesRequested; // Klokke: Vis kundens sager
 			customerOverviewViewModel.CaseRequested += OnCaseRequested; // Klokke: Åbn en sag
-			CurrentViewModel = customerOverviewViewModel;
 			CurrentViewModel = customerOverviewViewModel;
 		}
 

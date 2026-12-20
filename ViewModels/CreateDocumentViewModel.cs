@@ -115,6 +115,13 @@ namespace Core.ViewModels
 			set { _createdDocument = value; OnPropertyChanged(); }
 		}
 
+		private string _errorMessage = String.Empty;
+		public string ErrorMessage
+		{
+			get => _errorMessage;
+			set { _errorMessage = value; OnPropertyChanged(); }
+		}
+
 		// Commands
 		public ICommand UploadFileCommand { get; }
 		public ICommand CreateDocumentCommand { get; }
@@ -149,9 +156,16 @@ namespace Core.ViewModels
 
 			Document document = new Document(0, _informationLibraryId, Title, SelectedDocumentType, SelectedLegalArea,SelectedLegalSource, LegalReference, EffectiveDate, status, Summary, _filePath, CreatedDate); // 0, fordi databasen laver id'et
 
-			_informationLibraryRepository.AddDocument(document, _publisher.EmployeeId); // Gemmer i databasen
-			CreatedDocument = document; // Kvitteringen viser dokumentet
-			IsReceiptVisible = true;
+			try
+			{
+				_informationLibraryRepository.AddDocument(document, _publisher.EmployeeId);
+				CreatedDocument = document;
+				IsReceiptVisible = true;
+			}
+			catch (Exception)
+			{
+				ErrorMessage = "Dokumentet kunne ikke oprettes. Tjek dine rettigheder";
+			}
 		}
 
 		private void ExecuteCancelCreate() // Melder at brugeren vil afbryde

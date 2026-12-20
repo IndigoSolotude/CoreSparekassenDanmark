@@ -58,14 +58,23 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "INSERT INTO Document (InformationLibraryId, Title, DocumentCategory, " +
+			string sql = "SET XACT_ABORT ON; " +
+						 "BEGIN TRY " +
+						 "BEGIN TRANSACTION; " +
+						 "INSERT INTO Document (InformationLibraryId, Title, DocumentCategory, " +
 						 "LegalArea, LegalSource, LegalReference, EffectiveDate, " +
 						 "DocumentStatus, Summary, FilePath, RegistrationDate) " +
 						 "VALUES (@informationLibraryId, @title, @documentCategory, " +
 						 "@legalArea, @legalSource, @legalReference, @effectiveDate, " +
 						 "@documentStatus, @summary, @filePath, @registrationDate); " +
-						 "INSERT INTO DocumentEmployee (DocumentId, EmployeeId) " + // Knytter udgiveren til det nye dokument
-						 "VALUES (SCOPE_IDENTITY(), @employeeId)"; // SCOPE_IDENTITY() er id'et på dokumentet, der lige blev oprettet
+						 "INSERT INTO DocumentEmployee (DocumentId, EmployeeId)" +
+						 "VALUES (SCOPE_IDENTITY(), @employeeId); " +
+						 "COMMIT TRANSACTION; " +
+						 "END TRY " +
+						 "BEGIN CATCH " +
+						 "IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION; " +
+						 "THROW; " +
+						 "END CATCH";
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			AddParameters(command, document);
