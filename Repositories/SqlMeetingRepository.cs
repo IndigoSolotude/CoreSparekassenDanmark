@@ -149,7 +149,7 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			string sql = "DELETE FROM Meeting WHERE MeetingId = @id"; // MeetingEmployee og MeetingCustomer slettes med (ON DELETE CASCADE)
+			string sql = "DELETE FROM Meeting WHERE MeetingId = @id"; // MeetingEmployee og MeetingCustomer slettes 
 
 			using SqlCommand command = new SqlCommand(sql, connection);
 			command.Parameters.AddWithValue("@id", id);

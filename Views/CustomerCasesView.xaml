@@ -6,7 +6,7 @@
              xmlns:vm="clr-namespace:Core.ViewModels"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance Type=vm:CustomerCasesViewModel}"
-             d:DesignHeight="800" d:DesignWidth="1200"
+             d:DesignHeight="800" d:DesignWidth="1280"
              Language="da-DK"
              Background="{StaticResource BackgroundBrush}">
 	<UserControl.Resources>

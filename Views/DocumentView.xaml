@@ -5,12 +5,23 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Core.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="800" d:DesignWidth="1280">
 	<Grid Background="{StaticResource BackgroundBrush}">
 		<Border Style="{StaticResource Card}" Width="640" Padding="36" VerticalAlignment="Center">
 			<StackPanel>
 				<Button Content="Tilbage" Style="{StaticResource SecondaryButton}" Command="{Binding BackCommand}" HorizontalAlignment="Left" Margin="0,0,0,20" />
-				<TextBlock Text="{Binding StatusText}" FontWeight="SemiBold" Foreground="{StaticResource ActionBrush}" />
+				<TextBlock Text="{Binding StatusText}" FontWeight="SemiBold">
+					<TextBlock.Style>
+						<Style TargetType="TextBlock">
+							<Setter Property="Foreground" Value="{StaticResource ActionBrush}" />
+							<Style.Triggers>
+								<DataTrigger Binding="{Binding StatusText}" Value="Ophævet">
+									<Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</TextBlock.Style>
+				</TextBlock>
 				<TextBlock Text="{Binding Document.Title}" Style="{StaticResource H1}" TextWrapping="Wrap" Margin="0,0,0,16" />
 
 				<TextBlock Text="{Binding Document.DocumentCategory, StringFormat='Dokumenttype: {0}'}" Foreground="{StaticResource BodyBrush}" />
@@ -27,6 +38,9 @@
 					<Button Content="Vis fil" Style="{StaticResource PrimaryButton}" Command="{Binding ShowFileCommand}" />
 					<TextBlock Text="{Binding FileName}" Style="{StaticResource Meta}" VerticalAlignment="Center" Margin="12,0,0,0" />
 				</StackPanel>
+
+				<TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,16,0,0" />
+				<Button Content="{Binding ToggleStatusText}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleStatusCommand}" HorizontalAlignment="Left" Margin="0,12,0,0" />
 			</StackPanel>
 		</Border>
 	</Grid>

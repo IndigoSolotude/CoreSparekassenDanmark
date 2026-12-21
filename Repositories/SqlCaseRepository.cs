@@ -120,10 +120,10 @@ namespace Core.Repositories
 			using SqlConnection connection = new SqlConnection(_connectionString);
 			connection.Open();
 
-			// CustomerId og CreationDate ændres ikke her - UpdateDate kommer fra Databasen
+			// CustomerId og CreationDate ændres ikke her - UpdatedDate sættes til nu
 			string sql = "UPDATE [Case] SET EmployeeId = @employeeId, " +
 						 "CaseName = @caseName, CaseDescription = @description, CaseNotes = @notes, " +
-						 "CaseStatus = @status, " +
+						 "CaseStatus = @status, CaseUpdatedDate = SYSDATETIME(), " +
 						 "CaseAssignedDepartment = @assignedDepartment, CaseDueDate = @dueDate " +
 						 "WHERE CaseId = @caseId";
 

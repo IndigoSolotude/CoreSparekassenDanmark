@@ -88,6 +88,8 @@
 							<TextBlock Text="{Binding SelectedMeeting.MeetingPlatform, StringFormat='Sted: {0}'}" Style="{StaticResource Meta}" />
 							<TextBlock Text="{Binding SelectedMeeting.MeetingParticipants, StringFormat='Deltagere: {0}'}" Style="{StaticResource Meta}" TextWrapping="Wrap" />
 							<TextBlock Text="{Binding SelectedMeeting.MeetingDescription}" TextWrapping="Wrap" Margin="0,16,0,0" />
+							<Button Content="Slet møde" Style="{StaticResource SecondaryButton}" Foreground="{StaticResource DangerBrush}" Command="{Binding DeleteMeetingCommand}" HorizontalAlignment="Left" Margin="0,20,0,0" />
+
 						</StackPanel>
 					</Border>
 				</Grid>

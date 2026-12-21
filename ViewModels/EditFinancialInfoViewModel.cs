@@ -186,6 +186,6 @@ namespace Core.ViewModels
             AccountOverviewRequested?.Invoke(this, Customer);
         }
 
-        // Knapperne tilføj indkomst og udgift er nice to have - kan tilføjes senere.
+        // Knapperne tilføj indkomst og udgift er nice to have - kan tilføjes senere
     }
 }
