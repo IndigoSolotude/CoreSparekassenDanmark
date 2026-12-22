@@ -169,7 +169,7 @@ namespace Core.Repositories
 			reader["CaseDueDate"] as DateTime?);
 		}
 
-		private static Case ReadCaseBasic(SqlDataReader reader) // Til praktikanten: kun grundoplysningerne fra viewet. Resten er tomt
+		private static Case ReadCaseBasic(SqlDataReader reader) // Til praktikanten: Kun kundens grundoplysningerne fra viewet. Resten er tomt
 		{
 			string? departmentText = reader["CaseAssignedDepartment"] as string; AssignedDepartment? assignedDepartment = null;
 

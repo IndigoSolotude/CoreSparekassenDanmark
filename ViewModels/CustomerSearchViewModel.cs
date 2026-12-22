@@ -57,7 +57,7 @@ namespace Core.ViewModels
         }
 
 		private string _errorMessage = string.Empty;
-		public string ErrorMessage // Fejlbesked som Viewet viser (hvis nu at vores database ikke er "tilgængelig"
+		public string ErrorMessage // Fejlbesked som Viewet viser (hvis nu at vores database ikke er "tilgængelig")
 		{
 			get => _errorMessage;
 			set
@@ -107,7 +107,7 @@ namespace Core.ViewModels
 
 		private void ExecuteBack() // Melder, at brugeren vil tilbage
 		{
-			BackRequested?.Invoke(this, EventArgs.Empty); // Sender beskeden til dem, der lytter
+			BackRequested?.Invoke(this, EventArgs.Empty); 
 		}
 
 	}

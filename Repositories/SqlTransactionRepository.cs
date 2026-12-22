@@ -37,26 +37,6 @@ namespace Core.Repositories
 			command.ExecuteNonQuery();
 		}
 
-		public Transaction? GetById(int id)
-		{
-			using SqlConnection connection = new SqlConnection(_connectionString);
-			connection.Open();
-
-			string sql = "SELECT " + SelectColumns + " FROM [Transaction] WHERE TransactionId = @id";
-
-			using SqlCommand command = new SqlCommand(sql, connection);
-			command.Parameters.AddWithValue("@id", id);
-
-			using SqlDataReader reader = command.ExecuteReader();
-
-			if (reader.Read())
-			{
-				return ReadTransaction(reader);
-			}
-
-			return null;
-		}
-
 		public List<Transaction> GetByAccountId(int accountId)
 		{
 			List<Transaction> transactions = new List<Transaction>();
@@ -80,27 +60,6 @@ namespace Core.Repositories
 
 			return transactions;
 		}
-
-		public List<Transaction> GetAll()
-		{
-			List<Transaction> transactions = new List<Transaction>();
-
-			using SqlConnection connection = new SqlConnection(_connectionString);
-			connection.Open();
-
-			string sql = "SELECT " + SelectColumns + " FROM [Transaction] ORDER BY TransactionDate DESC";
-
-			using SqlCommand command = new SqlCommand(sql, connection);
-			using SqlDataReader reader = command.ExecuteReader();
-
-			while (reader.Read())
-			{
-				transactions.Add(ReadTransaction(reader));
-			}
-
-			return transactions;
-		}
-
 
 		private static Transaction ReadTransaction(SqlDataReader reader)
 		{

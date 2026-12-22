@@ -43,8 +43,8 @@
 					<TextBox Style="{StaticResource FormTextBox}" Text="{Binding Summary, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="100" VerticalContentAlignment="Top" Padding="14,12" Margin="0,0,0,18" />
 
 					<StackPanel Orientation="Horizontal" Margin="0,0,0,24">
-						<Button Content="Vælg fil" Style="{StaticResource SecondaryButton}" Command="{Binding UploadFileCommand}" />
-						<TextBlock Text="{Binding FileName}" Style="{StaticResource Meta}" VerticalAlignment="Center" Margin="12,0,0,0" />
+						<Button Content="Upload fil" Style="{StaticResource SecondaryButton}" Command="{Binding UploadFileCommand}" />
+						<TextBlock Text="{Binding UploadMessage}" Foreground="{StaticResource ActionBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0,0,0" />
 					</StackPanel>
 
 					<TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />

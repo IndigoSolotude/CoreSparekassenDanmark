@@ -14,7 +14,7 @@ namespace Core.Models
 		public string LegalSource { get; set; }
 		public string LegalReference { get; set; }
 		public DateTime EffectiveDate { get; set; } // Datoen, dokumentet træder i kraft
-		public DocumentStatus DocumentStatus { get; set; } // Active (gælder) eller Repealed (ophævet)
+		public DocumentStatus DocumentStatus { get; set; } // Active (gældende) eller Repealed (ophævet)
 		public string Summary { get; set; }
 		public string FilePath { get; set; } // Placeringen af selve dokumentfilen
 		public DateTime RegistrationDate { get; set; } // Datoen, dokumentet blev registreret i biblioteket

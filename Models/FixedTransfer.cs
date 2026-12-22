@@ -35,7 +35,7 @@ namespace Core.Models
             FixedTransferRecipientName = fixedtransferrecipientName;
 		}
 
-		public bool ValidateFixedTransfer() // Tjekker, at beløbet er positivt, at kontiene er forskellige, og at slutdatoen er efter startdatoen
+		public bool ValidateFixedTransfer() // Tjekker, at beløbet er positivt, at kontiene er forskellige og at slutdatoen er efter startdatoen
 		{
 			if (FixedTransferAmount <= 0)
 			{

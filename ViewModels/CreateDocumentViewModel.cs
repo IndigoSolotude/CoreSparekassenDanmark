@@ -4,8 +4,6 @@ using System.Windows.Input;
 using Core.Commands;
 using Core.Models;
 using Core.Repositories;
-using System.IO;
-using Microsoft.Win32;
 
 namespace Core.ViewModels
 {
@@ -86,17 +84,17 @@ namespace Core.ViewModels
 		}
 
 		private string _summary = string.Empty;
-		public string Summary // Kort resumé
+		public string Summary // Kort resume
 		{
 			get => _summary;
 			set { _summary = value; OnPropertyChanged(); }
 		}
 
-		private string _fileName = string.Empty;
-		public string FileName // Navnet på den valgte fil, som vises i Viewet ---- Skal lige dobbelttjekke denne - Noa
+		private string _uploadMessage = string.Empty;
+		public string UploadMessage 
 		{
-			get => _fileName;
-			set { _fileName = value; OnPropertyChanged(); }
+			get => _uploadMessage;
+			set { _uploadMessage = value; OnPropertyChanged(); }
 		}
 
 		public DateTime CreatedDate { get; } = DateTime.Now; // Registreringsdatoen. Kun "Get" fordi datoen bliver sat, så snart man åbner CreateDocument
@@ -134,15 +132,9 @@ namespace Core.ViewModels
 
 
 		// Methods
-		private void ExecuteUploadFile() // Lader brugeren vælge en fil --- Igen; jeg er nødt til at finde ud af, hvordan og hvorledes jeg gør det her. Jeg tænker umiddelbart at vi kunne lave et Trigger baseret Event, der bare "agerer" som et upload.
+		private void ExecuteUploadFile() // Simuleret upload: I prototypen gemmer vi ikke en rigtig fil
 		{
-			OpenFileDialog dialog = new OpenFileDialog(); // Windows' egen "vælg fil"-dialog
-
-			if (dialog.ShowDialog() == true) // true betyder, at brugeren valgte en fil
-			{
-				_filePath = dialog.FileName; // Gemmer hele stien
-				FileName = Path.GetFileName(dialog.FileName); // Viser kun filens navn
-			}
+			UploadMessage = "Fil er nu uploaded"; // Viser beskeden ved siden af knappen
 		}
 
 		private void ExecuteCreateDocument() // Gemmer dokumentet og viser kvitteringen

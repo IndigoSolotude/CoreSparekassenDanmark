@@ -42,7 +42,6 @@ namespace Core.ViewModels
         public ICommand OpenAvailableAmountCommand { get; }
         public ICommand OpenCaseCommand { get; }
         public ICommand OpenCasesCommand { get; }
-        // NICE TO HAVE HVIS VI NÅR DET: OpenInvestmentCommand, OpenPensionCommand, OpenFamilyGroupCommand
 
         // ---------- EVENTS ----------
         public event EventHandler<Customer>? AccountsRequested;
