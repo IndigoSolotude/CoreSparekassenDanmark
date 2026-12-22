@@ -199,7 +199,7 @@ namespace Core.ViewModels
 			}
 		}
 
-		private bool MatchesFilters(Document document) // Tjekker, om ét dokument passer til alle filtrene
+		private bool MatchesFilters(Document document) // Tjekker, om et dokument passer til alle filtrene
 		{
 			if (SearchText != string.Empty) // Kun hvis der er skrevet noget i søgefeltet
 			{
