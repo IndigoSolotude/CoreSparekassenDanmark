@@ -28,13 +28,20 @@ namespace Core.ViewModels
 			CloseNewsCommand = new RelayCommand(_ => ExecuteCloseNews()); // Lukker den åbne nyhed
 			DeleteNewsCommand = new RelayCommand(_ => ExecuteDeleteNews(), _ => SelectedNews != null); // Sletter den åbne nyhed
 			OpenDocumentCommand = new RelayCommand(parameter => ExecuteOpenDocument(parameter as Document)); // Åbner det valgte dokument
+			OpenLibraryCommand = new RelayCommand(_ => ExecuteOpenLibrary()); 
 			OpenCreateDocumentCommand = new RelayCommand(_ => ExecuteOpenCreateDocument()); // "Opret dokument"-knappen
-			OpenLibraryCommand = new RelayCommand(_ => ExecuteOpenLibrary()); // "Se alle"-knappen
-			_allNews = _newsRepository.GetAll(); // Henter alle nyheder fra databasen
-			CategoryList = _newsRepository.GetCategories(); // Henter kategorierne til dropdownen
-			ApplyNewsFilter(); // Fylder NewsList 
-			LoadDocuments(); // Henter dokumenterne og laver kategorilisten
-			ApplyDocumentFilter(); // Fylder DocumentList første gang
+			try
+			{
+				_allNews = _newsRepository.GetAll(); // Henter alle nyheder fra databasen
+				CategoryList = _newsRepository.GetCategories(); // Henter kategorierne til dropdownen
+				ApplyNewsFilter(); // Fylder NewsList 
+				LoadDocuments(); // Henter dokumenterne og laver kategorilisten
+				ApplyDocumentFilter(); // Fylder DocumentList 
+			}
+			catch (Exception) 
+			{
+				ErrorMessage = "Nyheder og dokumenter kunne ikke hentes. Prøv igen senere."; // Hvis databasen går ned af en eller anden årsag
+			}
 		}
 
 		// Properties
@@ -46,8 +53,7 @@ namespace Core.ViewModels
 		}
 
 		public ObservableCollection<News> NewsList { get; } = new ObservableCollection<News>(); // Nyhederne, der vises (efter filtrering)
-		public List<NewsCategory> CategoryList { get; } // Kategorierne til dropdownen
-
+		public List<NewsCategory> CategoryList { get; } = new List<NewsCategory>(); // Kategorierne til dropdownen 
 		private NewsCategory? _selectedCategory; // null = alle kategorier
 		public NewsCategory? SelectedCategory // Den valgte kategori. Filtrerer nyhederne med det samme
 		{
@@ -70,7 +76,7 @@ namespace Core.ViewModels
 		}
 
 		public ObservableCollection<Document> DocumentList { get; } = new ObservableCollection<Document>(); // Dokumenterne, der vises (efter filtrering)
-		public List<string> DocumentCategoryList { get; } = new List<string>(); // Kategorierne til dropdownen. "Alle" står først
+		public List<string> DocumentCategoryList { get; } = new List<string>(); // Kategorierne til dropdownen. Alle står først
 
 		private string _selectedDocumentCategory = "Alle";
 		public string SelectedDocumentCategory // Den valgte dokumentkategori. Filtrerer dokumenterne med det samme
